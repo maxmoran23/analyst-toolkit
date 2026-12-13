@@ -35,5 +35,6 @@ third file**, and a CI job fails the build if any prompt breaks that rule.
 | [obligation-extraction](obligation-extraction.md) | Turn a regulation or filing into a structured register of obligations and deadlines |
 | [policy-gap-analysis](policy-gap-analysis.md) | Clause-level gap analysis of an internal policy against a regulation; requirement register, coverage map, traceability matrix |
 | [exam-response-pack](exam-response-pack.md) | Parse an examination or information request into a response pack: request register, evidence mapping, drafting guidance, QC checklist |
+| [special-measures-assessment](special-measures-assessment.md) | Map a Section 311 finding or rule onto the statute's finding factors, selection factors, and alternatives; label evidence public vs agency-asserted; correspondent-banking impact checklist |
 
 Every prompt is a standalone copy/paste tool — see the [prompt catalog](../README.md) for how the files are built and the [repository overview](../../README.md) for the full toolkit.

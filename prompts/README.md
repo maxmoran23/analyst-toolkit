@@ -1,6 +1,6 @@
 # Prompts
 
-87 paste-ready analytical prompt templates across 15 categories. Each one turns an AI assistant into a specific kind of analyst — an entity risk reviewer, a sanctions or PEP screener, an entity-resolution analyst, a transaction-monitoring analyst, a fraud investigator, a surveillance reviewer, a control tester, a data-governance analyst, a new-product risk assessor, a blockchain investigator, a tokenized-asset reviewer, a regulatory monitor, a deep researcher, a communications-automation pipeline builder — with a defined method, a scoring rubric, and a structured output format.
+88 paste-ready analytical prompt templates across 15 categories. Each one turns an AI assistant into a specific kind of analyst — an entity risk reviewer, a sanctions or PEP screener, an entity-resolution analyst, a transaction-monitoring analyst, a fraud investigator, a surveillance reviewer, a control tester, a data-governance analyst, a new-product risk assessor, a blockchain investigator, a tokenized-asset reviewer, a regulatory monitor, a deep researcher, a communications-automation pipeline builder — with a defined method, a scoring rubric, and a structured output format.
 
 **The two-file rule.** Every prompt block here is fully self-contained as pasted — no other file is required at run time. The only companion that ever adds anything is [`../BASE.md`](../BASE.md) (the audit-defensible voice, the quality floor, and the Word / Excel / PDF / HTML renderer in one document). One prompt + `BASE.md` is the entire quality system; there is never a third file, and CI enforces it. Links inside these files are browse-time navigation only — each file states this in its **Run-time needs** row and its run-time contract footer.
 
@@ -85,6 +85,7 @@ The financial-crime files cover a full analytical lifecycle: **detect** → **mo
 - **[obligation-extraction](regulatory/obligation-extraction.md)** — turn a regulation or filing into a structured register of obligations and deadlines
 - **[policy-gap-analysis](regulatory/policy-gap-analysis.md)** — clause-level gap analysis of an internal policy against a regulation; requirement register, coverage map, traceability matrix
 - **[exam-response-pack](regulatory/exam-response-pack.md)** — parse an examination or information request into a response pack: request register, evidence mapping, drafting guidance, QC checklist
+- **[special-measures-assessment](regulatory/special-measures-assessment.md)** — map a Section 311 finding or rule onto the statute's finding factors, selection factors, and alternatives analysis; label each claim public, agency-asserted, or inference; correspondent-banking impact checklist
 
 ### [`controls/`](controls/) — controls, testing & governance
 The assurance side of a compliance program: document the control environment, register and score risk, test independently, quality-check analyst work, track findings to closure, and govern the models, tools, and data the program runs on.

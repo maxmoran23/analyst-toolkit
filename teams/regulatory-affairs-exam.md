@@ -22,6 +22,7 @@ This team watches the regulatory landscape, reads new and amended rules, and tra
 | --- | --- | --- | --- |
 | Scan the regulatory landscape | regulatory-intelligence-scan | prompt | [../prompts/regulatory/regulatory-intelligence-scan.md](../prompts/regulatory/regulatory-intelligence-scan.md) |
 | Extract obligations from a regulation | obligation-extraction | prompt | [../prompts/regulatory/obligation-extraction.md](../prompts/regulatory/obligation-extraction.md) |
+| Assess a Section 311 special-measures action | special-measures-assessment | prompt | [../prompts/regulatory/special-measures-assessment.md](../prompts/regulatory/special-measures-assessment.md) |
 | Run a policy gap analysis | policy-gap-analysis | prompt | [../prompts/regulatory/policy-gap-analysis.md](../prompts/regulatory/policy-gap-analysis.md) |
 | Build an exam / RFI response pack | exam-response-pack | prompt | [../prompts/regulatory/exam-response-pack.md](../prompts/regulatory/exam-response-pack.md) |
 | Score jurisdiction / geopolitical risk | geopolitical-risk-monitor | prompt | [../prompts/regulatory/geopolitical-risk-monitor.md](../prompts/regulatory/geopolitical-risk-monitor.md) |

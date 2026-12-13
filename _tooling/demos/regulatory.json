@@ -123,5 +123,34 @@
         "Digital-asset regulation and crypto AML/CFT"
       ]
     ]
+  },
+  "special-measures-assessment.md": {
+    "scenario": "Harborview's correspondent-banking compliance team assesses an illustrative synthetic Section 311 proposed rule against a fictional foreign bank's branches in a fictional jurisdiction where Harborview has respondent relationships.",
+    "fills": [
+      [
+        "Section 311 finding",
+        "ILLUSTRATIVE EXCERPT — synthetic demonstration text. This is a fabricated notice written to exercise the assessment method. The target bank, the jurisdiction, every company, figure, docket, and citation below are invented and must not be treated as, or attributed to, any real Federal Register document or institution.\n\nNOTICE OF PROPOSED RULEMAKING (illustrative): Imposition of Special Measure Regarding Corvane Trade Bank (Ostravia Branches) as a Foreign Financial Institution of Primary Money Laundering Concern. Docket FIN-DEMO-0042; RIN 0000-DEMO. Published 2026-02-10. Comments due 2026-03-12 (30-day comment period).\n\nI. Summary. The agency finds that reasonable grounds exist for concluding that the Ostravia branches of Corvane Trade Bank are of primary money laundering concern, and proposes special measure five: a prohibition on covered financial institutions opening or maintaining a correspondent account for or on behalf of the target.\n\nII. Target. 'Corvane Trade Bank' means all branches of Corvane Trade Bank located in the Republic of Ostravia. (Section VII.A of the preamble instead refers to 'all branches, offices, and subsidiaries operating outside the United States'; the proposed regulatory text, paragraph (a)(1), refers to 'all branches, offices, affiliates, and subsidiaries located in Ostravia'.)\n\nIII. Background. Sanctioned commodity exporters use networks of front companies registered in third countries to sell product, launder proceeds, and reach US dollars through correspondent accounts. The agency previously estimated approximately USD 4 billion of such potential activity through US correspondent accounts in 2025 (illustrative advisory DEMO-A001).\n\nV.A Factor one (use to facilitate money laundering). Based on public and non-public information, the agency identified 11 potential front companies transacting over USD 410 million through accounts at the target since March 2025, including approximately USD 260 million in the most recent 12 months. Two named customers are designated under the illustrative sanctions program DEMO-SP (public designation notices cited). The target processed a 'significant percentage' of such transactions relative to its size.\n\nV.B Factor two (legitimate business). The target holds approximately USD 2.1 billion in assets and is one of 40 licensed banks in Ostravia. It maintains at least two direct US correspondent relationships. The agency assumes a portion of its business is legitimate but concludes this does not outweigh the risk. (The regulatory flexibility analysis in Section IX states the agency has 'not identified more than two' US correspondent relationships. The asset figure's footnote computes USD 2.9 billion for all of the bank's international branches, not the Ostravia branches alone.)\n\nV.C Factor three (sufficiency). The agency concludes a prohibition is sufficient because it cuts direct access to US dollar clearing.\n\nVI.A-D Selection factors. No other nation has taken similar action against the target; the agency expects minimal burden because few US institutions hold accounts for it; minimal systemic impact given the target's size; the action supports US foreign policy toward the sanctions program.\n\nVI.E Alternatives. Measure one is rejected because front companies make the reported originator a mask for the true owner. Measure two is inapposite because the concern is not US accounts held by foreign persons. Measures three and four are rejected for the same reason as measure one. Conditions under measure five are rejected given the flow estimate and the target's weak controls.\n\nProposed regulatory text, paragraph (b): (1) A covered financial institution shall not open or maintain a correspondent account in the United States for, or on behalf of, the target. (2) A covered financial institution shall take reasonable steps not to process a transaction for the correspondent account of a foreign banking institution in the United States if the transaction involves the target. (3) Special due diligence: (A) notify those foreign correspondent account holders the institution knows or has reason to believe provide services to the target that they may not provide the target with access to the correspondent account; (B) take reasonable steps to identify any use of its foreign correspondent accounts by the target, to the extent such use can be determined from transactional records maintained in the normal course of business. (4) Document compliance with the notification requirement. Compliance date: 30 days after publication of a final rule."
+      ],
+      [
+        "finding only",
+        "Notice of proposed rulemaking (illustrative), published 2026-02-10. Not in force."
+      ],
+      [
+        "jurisdiction / foreign financial institution",
+        "Foreign financial institution (the Ostravia branches of a fictional bank)."
+      ],
+      [
+        "who is reading",
+        "Harborview Financial Group, a US bank with a correspondent-banking business. It holds foreign correspondent accounts for about 60 respondent banks, four of them licensed in Ostravia."
+      ],
+      [
+        "what you already know",
+        "Harborview holds no account for the target directly. Two of its four Ostravia respondents (Lysa Commercial Bank and Ostravia Mercantile Bank, both fictional) are believed from prior due diligence questionnaires to maintain accounts for the target. Wire screening covers originator and beneficiary institution fields and the sanctions list; intermediary-bank fields in cover payments are screened only for sanctions-list names, not for a custom target list. Combined payment volume through the four Ostravia respondents: about USD 85 million a month."
+      ],
+      [
+        "today's date",
+        "2026-03-01"
+      ]
+    ]
   }
 }
