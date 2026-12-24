@@ -2,13 +2,12 @@
 
 The reusable version of the per-framework `DEPLOYMENT.md`. Every framework in this
 pillar is factored so that a future Microsoft Copilot Studio / Power Platform
-deployment is a wiring exercise, not a rebuild. Nothing here assumes a tenant or
-licence today; this describes the target architecture so the build is short when
-licensing is switched on.
+deployment is a wiring exercise, not a rebuild. Nothing here assumes any particular tenant or licence; it describes one
+possible target architecture.
 
 > **In plain terms:** Each framework is already split into the three things a
 > Microsoft AI agent needs — the calculator, the instructions, and the test pack —
-> so the bank can stand one up quickly once its Microsoft AI tooling is enabled,
+> so an institution that uses that platform can stand one up quickly,
 > without rebuilding the logic.
 
 ## The three-asset mapping (applies to every framework)

@@ -1,10 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target architecture
+Nothing here assumes any particular tenant or licence; it describes one possible target architecture
 so a future deployment is a wiring exercise, not a rebuild.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, the
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, the
 > assessment engine becomes a tool an agent calls when a product proposal is
 > submitted; the methodology becomes the agent's instructions and its explanation
 > of *why* a proposal got its tier, route, and conditions; and the synthetic

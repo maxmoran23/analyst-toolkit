@@ -1,10 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 This framework follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target
+Nothing here assumes any particular tenant or licence; it describes one possible target
 architecture so a future deployment is a wiring exercise, not a rebuild.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, the QA
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, the QA
 > engine becomes a tool an agent calls on every completed case file before
 > closure; the methodology becomes the agent's instructions and its explanation
 > of exactly why a file passed or came back; and the synthetic case files become

@@ -2,7 +2,7 @@
 
 > ILLUSTRATIVE / SYNTHETIC. Figures are produced by running the reference scorer over two seeded, fully synthetic populations whose exposure features are derived by the real `_lib/graph` taint propagation. No real address is represented. Numbers are emitted by `run_validation.py`, not authored.
 
-**Run:** seed `42` · 50,000 addresses · git `cb99279` · 2026-12-24 06:29 UTC
+**Run:** seed `42` · 50,000 addresses · git `ab15330` · 2026-12-24 07:29 UTC
 
 **Headline:** recall on high-risk addresses **1.0000** (false negatives: **0**), false-positive reduction **87.9%**, human review volume cut by **82.5%** (50,000 addresses → 8,741 to a human).
 

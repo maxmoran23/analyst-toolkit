@@ -72,14 +72,14 @@ The digest is a SHA-256 over the substantive metrics with volatile fields (times
 | [`investigations-case-qa/`](investigations-case-qa/) | 50,000 | 42 | 1.13s | `d2f4ef1` · 2026-07-10 05:09 UTC | `0adfa7eb40d35f11` |
 | [`jurisdiction-risk/`](jurisdiction-risk/) | 40,000 | 42 | 0.59s | `1afa8a7` · 2026-07-10 21:18 UTC | `b309d40e9ecc163b` |
 | [`npa-product-risk/`](npa-product-risk/) | 50,000 | 42 | 0.69s | `d2f4ef1` · 2026-07-10 05:09 UTC | `0a05434c0ea578b2` |
-| [`onchain-kyt-address-risk/`](onchain-kyt-address-risk/) | 50,000 | 42 | 1.14s | `cb99279` (dirty tree) · 2026-12-24 06:29 UTC | `51143a94d2d966b2` |
+| [`onchain-kyt-address-risk/`](onchain-kyt-address-risk/) | 50,000 | 42 | 2.4s | `ab15330` · 2026-12-24 07:29 UTC | `51143a94d2d966b2` |
 | [`onchain-osint-evidence/`](onchain-osint-evidence/) | 400 | 42 | 3.46s | `d2f4ef1` · 2026-07-10 05:09 UTC | `23f2f8c77e1c3737` |
 | [`pep-screening/`](pep-screening/) | 50,000 | 42 | 1.47s | `d2f4ef1` · 2026-07-10 05:09 UTC | `ed1e0a4129cfe2b2` |
 | [`qa-sampling/`](qa-sampling/) | 480,000 | 42 | 0.47s | `531971e` · 2026-07-10 05:15 UTC | `ffe79786d6a40587` |
-| [`red-flag-inventory/`](red-flag-inventory/) | 3,600 | 42 | 5.96s | `cb99279` (dirty tree) · 2026-12-24 07:17 UTC | `e10099039ea37f9e` |
+| [`red-flag-inventory/`](red-flag-inventory/) | 3,600 | 42 | 5.56s | `ab15330` · 2026-12-24 07:30 UTC | `e10099039ea37f9e` |
 | [`sanctions-name-screening/`](sanctions-name-screening/) | 50,000 | 42 | 2.49s | `d2f4ef1` · 2026-07-10 05:09 UTC | `94abc04ba1d4c354` |
 | [`sanctions-ownership-aggregation/`](sanctions-ownership-aggregation/) | 480 x 6 trials | 42 | 0.13s | commit not recorded · 2026-08-09 06:14 UTC | `35a7ac528033ba65` |
-| [`source-of-funds-corroboration/`](source-of-funds-corroboration/) | 6,000 | 42 | 11.73s | `cb99279` (dirty tree) · 2026-12-24 07:15 UTC | `7c75ace1cbb274fe` |
+| [`source-of-funds-corroboration/`](source-of-funds-corroboration/) | 6,000 | 42 | 6.74s | `ab15330` · 2026-12-24 07:30 UTC | `7c75ace1cbb274fe` |
 | [`tm-threshold-tuning/`](tm-threshold-tuning/) | 480,000 | 42 | 1.27s | `d2f4ef1` · 2026-07-10 05:10 UTC | `288b273adb50c058` |
 | [`transaction-monitoring/`](transaction-monitoring/) | 50,000 | 42 | 0.65s | `d2f4ef1` · 2026-07-10 05:10 UTC | `72260f724af88900` |
 | [`watchlist-knowledge-base/`](watchlist-knowledge-base/) | 3,000 | 42 | 0.31s | `d2f4ef1` · 2026-07-10 05:10 UTC | `a6357027fa3d0ea7` |

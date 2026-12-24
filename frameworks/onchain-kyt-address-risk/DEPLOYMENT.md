@@ -1,9 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target architecture.
+Nothing here assumes any particular tenant or licence; it describes one possible
+target architecture.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, the
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, the
 > disposition engine becomes a tool an agent calls on each KYT flag; the methodology
 > becomes the agent's instructions and its explanation of *why* an address was
 > cleared or escalated; and the synthetic addresses become the test pack that proves

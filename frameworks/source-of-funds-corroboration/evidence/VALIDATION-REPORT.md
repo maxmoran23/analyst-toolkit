@@ -2,7 +2,7 @@
 
 > ILLUSTRATIVE / SYNTHETIC. Figures are produced by running the reference engine over a seeded, fully synthetic population generated from a latent truth. No real customer, wallet, address or list entry is represented. Numbers are emitted by `run_validation.py`, not authored.
 
-**Run:** seed `42` · 6,000 customers · git `cb99279` · 2026-12-24 07:15 UTC
+**Run:** seed `42` · 6,000 customers · git `ab15330` · 2026-12-24 07:30 UTC
 
 **Headline:** of **1,353** planted declarations that the observed evidence contradicts or fails to support, **0** received STANDARD_REVIEW (exact one-sided 95% upper bound on the miss rate **0.22%**). **33.4%** of truthful declarations reached STANDARD_REVIEW; the rest were asked for information or escalated.
 

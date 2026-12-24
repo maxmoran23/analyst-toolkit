@@ -1,11 +1,11 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target
-architecture. Like the watchlist knowledge base, this package has a real live mode
+Nothing here assumes any particular tenant or licence; it describes one
+possible target architecture. Like the watchlist knowledge base, this package has a real live mode
 (fetching public data) in addition to the deployment mapping.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, this becomes
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, this becomes
 > the "pull the public blockchain evidence" button inside a case: an investigator's
 > agent calls it with an address, gets back the stamped evidence annex and CSVs,
 > and attaches them to the case file. The agent can explain every number because

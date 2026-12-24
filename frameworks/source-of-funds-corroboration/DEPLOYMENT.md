@@ -1,9 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target architecture.
+Nothing here assumes any particular tenant or licence; it describes one possible
+target architecture.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, the
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, the
 > corroboration engine becomes a tool an agent calls on each source-of-funds
 > declaration; the methodology becomes the agent's instructions and its explanation
 > of *why* a claim was or was not supported; and the synthetic customers become the
@@ -15,7 +16,7 @@ Nothing here assumes a tenant or licence today; it describes the target architec
 |---|---|---|
 | `score_declaration` — deterministic, declaration and wallet evidence in → tiers, overlay and route out | A **Power Platform custom connector** or **Azure Function**, called as a **Copilot Studio action/tool** | The corroboration logic, run server-side; the agent receives the route, the per-claim tiers and the reason codes, and never re-implements a rule. |
 | `METHODOLOGY.md` — contract, rules, and what the engine cannot detect | The **agent instructions** + grounding | The agent's contract (explain from reason codes only; never describe `STANDARD_REVIEW` as verification; never accept or refuse a customer) and its explainability script. |
-| `generate_synthetic_data.py` + `evidence/` + `reference-data/` | **Test cases** + pre-deployment validation pack | The synthetic declarations become the regression set; the validation report is the model-validation artifact for governance. |
+| `generate_synthetic_data.py` + `evidence/` + `reference-data/` | **Test cases** + pre-deployment validation pack | The synthetic declarations become the regression set; the validation report is a candidate input to an institution's own model validation. |
 
 ## The connector schema
 

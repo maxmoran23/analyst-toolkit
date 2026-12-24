@@ -2,7 +2,7 @@
 
 > ILLUSTRATIVE / SYNTHETIC. Every publication, issuer, quote, red flag and regulatory item in this run is generated. The numbers describe the engine on this population. They are not a claim about any real publication or about live performance.
 
-**Run:** seed `42` · 600 inventory entries · 3,600 candidates · 800 regulatory matters x 3 scans · git `cb99279` · 2026-12-24 07:17 UTC
+**Run:** seed `42` · 600 inventory entries · 3,600 candidates · 800 regulatory matters x 3 scans · git `ab15330` · 2026-12-24 07:30 UTC
 
 **Headline:** 0 false merges among 2,174 candidates whose latent concept is not in the inventory; 0 of 270 unverifiable quotes accepted; 12 of 12 structural gates passed. The price of that safety is stated in section 7: 204 of 861 true variants were merged automatically, 530 went to review and 127 were proposed as new entries.
 

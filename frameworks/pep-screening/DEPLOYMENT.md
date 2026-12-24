@@ -1,10 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target
-architecture so the build is short when licensing is switched on.
+Nothing here assumes any particular tenant or licence; it describes one possible
+target architecture.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, this
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, this
 > engine does not have to be rebuilt. The scoring code becomes a tool the AI
 > assistant calls on each PEP alert; the methodology becomes the assistant's
 > instructions and its script for explaining *why* an alert was cleared or

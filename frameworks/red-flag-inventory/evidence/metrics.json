@@ -468,9 +468,9 @@
       "python": "3.14.7"
     },
     "framework": "red-flag-inventory",
-    "generated_utc": "2026-12-24 07:17 UTC",
-    "git_dirty": true,
-    "git_sha": "cb99279",
+    "generated_utc": "2026-12-24 07:30 UTC",
+    "git_dirty": false,
+    "git_sha": "ab15330",
     "horizon_scans": 3,
     "intake_sha256": "26add2186423c5142d31c5ac2d435ea88c52bfc9006309c063287775c22f6889",
     "inventory_sha256": "2d86e163632b6e4663051cd36e7a8d7dce3c912f6c08c78817dfd25e99cc5070",
@@ -494,7 +494,7 @@
       "run_validation.py": "ea5aada66d3f5841c8236973aa292600983917779f417a67988427d7bcbe8518"
     },
     "trials": 3,
-    "wall_clock_seconds": 5.96
+    "wall_clock_seconds": 5.56
   },
   "operating_point": {
     "bound": {

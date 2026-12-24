@@ -43,7 +43,7 @@ cd frameworks/source-of-funds-corroboration
 python3 run_validation.py --seed 42 --customers 6000 --trials 4
 ```
 
-Pure Python standard library: nothing to install, no network access, about 12 seconds. It prints
+Pure Python standard library: nothing to install, no network access, about 7 seconds. It prints
 the same figures published on this page. A continuous-integration job re-runs it on every
 change, on a machine the author does not control — the
 [workflow](../../.github/workflows/validate.yml) is public, and every claim across the

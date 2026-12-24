@@ -2,11 +2,11 @@
 
 This framework is already factored into the three assets a future Microsoft
 Copilot Studio / Power Platform deployment needs, so switching licensing on is a
-wiring exercise, not a rebuild. Nothing here assumes a tenant or licence today; it
-describes the target architecture. The reusable version of this mapping is in
+wiring exercise, not a rebuild. Nothing here assumes any particular tenant or licence; it describes one
+possible target architecture. The reusable version of this mapping is in
 [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, this engine
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, this engine
 > does not have to be rebuilt. The scoring code becomes a "tool" the AI assistant
 > calls; the methodology becomes the assistant's instructions for how to explain
 > itself; and the synthetic test cases become the test pack that proves the
@@ -31,7 +31,7 @@ describes the target architecture. The reusable version of this mapping is in
   the agent presents them and assembles evidence for a person. Auto-block and
   filing stay out of the automated path — the same posture the engine enforces in
   code is the posture the agent inherits.
-- **Plug-and-play, not pre-wired.** When licensing is switched on, the connector
+- **Plug-and-play, not pre-wired.** On deployment, the connector
   schema (the `Disposition` shape), the agent instructions (`METHODOLOGY.md`), and
   the test pack (`evidence/`) already exist.
 

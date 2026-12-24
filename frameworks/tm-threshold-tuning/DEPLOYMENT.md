@@ -1,9 +1,10 @@
 # Deployment — mapping to Microsoft Copilot Studio / Power Platform
 
 Follows the shared pattern in [`../DEPLOYMENT-PATTERN.md`](../DEPLOYMENT-PATTERN.md).
-Nothing here assumes a tenant or licence today; it describes the target architecture.
+Nothing here assumes any particular tenant or licence; it describes one possible
+target architecture.
 
-> **In plain terms:** When the bank turns on its Microsoft AI tooling, the tuning
+> **In plain terms:** When an institution deploys this on Copilot Studio or Power Platform, the tuning
 > engine becomes a tool an agent runs on each monitoring rule on a schedule; the
 > methodology becomes the agent's instructions and its explanation of *why* a
 > threshold should move; and the synthetic rules become the test pack that proves it
