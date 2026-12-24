@@ -49,7 +49,11 @@ benign categories (licensed exchange, blue-chip DeFi, merchant, mining pool) 0.0
 
 ## 3. Disposition rules (in firing order)
 
-Named clear causes first; the risk score only ranks what survives.
+Named clear causes first; the risk score only ranks what survives. Each rule's name
+is returned as `Disposition.cause`, a stable code from `scorer.CAUSES`
+(`benign_category`, `broken_intermediary`, `de_minimis`, `distance_not_published`,
+`diluted_distant`, `material_exposure` for rule 6, `residual_exposure` for rule 7), so
+dispositions can be counted and sampled by cause without parsing the reason text.
 
 1. **AUTO_CLEAR — benign_category.** The category severity is 0 (a licensed exchange,
    blue-chip DeFi, merchant) — the exposure is not illicit at all.
@@ -173,7 +177,14 @@ through a one-line policy: exposure at or above 0.04 goes to review, everything 
 clears. The report states the comparison in plain words whichever way it falls. On
 observed features the two policies can only disagree in two places: the rule set
 clears an address past the hop limit that the cutoff keeps, and the rule set keeps an
-address with no published distance that the cutoff clears.
+address with no published distance that the cutoff clears. §3c explains why.
+
+**Six seeds, three held out.** The head-to-head is repeated on six fixed run seeds
+whatever `--seed` is: `TUNING_SEEDS` (42 to 44), the only seeds the redesign attempt
+in §3c was designed on, and `HELD_OUT_SEEDS` (45 to 47), first scored after the harness
+was fixed. The stress structural gate applies to all six. The held-out seeds share
+the generator, so they guard against a result that depends on the seeds examined and
+nothing more.
 
 **What the materiality definition leaves out.** The definition is a stated choice,
 and the engine clears below it by design. On error-free features rule 5 clears any
@@ -191,6 +202,74 @@ materiality line, is not modelled, and the engine's input contract (one stronges
 exposure) could not represent it. The gate shows that misses come from wrong inputs.
 It does not make wrong inputs tolerable.
 
+## 3c. What the rule set claims, and what it does not
+
+**The claim.** The rules attach a stated reason and a cause code to every
+disposition, split what stays open into ESCALATE and ANALYST_REVIEW, and hold an
+address with no published distance for review. **The rules are not claimed to
+improve recall or review volume over a single exposure cutoff at the dilution
+floor.** On the stress population the rule set had fewer misses than that cutoff on
+none of the six seeds (report section 7.6).
+
+**Why the named causes cannot separate from the cutoff.** This is arithmetic.
+`exposure = severity × Π(value share × hop_decay)`, so exposure never exceeds the
+value share and is 0 whenever severity is 0.
+
+| Rule | Why the cutoff already makes the same decision |
+|---|---|
+| 1 benign_category | Severity 0 gives exposure 0, below any positive cutoff |
+| 2 broken_intermediary | The graph layer returns exposure 0 behind a breaker |
+| 3 de_minimis | Value share under 0.02 gives exposure under 0.02, below the 0.04 cutoff |
+| 5 diluted_distant, exposure trigger | The dilution floor is the cutoff |
+| 5 diluted_distant, hop trigger | **Can differ.** Clears an address past the hop limit whose exposure is still at or above the floor |
+| 4 distance_not_published | **Can differ.** Keeps an address the cutoff would clear |
+
+So the rule set equals the cutoff plus the clears the hop limit adds and the holds
+rule 4 adds. The clause audit in report section 7.7 counts each. On the stress
+population the hop-limit clears include truly tainted addresses whose distance was
+inflated by unlabelled relay wallets, and the rule-4 holds the cutoff would have
+cleared are almost never truly tainted, so the rule set ends up with more misses and
+more reviews than the cutoff.
+
+**Why no rule on these inputs closes the gap.** The misses fall in two groups.
+
+- *Behind a zero exposure.* A serious source mislabelled as benign or unlabelled, or
+  an ordinary intermediary flagged as a commingling service, arrives with exposure
+  0. Category, exposure and flag cannot tell it from the far larger number of
+  addresses where zero is correct. Only the value share narrows the search, and the
+  yield of reviewing zero-exposure addresses with a material value share is a small
+  fraction of the yield of the existing queue (section 7.7 gives both figures).
+- *On the exposure scale.* An understated value share, an inflated distance or a
+  serious source relabelled as a lower-severity category all lower exposure. The
+  cutoff ranks on exposure already.
+
+**The redesign test.** Whether distance and value share, used separately, could
+recover the second group is an empirical question, and `run_validation.py` tests it
+(`redesign_test`, report section 7.8). Addresses are placed in cells by commingling
+flag, observed distance and value-share band. Cells are ranked by truly tainted rate
+on the fitting seeds and kept in rank order within the cutoff's own review count.
+The kept cells are then scored on a seed that took no part in the fit: each tuning
+seed in turn with the other two as the fit, then each held-out seed with all three
+tuning seeds as the fit. The ranking uses ground-truth labels, so it measures what
+the inputs contain. It is not an engine.
+
+Two arms are reported. Re-ranking serious-labelled addresses only, with every other
+label left to the cutoff, did not beat the cutoff. Re-ranking every label did, by
+sending fewer grey-labelled addresses to a human. That gain comes from the stress
+population's definition of the positive class, which excludes grey sources, so every
+grey review dropped is free there. Adopting it would fit the engine to the
+generator's definition of truth. Whether exposure to a high-risk exchange, a gambling
+service or an unhosted wallet deserves a human is a policy decision, and this
+population cannot make it. No rule was changed.
+
+**The hop limit.** Rule 5's hop trigger is the one clause measured to cost misses.
+The harness reports the rule set re-scored with `max_actionable_hops` at the trace
+horizon as a sensitivity (section 7.6): misses come level with the cutoff and review
+volume rises. The default is left at 4. Where to draw a distance limit is a policy
+statement for the deploying institution, and the sensitivity row states what this
+one costs when unlabelled relay wallets inflate the observed distance.
+[`tuning.md`](tuning.md) says how to read it.
+
 ## 4. Tunable constants
 
 `scorer.Config`: `deminimis_fraction` (0.02), `max_actionable_hops` (4),
@@ -201,7 +280,10 @@ severities and the propagation `hop_decay` are the deeper calibration surface. S
 The stress population has its own constants, all in `stress_population.py` and none
 shared with the engine: the materiality definition, the latent path distributions,
 and the assumed error rates. `run_validation.py` holds the naive baseline cutoff
-(`NAIVE_EXPOSURE_CUTOFF`) and the default stress size (`STRESS_ADDRESSES_DEFAULT`).
+(`NAIVE_EXPOSURE_CUTOFF`), the default stress size (`STRESS_ADDRESSES_DEFAULT`), the
+seed split (`TUNING_SEEDS`, `HELD_OUT_SEEDS`) and the redesign test's band edges and
+shrinkage prior (`RERANK_*`). The redesign-test constants were fixed on the tuning
+seeds before the held-out seeds were scored.
 
 ## 5. Governance and boundaries
 

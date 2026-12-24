@@ -19,6 +19,12 @@ not hand-written.
 
 Both gates are BUILD GATES: the harness exits non-zero when either is breached.
 
+The stress comparison against a bare exposure cutoff is repeated on six fixed run
+seeds: TUNING_SEEDS, the only seeds the redesign attempt was designed on, and
+HELD_OUT_SEEDS. The redesign test re-ranks the engine's own inputs on some seeds and
+scores the ranking on a seed it never saw, to measure whether any rule over those
+inputs could beat the cutoff. All of it is emitted; none of it changes a disposition.
+
 Usage:
     python3 run_validation.py
     python3 run_validation.py --addresses 200000
@@ -28,7 +34,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
+import dataclasses
 import datetime
 import json
 import os
@@ -61,6 +69,49 @@ STRESS_SEED_OFFSET = 1_000_003   # stress stream is independent of the construct
 # Miss-cause buckets beyond the single injected errors in SP.ERROR_TYPES.
 CAUSE_SEVERAL = "several_errors_each_sufficient"
 CAUSE_COMBINATION = "errors_in_combination"
+
+# Six fixed run seeds for the stress head-to-head, whatever --seed is. The redesign
+# attempt looked at the tuning seeds only; the held-out seeds were first scored after
+# this harness was fixed.
+TUNING_SEEDS = (42, 43, 44)
+HELD_OUT_SEEDS = (45, 46, 47)
+
+# Clause audit rows: the scorer's cause codes in firing order, with rule 5 split into
+# its two triggers so the hop limit can be counted on its own.
+AUDIT_CAUSES = (
+    ("benign_category", "clear", "label has severity 0"),
+    ("broken_intermediary", "clear", "commingling flag set"),
+    ("de_minimis", "clear", "value share under the de-minimis fraction"),
+    ("exposure_under_floor", "clear", "exposure under the dilution floor"),
+    ("beyond_hop_limit", "clear", "observed distance past the hop limit, exposure at or "
+                                  "above the floor"),
+    ("distance_not_published", "keep", "no published distance; held for review"),
+    ("material_exposure", "keep", "exposure at or above the escalation floor"),
+    ("residual_exposure", "keep", "left open for analyst review"),
+)
+
+# Redesign test: value-share band edges, and the prior that shrinks a cell's truly
+# tainted rate so a near-empty cell cannot rank first by chance. Fixed on the tuning
+# seeds before the held-out seeds were scored.
+RERANK_SHARE_BANDS = (0.02, 0.04, 0.06, 0.08, 0.10, 0.125, 0.15, 0.1875, 0.25, 0.3125,
+                      0.40, 0.60)
+RERANK_PRIOR_TAINTED = 0.5
+RERANK_PRIOR_ADDRESSES = 10
+RERANK_ARMS = (
+    ("serious_labels", "Serious labels re-ranked; every other label left to the cutoff"),
+    ("all_labels", "Every label re-ranked"),
+)
+ROLE_LABEL = {"tuning": "tuning", "held_out": "held out",
+              "tuning_left_out": "tuning, left out"}
+RERANK_COUNTS = ("misses", "human_reviewed", "serious_label_reviews", "grey_label_reviews",
+                 "benign_or_absent_label_reviews")
+
+
+def _label_class(label):
+    """Class of an OBSERVED label, in the stress taxonomy's vocabulary."""
+    if label in SP.SERIOUS:
+        return "serious"
+    return "grey" if label in SP.GREY else "benign_or_absent"
 
 
 def _hops(v):
@@ -193,7 +244,7 @@ def _policy_summary(n_tainted, misses, reviewed, tainted_reviewed, total):
             "tainted_per_100_reviewed": round(100 * tainted_reviewed / reviewed, 2) if reviewed else 0.0}
 
 
-def head_to_head_verdict(rule, naive):
+def head_to_head_verdict(rule, naive, subject="The rule set", where="on this population"):
     """The comparison in plain words, chosen from the computed counts. Returns
     (code, sentence). A false negative outweighs review cost in this framework's
     error posture, so more misses is a loss whatever the volume does."""
@@ -205,38 +256,49 @@ def head_to_head_verdict(rule, naive):
                   "while sending fewer addresses to a human" if rv < nv else
                   "at the same review volume")
         return ("does_not_beat",
-                "**The rule set does not beat the naive cutoff on this population.** It "
+                f"**{subject} does not beat the naive cutoff {where}.** It "
                 f"misses more truly tainted addresses {volume} {counts}.")
     if rm == nm:
         if rv < nv:
             return ("matches_misses_fewer_reviews",
-                    "The rule set matches the naive cutoff on misses and sends fewer "
+                    f"{subject} matches the naive cutoff on misses and sends fewer "
                     f"addresses to a human {counts}. Lower review volume is its only "
-                    "advantage on this population.")
+                    f"advantage {where}.")
         if rv == nv:
             return ("indistinguishable",
-                    "**The rule set does not beat the naive cutoff on this population.** "
+                    f"**{subject} does not beat the naive cutoff {where}.** "
                     f"The two are indistinguishable {counts}.")
         return ("does_not_beat",
-                "**The rule set does not beat the naive cutoff on this population.** It "
+                f"**{subject} does not beat the naive cutoff {where}.** It "
                 f"misses the same number of truly tainted addresses and sends more to a "
                 f"human {counts}.")
     if rv <= nv:
         return ("beats",
-                "The rule set beats the naive cutoff on this population: fewer misses "
+                f"{subject} beats the naive cutoff {where}: fewer misses "
                 f"with no more review volume {counts}.")
     return ("trade",
-            "The rule set misses fewer truly tainted addresses than the naive cutoff but "
+            f"{subject} misses fewer truly tainted addresses than the naive cutoff {where} but "
             f"sends more addresses to a human {counts}: {rv - nv:,} additional reviews for "
             f"{nm - rm:,} fewer misses, about {(rv - nv) / (nm - rm):.0f} reviews per "
             "avoided miss. That is a trade, not a clean win.")
 
 
+def audit_cause(disposition, features, config):
+    """The scorer's cause code, with rule 5 split into its two triggers."""
+    if disposition.cause != "diluted_distant":
+        return disposition.cause
+    return ("exposure_under_floor" if features["exposure"] < config.dilution_floor
+            else "beyond_hop_limit")
+
+
 def run_stress(n, seed, config):
     """Score the stress population on its observed and its error-free features.
 
-    Returns (summary, unattributable). `unattributable` lists truly tainted addresses
-    the engine auto-cleared on error-free features; a non-empty list fails the build.
+    Returns (summary, unattributable, cases). `unattributable` lists truly tainted
+    addresses the engine auto-cleared on error-free features; a non-empty list fails
+    the build. `cases` is one compact tuple per address for the redesign test:
+    (truly tainted, observed label, commingling flag, observed distance or -1,
+    observed value share, kept by the naive cutoff).
     """
     stress_seed = seed + STRESS_SEED_OFFSET
     rows = SP.make_population(n, random.Random(stress_seed))
@@ -254,8 +316,21 @@ def run_stress(n, seed, config):
         "rule_clear_naive_keep", "rule_clear_naive_keep_tainted",
         "rule_clear_naive_keep_beyond_hop_limit",
         "rule_keep_naive_clear", "rule_keep_naive_clear_tainted",
-        "rule_keep_naive_clear_no_distance")}
+        "rule_keep_naive_clear_no_distance",
+        "relaxed_miss", "relaxed_reviewed", "relaxed_tainted_reviewed")}
     unattributable = []
+    # The rule set with the hop limit moved out to the trace horizon, so rule 5 can no
+    # longer clear on distance alone. Reported as a sensitivity, never as the engine.
+    horizon = SP.describe()["trace_horizon"]
+    relaxed = dataclasses.replace(config, max_actionable_hops=horizon)
+    audit = {name: {"decision": decision, "addresses": 0, "truly_tainted": 0,
+                    "cutoff_decides_otherwise": 0, "truly_tainted_among_those": 0}
+             for name, decision, _ in AUDIT_CAUSES}
+    material_share = SP.describe()["material_share"]
+    zero = {kind: {"addresses": 0, "truly_tainted": 0, "with_material_value_share": 0,
+                   "truly_tainted_with_material_value_share": 0}
+            for kind in ("benign_or_absent_label", "commingling_flag")}
+    cases = []
 
     for r in rows:
         true_f = view_features(SP.attribution_view(r, ()))
@@ -266,6 +341,26 @@ def run_stress(n, seed, config):
         rule_clear = obs_d.decision == "AUTO_CLEAR"
         naive_keep = obs_f["exposure"] >= NAIVE_EXPOSURE_CUTOFF
         naive_true_keep = true_f["exposure"] >= NAIVE_EXPOSURE_CUTOFF
+
+        relaxed_keep = score_features(obs_f, relaxed).decision != "AUTO_CLEAR"
+        tally["relaxed_reviewed"] += relaxed_keep
+        entry = audit[audit_cause(obs_d, obs_f, config)]
+        entry["addresses"] += 1
+        entry["truly_tainted"] += tainted
+        if rule_clear == naive_keep:     # the cutoff makes the opposite decision
+            entry["cutoff_decides_otherwise"] += 1
+            entry["truly_tainted_among_those"] += tainted
+        if obs_f["exposure"] <= 0.0:
+            kind = ("benign_or_absent_label"
+                    if S.CATEGORY_SEVERITY[obs_f["top_category"]] <= 0.0 else "commingling_flag")
+            zero[kind]["addresses"] += 1
+            zero[kind]["truly_tainted"] += tainted
+            if obs_f["amount_fraction"] >= material_share:
+                zero[kind]["with_material_value_share"] += 1
+                zero[kind]["truly_tainted_with_material_value_share"] += tainted
+        cases.append((tainted, obs_f["top_category"], obs_f["via_breaker"],
+                      -1 if obs_f["hops"] is None else obs_f["hops"],
+                      obs_f["amount_fraction"], naive_keep))
 
         funnels["observed"][obs_d.decision] += 1
         funnels["error_free"][true_d.decision] += 1
@@ -297,6 +392,8 @@ def run_stress(n, seed, config):
         if not tainted:
             continue
         tally["tainted"] += 1
+        tally["relaxed_miss"] += not relaxed_keep
+        tally["relaxed_tainted_reviewed"] += relaxed_keep
         tally["rule_obs_tainted_reviewed"] += not rule_clear
         tally["naive_obs_miss"] += not naive_keep
         tally["naive_obs_tainted_reviewed"] += naive_keep
@@ -341,10 +438,20 @@ def run_stress(n, seed, config):
     naive_true = _policy_summary(n_t, tally["naive_true_miss"], tally["naive_true_reviewed"],
                                  tally["naive_true_tainted_reviewed"], total)
     code, sentence = head_to_head_verdict(rule_obs, naive_obs)
+    rule_relaxed = _policy_summary(n_t, tally["relaxed_miss"], tally["relaxed_reviewed"],
+                                   tally["relaxed_tainted_reviewed"], total)
+    rule_relaxed["max_actionable_hops"] = horizon
+    zero_total = {key: sum(z[key] for z in zero.values())
+                  for key in ("addresses", "truly_tainted", "with_material_value_share",
+                              "truly_tainted_with_material_value_share")}
+    zero_total["material_value_share"] = material_share
     summary = {
         "addresses": total, "seed": stress_seed, "truly_tainted": n_t,
         "definition": SP.describe(),
-        "rule_set": {"observed": rule_obs, "error_free": rule_true},
+        "rule_set": {"observed": rule_obs, "error_free": rule_true,
+                     "hop_limit_at_trace_horizon": rule_relaxed},
+        "clause_audit": audit,
+        "zero_observed_exposure": {**zero_total, "by_reason": zero},
         "funnel": funnels["observed"], "funnel_error_free": funnels["error_free"],
         "review_priorities": priorities,
         "misses_by_cause": causes,
@@ -365,7 +472,136 @@ def run_stress(n, seed, config):
         "structural_gate": {"truly_tainted_auto_cleared_on_error_free_features": len(unattributable),
                             "passed": not unattributable},
     }
-    return summary, unattributable
+    return summary, unattributable, cases
+
+
+def _counts(policy):
+    return {"misses": policy["misses"], "human_reviewed": policy["human_reviewed"]}
+
+
+def six_seed_summary(by_seed, n):
+    """The stress head-to-head on TUNING_SEEDS and HELD_OUT_SEEDS, per seed and pooled."""
+    rows = []
+    for seed in TUNING_SEEDS + HELD_OUT_SEEDS:
+        st = by_seed[seed]
+        h2h = st["head_to_head"]
+        rows.append({
+            "seed": seed, "role": "tuning" if seed in TUNING_SEEDS else "held_out",
+            "stress_seed": st["seed"], "truly_tainted": st["truly_tainted"],
+            "rule_set": _counts(st["rule_set"]["observed"]),
+            "naive_cutoff": _counts(st["naive_baseline"]["observed"]),
+            "rule_set_hop_limit_at_trace_horizon":
+                _counts(st["rule_set"]["hop_limit_at_trace_horizon"]),
+            "cleared_by_rule_set_only": {
+                k: h2h["cleared_by_rule_set_kept_by_cutoff"][k]
+                for k in ("addresses", "truly_tainted")},
+            "kept_by_rule_set_only": {
+                k: h2h["kept_by_rule_set_cleared_by_cutoff"][k]
+                for k in ("addresses", "truly_tainted")},
+            "verdict": h2h["verdict"],
+            "truly_tainted_auto_cleared_on_error_free_features":
+                st["structural_gate"]["truly_tainted_auto_cleared_on_error_free_features"]})
+    policies = ("rule_set", "naive_cutoff", "rule_set_hop_limit_at_trace_horizon")
+    groups = {}
+    for role, seeds in (("tuning", TUNING_SEEDS), ("held_out", HELD_OUT_SEEDS),
+                        ("all", TUNING_SEEDS + HELD_OUT_SEEDS)):
+        sel = [r for r in rows if r["seed"] in seeds]
+        agg = {"seeds": list(seeds), "truly_tainted": sum(r["truly_tainted"] for r in sel)}
+        for p in policies:
+            agg[p] = {k: sum(r[p][k] for r in sel) for k in ("misses", "human_reviewed")}
+        for key in ("cleared_by_rule_set_only", "kept_by_rule_set_only"):
+            agg[key] = {k: sum(r[key][k] for r in sel) for k in ("addresses", "truly_tainted")}
+        agg["seeds_with_fewer_misses_than_cutoff"] = sum(
+            1 for r in sel if r["rule_set"]["misses"] < r["naive_cutoff"]["misses"])
+        agg["seeds_beating_cutoff"] = sum(1 for r in sel if r["verdict"] == "beats")
+        kind = {"tuning": "tuning ", "held_out": "held-out ", "all": ""}[role]
+        agg["verdict"], agg["verdict_sentence"] = head_to_head_verdict(
+            agg["rule_set"], agg["naive_cutoff"],
+            where=f"pooled over the {len(sel)} {kind}seeds")
+        agg["hop_limit_at_trace_horizon_verdict"], _ = head_to_head_verdict(
+            agg["rule_set_hop_limit_at_trace_horizon"], agg["naive_cutoff"])
+        groups[role] = agg
+    return {"tuning_seeds": list(TUNING_SEEDS), "held_out_seeds": list(HELD_OUT_SEEDS),
+            "addresses_per_seed": n, "rows": rows, "groups": groups}
+
+
+# ------------------------------------------------------------------- redesign test
+
+def _rerank_scope(case, arm):
+    return arm == "all_labels" or case[1] in SP.SERIOUS
+
+
+def _rerank_cell(case, arm):
+    band = bisect.bisect(RERANK_SHARE_BANDS, case[4])
+    if arm == "serious_labels":
+        return (case[2], case[3], band)
+    return ("serious" if case[1] in SP.SERIOUS else case[1], case[2], case[3], band)
+
+
+def rerank_fold(fit_cases, test_cases, arm):
+    """Rank cells by truly-tainted rate on the fitting cases, keep them in rank order
+    within the cutoff's own review count there, then score the kept set on test cases
+    that took no part in the fit. Addresses outside the arm's scope follow the cutoff."""
+    cells = {}
+    budget = 0
+    for case in fit_cases:
+        if not _rerank_scope(case, arm):
+            continue
+        cell = cells.setdefault(_rerank_cell(case, arm), [0, 0])
+        cell[0] += 1
+        cell[1] += case[0]
+        budget += case[5]
+    ranked = sorted(cells.items(), key=lambda kv: (
+        -(kv[1][1] + RERANK_PRIOR_TAINTED) / (kv[1][0] + RERANK_PRIOR_ADDRESSES), kv[0]))
+    kept, used = set(), 0
+    for cell, (count, _) in ranked:
+        if used + count <= budget:      # a cell that does not fit is skipped
+            kept.add(cell)
+            used += count
+    out = {name: {key: 0 for key in RERANK_COUNTS} for name in ("cutoff", "reranked")}
+    for case in test_cases:
+        cutoff_keep = case[5]
+        keep = (_rerank_cell(case, arm) in kept) if _rerank_scope(case, arm) else cutoff_keep
+        for name, k in (("cutoff", cutoff_keep), ("reranked", keep)):
+            out[name]["human_reviewed"] += k
+            out[name]["misses"] += case[0] and not k
+            if k:
+                out[name][_label_class(case[1]) + "_label_reviews"] += 1
+    out["cells_fitted"] = len(cells)
+    out["cells_kept"] = len(kept)
+    return out
+
+
+def redesign_test(cases_by_seed):
+    """Leave-one-seed-out over the tuning seeds, then fit on all tuning seeds and score
+    each held-out seed. Tests what the engine's inputs contain; it is not a candidate
+    engine and changes no disposition."""
+    folds = [(t, "tuning_left_out", tuple(s for s in TUNING_SEEDS if s != t))
+             for t in TUNING_SEEDS]
+    folds += [(h, "held_out", TUNING_SEEDS) for h in HELD_OUT_SEEDS]
+    arms = {}
+    for arm, _ in RERANK_ARMS:
+        rows = []
+        for test_seed, role, fit_seeds in folds:
+            fit = [case for s in fit_seeds for case in cases_by_seed[s]]
+            res = rerank_fold(fit, cases_by_seed[test_seed], arm)
+            code, _ = head_to_head_verdict(res["reranked"], res["cutoff"])
+            rows.append({"test_seed": test_seed, "role": role, "fit_seeds": list(fit_seeds),
+                         **res, "verdict": code})
+        pooled = {}
+        for role in ("tuning_left_out", "held_out"):
+            sel = [r for r in rows if r["role"] == role]
+            agg = {p: {k: sum(r[p][k] for r in sel) for k in RERANK_COUNTS}
+                   for p in ("cutoff", "reranked")}
+            agg["verdict"], _ = head_to_head_verdict(agg["reranked"], agg["cutoff"])
+            agg["seeds"] = len(sel)
+            agg["seeds_where_reranking_beats_cutoff"] = sum(
+                1 for r in sel if r["verdict"] == "beats")
+            pooled[role] = agg
+        arms[arm] = {"folds": rows, "pooled": pooled}
+    return {"share_bands": list(RERANK_SHARE_BANDS),
+            "prior": {"tainted": RERANK_PRIOR_TAINTED, "addresses": RERANK_PRIOR_ADDRESSES},
+            "arms": arms}
 
 
 def _git_sha():
@@ -568,6 +804,256 @@ def render_stress_section(stress, config, A):
         A(f"| `{name}` | {SP.STRATUM_MEANING[name]} | {st['total']:,} | {st['AUTO_CLEAR']:,} | "
           f"{st['ANALYST_REVIEW']:,} | {st['ESCALATE']:,} | {st['auto_cleared_error_free']:,} |")
     A("")
+    render_six_seed_section(stress, A)
+    render_clause_audit_section(stress, config, A)
+    render_redesign_section(stress, A)
+
+
+def _pair(policy):
+    return f"{policy['misses']:,} / {policy['human_reviewed']:,}"
+
+
+def _only(entry):
+    return f"{entry['addresses']:,} ({entry['truly_tainted']:,})"
+
+
+def _seed_span(seeds):
+    return f"{seeds[0]} to {seeds[-1]}"
+
+
+def render_six_seed_section(stress, A):
+    six = stress["six_seed"]
+    groups = six["groups"]
+    horizon = stress["rule_set"]["hop_limit_at_trace_horizon"]["max_actionable_hops"]
+    tune, held = _seed_span(six["tuning_seeds"]), _seed_span(six["held_out_seeds"])
+    A("### 7.6 Six seeds — three used for the redesign attempt, three held out")
+    A(f"Sections 7.1 to 7.5 report one seed. This is the same comparison on six fixed run "
+      f"seeds, {six['addresses_per_seed']:,} stress addresses each. Seeds {tune} are the "
+      f"only seeds the redesign attempt in 7.8 was designed on. Seeds {held} were held out "
+      "of that work and scored after the harness was fixed. No engine constant changed as "
+      "a result of the attempt, so there is no tuned value for the held-out seeds to "
+      "protect. They are reported so a reader can check that neither this comparison nor "
+      "the redesign test depends on which seeds were looked at.")
+    A("")
+    A("Each policy cell is misses / addresses to a human. The two `only` columns count the "
+      "addresses where the policies disagree, with the truly tainted among them in "
+      "brackets.")
+    A("")
+    A(f"| Run seed | Role | Truly tainted | Rule set | Naive cutoff | Cleared by rule set "
+      f"only | Kept by rule set only | Rule set, hop limit at {horizon} | Clears on "
+      "error-free features |")
+    A("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for r in six["rows"]:
+        A(f"| {r['seed']} | {ROLE_LABEL[r['role']]} | {r['truly_tainted']:,} | "
+          f"{_pair(r['rule_set'])} | {_pair(r['naive_cutoff'])} | "
+          f"{_only(r['cleared_by_rule_set_only'])} | {_only(r['kept_by_rule_set_only'])} | "
+          f"{_pair(r['rule_set_hop_limit_at_trace_horizon'])} | "
+          f"{r['truly_tainted_auto_cleared_on_error_free_features']} |")
+    for role, label in (("tuning", f"**Seeds {tune}**"), ("held_out", f"**Seeds {held}**")):
+        g = groups[role]
+        A(f"| {label} | pooled | {g['truly_tainted']:,} | {_pair(g['rule_set'])} | "
+          f"{_pair(g['naive_cutoff'])} | {_only(g['cleared_by_rule_set_only'])} | "
+          f"{_only(g['kept_by_rule_set_only'])} | "
+          f"{_pair(g['rule_set_hop_limit_at_trace_horizon'])} | |")
+    A("")
+    t, h, every = groups["tuning"], groups["held_out"], groups["all"]
+    A(f"The rule set had fewer misses than the cutoff on "
+      f"**{t['seeds_with_fewer_misses_than_cutoff']} of {len(t['seeds'])}** tuning seeds and "
+      f"**{h['seeds_with_fewer_misses_than_cutoff']} of {len(h['seeds'])}** held-out seeds.")
+    A("")
+    A(f"- Tuning seeds. {t['verdict_sentence']}")
+    A(f"- Held-out seeds. {h['verdict_sentence']}")
+    A("")
+    relaxed_all = every["rule_set_hop_limit_at_trace_horizon"]
+    only = every["cleared_by_rule_set_only"]
+    queue_rate = (100 * (every["truly_tainted"] - every["rule_set"]["misses"])
+                  / every["rule_set"]["human_reviewed"])
+    only_rate = 100 * only["truly_tainted"] / only["addresses"] if only["addresses"] else 0.0
+    A(f"**What the hop limit costs.** The last policy column re-scores the rule set with "
+      f"`max_actionable_hops` moved from its default to the trace horizon ({horizon}), so "
+      "rule 5 can no longer clear on distance alone. It is a sensitivity, not the engine. "
+      f"Pooled over the six seeds it has {relaxed_all['misses']:,} misses against the "
+      f"cutoff's {every['naive_cutoff']['misses']:,} and the rule set's "
+      f"{every['rule_set']['misses']:,}, and sends {relaxed_all['human_reviewed']:,} "
+      f"addresses to a human against {every['naive_cutoff']['human_reviewed']:,} and "
+      f"{every['rule_set']['human_reviewed']:,}. The default hop limit clears "
+      f"{only['addresses']:,} addresses the cutoff keeps, {only['truly_tainted']:,} of them "
+      f"truly tainted. That is {only_rate:.1f} truly tainted per 100 cleared; the queue the "
+      f"rule set does send to a human holds {queue_rate:.1f} per 100.")
+    A("")
+
+
+CLEAR_TRIGGERS = sum(1 for _, decision, _ in AUDIT_CAUSES if decision == "clear")
+
+
+def redundant_clear_triggers(audit):
+    """Clearing triggers that never cleared an address the naive cutoff keeps."""
+    return [name for name, decision, _ in AUDIT_CAUSES
+            if decision == "clear" and audit[name]["cutoff_decides_otherwise"] == 0]
+
+
+def render_clause_audit_section(stress, config, A):
+    audit = stress["clause_audit"]
+    zero = stress["zero_observed_exposure"]
+    rule_misses = stress["rule_set"]["observed"]["misses"]
+    naive = stress["naive_baseline"]
+    naive_misses = naive["observed"]["misses"]
+    A("### 7.7 Why the named causes do not separate from the cutoff")
+    A("Observed features, run seed. Every disposition carries a cause code "
+      "(`scorer.CAUSES`); rule 5 is split here into its two triggers. `Cutoff decides "
+      "otherwise` counts the addresses where the naive cutoff makes the opposite "
+      "clear-or-keep decision.")
+    A("")
+    A("| Cause | Decision | Fires when | Addresses | Truly tainted | Cutoff decides otherwise | Truly tainted among those |")
+    A("| --- | --- | --- | --- | --- | --- | --- |")
+    for name, decision, meaning in AUDIT_CAUSES:
+        e = audit[name]
+        A(f"| `{name}` | {decision} | {meaning} | {e['addresses']:,} | "
+          f"{e['truly_tainted']:,} | {e['cutoff_decides_otherwise']:,} | "
+          f"{e['truly_tainted_among_those']:,} |")
+    A("")
+    redundant = redundant_clear_triggers(audit)
+    differing = [name for name, _, _ in AUDIT_CAUSES if audit[name]["cutoff_decides_otherwise"]]
+    cleared = sum(audit[name]["addresses"] for name in redundant)
+    A(f"**Redundant with the cutoff.** {len(redundant)} of the "
+      f"{CLEAR_TRIGGERS} clearing triggers "
+      f"({', '.join('`%s`' % n for n in redundant)}) clear {cleared:,} addresses and the "
+      "cutoff clears every one of them too." +
+      (" That is arithmetic, not chance. Exposure is severity x value share x "
+       "decay^distance, so it can never exceed the value share. A severity of 0 or a "
+       "commingling flag makes exposure 0, and a value share under "
+       f"{config.deminimis_fraction} puts exposure under {config.deminimis_fraction}, all "
+       f"below the {naive['cutoff']} cutoff. The dilution floor is the cutoff itself."
+       if {"benign_category", "broken_intermediary", "de_minimis",
+           "exposure_under_floor"} <= set(redundant)
+       and config.deminimis_fraction <= naive["cutoff"] == config.dilution_floor else ""))
+    A("")
+    A(f"**Where the rule set can differ.** " +
+      (f"Only {' and '.join('`%s`' % n for n in differing)}. " if differing else
+       "Nowhere on this seed. ") +
+      "The hop limit clears addresses the cutoff keeps, and the hold on an unpublished "
+      "distance keeps addresses the cutoff clears. The table gives how many of each are "
+      "truly tainted.")
+    A("")
+    by = zero["by_reason"]
+    queue = stress["rule_set"]["observed"]
+    wide = zero["with_material_value_share"]
+    wide_t = zero["truly_tainted_with_material_value_share"]
+    A(f"**Misses behind a zero exposure.** {zero['truly_tainted']:,} of the rule set's "
+      f"{rule_misses:,} misses, and the same {zero['truly_tainted']:,} of the cutoff's "
+      f"{naive_misses:,}, arrive with an observed exposure of exactly 0: "
+      f"{by['benign_or_absent_label']['truly_tainted']:,} behind a benign or absent label "
+      f"and {by['commingling_flag']['truly_tainted']:,} behind a commingling flag. Category, "
+      "exposure and the flag cannot tell them from the other "
+      f"{zero['addresses'] - zero['truly_tainted']:,} zero-exposure addresses, where zero is "
+      "correct. Only the value share narrows the search: "
+      f"{wide:,} zero-exposure addresses carry an observed value share of at least "
+      f"{zero['material_value_share']:.0%}, and {wide_t:,} of those are truly tainted. That "
+      f"is {100 * wide_t / wide if wide else 0.0:.1f} truly tainted per 100 reviewed, against "
+      f"{queue['tainted_per_100_reviewed']:.1f} per 100 in the rule set's current queue of "
+      f"{queue['human_reviewed']:,}. No setting of the engine's constants reaches these "
+      f"addresses, and a rule that sent them all to a human would take the queue from "
+      f"{queue['human_reviewed']:,} to {queue['human_reviewed'] + wide:,}.")
+    A("")
+    A(f"**What is left.** {rule_misses - zero['truly_tainted']:,} rule-set misses and "
+      f"{naive_misses - zero['truly_tainted']:,} cutoff misses have a positive observed "
+      "exposure. Their inputs carry an understated value share, an inflated distance, or a "
+      "serious source relabelled as a lower-severity one. Each of those errors moves "
+      "exposure, the one number the cutoff already ranks on. Section 7.8 tests whether "
+      "using distance and value share separately recovers any of them.")
+    A("")
+
+
+def render_redesign_section(stress, A):
+    test = stress["redesign_test"]
+    six = stress["six_seed"]
+    tune, held = _seed_span(six["tuning_seeds"]), _seed_span(six["held_out_seeds"])
+    edges = ", ".join(f"{e:g}" for e in test["share_bands"])
+    A("### 7.8 Redesign test — can the same inputs be re-ranked to beat the cutoff?")
+    A("A redesign of the rules was attempted before the engine's claim was restated. This "
+      "test is the evidence for the outcome. It asks whether the commingling flag, the "
+      "observed distance and the value share, used separately instead of through the "
+      "exposure product, hold information the cutoff wastes.")
+    A("")
+    A(f"**Method.** Each address falls in a cell: commingling flag, observed distance, and "
+      f"value-share band (edges {edges}). Cells are ranked by the truly tainted rate seen on "
+      f"the fitting seeds, computed as (truly tainted + {test['prior']['tainted']}) / "
+      f"(addresses + {test['prior']['addresses']}) so a near-empty cell cannot rank first by "
+      "chance. Cells are kept in rank order while the kept count stays within the cutoff's "
+      "own review count on the fitting seeds; a cell that does not fit is skipped. The kept "
+      "cells are then applied to a seed that took no part in the fit. The ranking uses "
+      "ground-truth labels from the generator, so it is a test of what the inputs contain. "
+      "It is not a candidate engine and nothing in it is a named cause.")
+    A("")
+    A("| Arm | Test seed | Role | Fit on seeds | Cutoff: misses / to a human | Re-ranked: misses / to a human | Outcome |")
+    A("| --- | --- | --- | --- | --- | --- | --- |")
+    for arm, label in RERANK_ARMS:
+        result = test["arms"][arm]
+        for r in result["folds"]:
+            A(f"| {label} | {r['test_seed']} | {ROLE_LABEL[r['role']]} | "
+              f"{', '.join(str(x) for x in r['fit_seeds'])} | {_pair(r['cutoff'])} | "
+              f"{_pair(r['reranked'])} | `{r['verdict']}` |")
+        for role, span in (("tuning_left_out", tune), ("held_out", held)):
+            g = result["pooled"][role]
+            A(f"| {label} | **{span}** | pooled | | {_pair(g['cutoff'])} | "
+              f"{_pair(g['reranked'])} | `{g['verdict']}` |")
+    A("")
+    A("`beats`: fewer misses with no more review volume. `trade`: fewer misses bought with "
+      "more reviews. `matches_misses_fewer_reviews`: the same misses at lower review "
+      "volume. `indistinguishable`: the same misses and the same volume. `does_not_beat`: "
+      "more misses, or the same misses at higher volume. A miss outweighs review cost in "
+      "this framework, so more misses is a loss whatever the volume does.")
+    A("")
+    serious = test["arms"]["serious_labels"]["pooled"]
+    sh, st = serious["held_out"], serious["tuning_left_out"]
+    A(f"**Serious labels only.** The re-ranking beat the cutoff on "
+      f"{st['seeds_where_reranking_beats_cutoff']} of {st['seeds']} left-out tuning seeds and "
+      f"{sh['seeds_where_reranking_beats_cutoff']} of {sh['seeds']} held-out seeds. Pooled "
+      f"over the held-out seeds it has {sh['reranked']['misses']:,} misses against the "
+      f"cutoff's {sh['cutoff']['misses']:,}, at {sh['reranked']['human_reviewed']:,} against "
+      f"{sh['cutoff']['human_reviewed']:,} addresses to a human. " +
+      ("That is a measured gain. A rule over distance and value share could earn a place "
+       "on this evidence, and none has been written from it here."
+       if sh["verdict"] == "beats" else
+       "It has fewer misses only by sending more addresses to a human, which is not a gain "
+       "at equal review volume."
+       if sh["verdict"] == "trade" else
+       "Using distance and value share separately found nothing the exposure product "
+       "misses. The product already trades them off close to the way the truly tainted "
+       "rate does."))
+    A("")
+    every = test["arms"]["all_labels"]["pooled"]
+    eh, et = every["held_out"], every["tuning_left_out"]
+    A(f"**Every label.** The re-ranking beat the cutoff on "
+      f"{et['seeds_where_reranking_beats_cutoff']} of {et['seeds']} left-out tuning seeds and "
+      f"{eh['seeds_where_reranking_beats_cutoff']} of {eh['seeds']} held-out seeds. Pooled "
+      f"over the held-out seeds it has {eh['reranked']['misses']:,} misses against "
+      f"{eh['cutoff']['misses']:,}, at {eh['reranked']['human_reviewed']:,} against "
+      f"{eh['cutoff']['human_reviewed']:,} addresses to a human. By observed label it "
+      f"sends {eh['reranked']['grey_label_reviews']:,} grey-labelled addresses to a human "
+      f"where the cutoff sends {eh['cutoff']['grey_label_reviews']:,}, "
+      f"{eh['reranked']['serious_label_reviews']:,} serious-labelled against "
+      f"{eh['cutoff']['serious_label_reviews']:,}, and "
+      f"{eh['reranked']['benign_or_absent_label_reviews']:,} benign- or un-labelled against "
+      f"{eh['cutoff']['benign_or_absent_label_reviews']:,}. " +
+      ("The gain comes from the definition of the positive class, not from the inputs. "
+       "`Truly tainted` excludes grey sources by definition, so every grey-labelled review "
+       "the ranking drops costs nothing on this population, and the saving is spent on "
+       "addresses the cutoff clears. A rule built on that would be fitted to the generator's "
+       "definition of truth. Whether exposure to a high-risk exchange or a gambling service "
+       "deserves a human is a policy question this population cannot answer, so no such "
+       "rule is adopted."
+       if eh["verdict"] in ("beats", "trade") else
+       "Even with the freedom to drop grey-labelled reviews, which the definition of the "
+       "positive class makes free on this population, the ranking did not beat the cutoff."))
+    A("")
+    A("**Outcome.** No rule was changed. Most misses sit behind a zero exposure, where "
+      "only a broad review of benign-labelled and commingled addresses could reach them "
+      "(7.7), and the remaining misses sit on the scale the cutoff already ranks. The named causes are kept for what they do "
+      "provide: a stated reason and a cause code on every disposition, the ESCALATE / "
+      "ANALYST_REVIEW split, and a hold on unpublished distance. They are not offered as "
+      "an accuracy gain over the cutoff, and the hop limit costs misses (7.6).")
+    A("")
 
 
 def render_report(op, sweep, manifest, baseline, stress, config):
@@ -608,6 +1094,16 @@ def render_report(op, sweep, manifest, baseline, stress, config):
       f"bound on the miss rate **{s_obs['fn_rate_upper_bound_95']:.2%}** — and sent "
       f"{s_obs['human_reviewed']:,} to a human. Every miss traces to an injected "
       f"observation error. {stress['head_to_head']['verdict_sentence']}")
+    A("")
+    six_all = stress["six_seed"]["groups"]["all"]
+    six_held = stress["six_seed"]["groups"]["held_out"]
+    A(f"**Six seeds (section 7.6):** the rule set had fewer misses than the cutoff on "
+      f"**{six_all['seeds_with_fewer_misses_than_cutoff']} of {len(six_all['seeds'])}** "
+      f"seeds, including {six_held['seeds_with_fewer_misses_than_cutoff']} of the "
+      f"{len(six_held['seeds'])} held out of the redesign attempt. A redesign was attempted "
+      "and no rule was changed (section 7.8). The named causes give a reason and a cause "
+      "code for every disposition. This report does not claim they improve recall or "
+      "review volume over a bare exposure cutoff.")
     A("")
     A("## 1. Methodology summary")
     A("Each flagged address is dispositioned AUTO_CLEAR / ANALYST_REVIEW / ESCALATE "
@@ -757,6 +1253,20 @@ def render_report(op, sweep, manifest, baseline, stress, config):
       "defence against a wrong category label or a spurious commingling flag, so the "
       "attribution feed must be validated in its own right. Calibrate against labelled "
       "cases (`tuning.md`).")
+    A("- **What the rule set is for.** Across the six seeds in 7.6 the rule set had fewer "
+      f"misses than a bare exposure cutoff on {six_all['seeds_with_fewer_misses_than_cutoff']} "
+      f"of {len(six_all['seeds'])} and beat it outright on {six_all['seeds_beating_cutoff']}. "
+      f"On the run seed {len(redundant_clear_triggers(stress['clause_audit']))} of its "
+      f"{CLEAR_TRIGGERS} clearing triggers never clear an address the cutoff keeps (7.7). "
+      "Its value is the stated "
+      "reason and cause code on every disposition, the review / escalate split and the hold "
+      "on unpublished distance. None of those is scored by the head-to-head, and none is an "
+      "accuracy claim.")
+    A("- **The held-out seeds share the generator.** Seeds "
+      f"{_seed_span(stress['six_seed']['held_out_seeds'])} were held out of the redesign "
+      "work, not out of the model of the world. They show the results do not depend on "
+      "which seeds were examined. They cannot show the results would survive a different "
+      "latent model, a different materiality definition or different error rates.")
     A("- The engine dispositions; the freeze / SAR / off-boarding decision is a "
       "documented human action.")
     A("- A transparent reference implementation, not a production control.")
@@ -844,6 +1354,28 @@ def print_stress(stress, label):
           f"{stress['head_to_head']['verdict']}")
 
 
+def print_six_seed(stress):
+    six = stress["six_seed"]
+    print(f"\n=== stress head-to-head on six seeds ({six['addresses_per_seed']:,} addresses "
+          "each; misses / to a human) ===")
+    for r in six["rows"]:
+        print(f"  seed {r['seed']} ({ROLE_LABEL[r['role']]:<8}): tainted {r['truly_tainted']:,}  "
+              f"rule set {_pair(r['rule_set'])}  cutoff {_pair(r['naive_cutoff'])}  "
+              f"hop limit at horizon {_pair(r['rule_set_hop_limit_at_trace_horizon'])}  "
+              f"-> {r['verdict']}")
+    for role in ("tuning", "held_out"):
+        g = six["groups"][role]
+        print(f"  {ROLE_LABEL[role]} pooled: rule set {_pair(g['rule_set'])}  cutoff "
+              f"{_pair(g['naive_cutoff'])}  fewer misses than the cutoff on "
+              f"{g['seeds_with_fewer_misses_than_cutoff']} of {len(g['seeds'])} seeds")
+    print("redesign test (re-ranked inputs against the cutoff, pooled; misses / to a human):")
+    for arm, label in RERANK_ARMS:
+        for role in ("tuning_left_out", "held_out"):
+            g = stress["redesign_test"]["arms"][arm]["pooled"][role]
+            print(f"  {arm:<15} {ROLE_LABEL[role]:<17} cutoff {_pair(g['cutoff'])}  "
+                  f"re-ranked {_pair(g['reranked'])}  -> {g['verdict']}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -872,8 +1404,20 @@ def main():
     print("per-category clear:", {k: v["clear_rate"] for k, v in op["per_category_clear_rate"].items()})
 
     baseline = constructed_baseline(records)
-    stress, unattributable = run_stress(args.stress_addresses, args.seed, config)
+    stress, unattributable, cases = run_stress(args.stress_addresses, args.seed, config)
     print_stress(stress, f"seed {args.seed}")
+
+    # The six fixed seeds. The structural gate applies to every one of them.
+    stress_runs = {args.seed: (stress, cases)}
+    for s in TUNING_SEEDS + HELD_OUT_SEEDS:
+        if s not in stress_runs:
+            st, un, cs = run_stress(args.stress_addresses, s, config)
+            unattributable.extend(un)
+            stress_runs[s] = (st, cs)
+    stress["six_seed"] = six_seed_summary({s: stress_runs[s][0] for s in stress_runs},
+                                          args.stress_addresses)
+    stress["redesign_test"] = redesign_test({s: stress_runs[s][1] for s in stress_runs})
+    print_six_seed(stress)
 
     if args.trials:
         print("\n--- multi-seed stability ---")
@@ -881,8 +1425,11 @@ def main():
         for t in range(args.trials):
             s = args.seed + 1 + t
             o, _, _ = run_once(args.addresses, s, config)
-            st, un = run_stress(args.stress_addresses, s, config)
-            unattributable.extend(un)
+            if s in stress_runs:
+                st = stress_runs[s][0]
+            else:
+                st, un, _ = run_stress(args.stress_addresses, s, config)
+                unattributable.extend(un)
             so = st["rule_set"]["observed"]; sn = st["naive_baseline"]["observed"]
             trial_rows.append((so, sn))
             print(f"  trial seed {s}: recall {o['confusion']['recall']:.4f} FN {o['fn_count']} "

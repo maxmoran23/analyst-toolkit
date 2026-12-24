@@ -16,6 +16,13 @@ names which:
   diluted_distant      the illicit source is too many hops away / the exposure has
                        decayed below an actionable level
 
+Every disposition also carries a stable machine-readable `cause` code (CAUSES below),
+so an audit trail can count and sample decisions by cause without parsing prose.
+
+What the named causes are for: they say WHY an address was cleared or kept. They are
+not an accuracy improvement over a single exposure cutoff at the dilution floor, and
+the evidence pack measures that head-to-head (METHODOLOGY.md section 3c).
+
 Design posture (same conservative stance as the other frameworks):
   * Auto-clears only on a named, provable cause; never on a low score alone.
   * Never auto-clears material, proximate, unbroken exposure to a serious illicit
@@ -47,6 +54,13 @@ CATEGORY_SEVERITY = {
 }
 
 
+# Stable cause codes, in firing order. The first three and `diluted_distant` clear;
+# the rest keep the address open.
+CAUSES = ("benign_category", "broken_intermediary", "de_minimis",
+          "distance_not_published", "diluted_distant", "material_exposure",
+          "residual_exposure")
+
+
 @dataclass
 class Config:
     deminimis_fraction: float = 0.02     # value share below which exposure is immaterial
@@ -75,10 +89,11 @@ class Disposition:
     risk: float
     reason: str
     components: dict
+    cause: str = ""          # one of CAUSES
 
     def as_row(self) -> dict:
         return {"decision": self.decision, "priority": self.priority,
-                "risk": round(self.risk, 4), "reason": self.reason}
+                "risk": round(self.risk, 4), "cause": self.cause, "reason": self.reason}
 
 
 def score_address(a: AddressAlert, config: Config = Config()) -> Disposition:
@@ -104,15 +119,16 @@ def score_address(a: AddressAlert, config: Config = Config()) -> Disposition:
     if sev <= 0.0:
         return Disposition("AUTO_CLEAR", "", risk,
                            f"Exposure is to a benign category ({a.top_category}); not "
-                           "illicit.", components)
+                           "illicit.", components, "benign_category")
     if a.via_breaker:
         return Disposition("AUTO_CLEAR", "", risk,
                            "Illicit funds reach the address only through a commingling "
-                           "service; attribution is broken downstream.", components)
+                           "service; attribution is broken downstream.", components,
+                           "broken_intermediary")
     if a.amount_fraction < config.deminimis_fraction:
         return Disposition("AUTO_CLEAR", "", risk,
                            f"De-minimis traceable value ({a.amount_fraction:.1%} of "
-                           "volume); below materiality.", components)
+                           "volume); below materiality.", components, "de_minimis")
     # Absent distance is NOT proven remoteness. Reaching this line means the exposure is to
     # an illicit category, is material, and is not broken by an intermediary — so a null
     # `hops` here can only mean the source did not publish a distance, never that no path
@@ -129,19 +145,21 @@ def score_address(a: AddressAlert, config: Config = Config()) -> Disposition:
                            f"Exposure to {a.top_category} is material and unbroken, but the "
                            "source data model does not publish hop distance — remoteness "
                            "cannot be proven, so the de-remoteness clear cause is "
-                           "unavailable. Manual review.", components)
+                           "unavailable. Manual review.", components,
+                           "distance_not_published")
     if a.hops > config.max_actionable_hops or a.exposure < config.dilution_floor:
         return Disposition("AUTO_CLEAR", "", risk,
                            f"Illicit source too remote ({a.hops} hops, exposure "
                            f"{a.exposure:.3f}); exposure decayed below an actionable level.",
-                           components)
+                           components, "diluted_distant")
 
     # material, proximate, unbroken exposure -> keep open
     if a.exposure >= config.escalate_floor:
         return Disposition("ESCALATE", "", risk,
                            f"Material {a.direction} exposure to {a.top_category} "
                            f"({a.hops} hops, {a.amount_fraction:.0%} of volume); route for "
-                           "investigation / SAR or freeze decision.", components)
+                           "investigation / SAR or freeze decision.", components,
+                           "material_exposure")
     if risk >= config.review_high:
         prio = "HIGH"
     elif risk >= config.review_medium:
@@ -150,7 +168,8 @@ def score_address(a: AddressAlert, config: Config = Config()) -> Disposition:
         prio = "LOW"
     return Disposition("ANALYST_REVIEW", prio, risk,
                        f"Exposure to {a.top_category} ({a.hops} hops) below the "
-                       "escalation level but not clearable — manual review.", components)
+                       "escalation level but not clearable — manual review.", components,
+                       "residual_exposure")
 
 
 if __name__ == "__main__":

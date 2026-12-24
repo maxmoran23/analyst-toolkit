@@ -97,6 +97,37 @@ class BoundaryTests(unittest.TestCase):
             kyt.score_address(kyt.AddressAlert('synthetic', 'mixer', .8, hops=1,
                                                amount_fraction=.8, via_breaker='false'))
 
+    def test_kyt_every_disposition_carries_its_cause_code(self):
+        # The cause code is the audit trail: each firing-order branch must name itself
+        # with a code from CAUSES, and a clearing code must never ride on a kept address.
+        cases = [
+            (dict(top_category='licensed_exchange', exposure=0.0, hops=1, amount_fraction=.9),
+             'AUTO_CLEAR', 'benign_category'),
+            (dict(top_category='mixer', exposure=0.0, hops=3, amount_fraction=.6, via_breaker=True),
+             'AUTO_CLEAR', 'broken_intermediary'),
+            (dict(top_category='mixer', exposure=.009, hops=1, amount_fraction=.01),
+             'AUTO_CLEAR', 'de_minimis'),
+            (dict(top_category='mixer', exposure=.9, hops=None, amount_fraction=.85),
+             'ANALYST_REVIEW', 'distance_not_published'),
+            (dict(top_category='mixer', exposure=.2, hops=5, amount_fraction=.6),
+             'AUTO_CLEAR', 'diluted_distant'),
+            (dict(top_category='mixer', exposure=.03, hops=2, amount_fraction=.07),
+             'AUTO_CLEAR', 'diluted_distant'),
+            (dict(top_category='mixer', exposure=.6, hops=1, amount_fraction=.9),
+             'ESCALATE', 'material_exposure'),
+            (dict(top_category='high_risk_exchange', exposure=.15, hops=2, amount_fraction=.5),
+             'ANALYST_REVIEW', 'residual_exposure'),
+        ]
+        seen = set()
+        for options, decision, cause in cases:
+            with self.subTest(cause=cause, options=options):
+                result = kyt.score_address(kyt.AddressAlert('synthetic', **options))
+                self.assertEqual((result.decision, result.cause), (decision, cause))
+                self.assertIn(result.cause, kyt.CAUSES)
+                self.assertEqual(result.as_row()['cause'], cause)
+                seen.add(result.cause)
+        self.assertEqual(seen, set(kyt.CAUSES))
+
     def test_missing_completeness_is_not_confirmed_ownership(self):
         graph = {'target_entity': 't', 'nodes': [{'id': 'p', 'type': 'person'}, {'id': 't', 'type': 'entity'}],
                  'ownership_edges': [{'owner': 'p', 'owned': 't', 'fraction': .1}]}
