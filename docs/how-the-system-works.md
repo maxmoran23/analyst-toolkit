@@ -113,7 +113,7 @@ access, nothing it relies on is missing. A continuous-integration check enforces
 every change: it fails the build if a prompt ever references a file that wouldn't travel
 with it.
 
-**The frameworks are deterministic, reproducible, and validated.** Each scoring engine
+**The frameworks are deterministic, reproducible, and developer-tested.** Each scoring engine
 is plain, readable code — no black box. The same inputs always produce the same result.
 Each one ships a validation report whose numbers are *emitted by a script anyone can
 re-run from a fixed seed*, not typed in by hand. Each framework folder is also
