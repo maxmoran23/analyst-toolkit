@@ -45,7 +45,7 @@ files stay the single source of truth.
 Team coverage is complete, and the depth build-out that was queued here has shipped:
 the watchlist knowledge base, the compliance prompts (SAR decisioning, UBO unwinding,
 periodic-review triggers, case QA, network/link analysis), and the controls and
-governance prompts (EWRA, SR 11-7 model-validation workpaper, issue/remediation
+governance prompts (EWRA, model-validation workpaper, issue/remediation
 tracking) are all in the library now, alongside six additional runnable engines.
 
 What remains is genuinely optional:

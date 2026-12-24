@@ -150,7 +150,7 @@ $10,000 reporting threshold, the $50,000 materiality floor) are named constants 
 
 ## 8. Governance and boundaries
 
-Mapped to public guidance — SR 11-7 / OCC 2011-12, the FFIEC BSA/AML Examination
+Mapped to public guidance — SR 26-2 / OCC 2026-13, the FFIEC BSA/AML Examination
 Manual, and the Wolfsberg Group statements on monitoring and threshold testing — per
 the shared [`../GOVERNANCE.md`](../GOVERNANCE.md). The engine scores and routes; it
 does not file SARs and does not close alerts of record without human review. A

@@ -77,9 +77,9 @@ activity; a policy choice set from risk appetite), `keep_tolerance` (0.05),
 
 ## 5. Governance and boundaries
 
-Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 11-7 /
-OCC 2011-12 (this framework IS outcomes analysis and ongoing monitoring for a
-monitoring model), the FFIEC BSA/AML Examination Manual, and the **Wolfsberg Group**
+Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 26-2 /
+OCC 2026-13 (this framework supports outcomes analysis and ongoing monitoring of
+a monitoring model), the FFIEC BSA/AML Examination Manual, and the **Wolfsberg Group**
 statements on monitoring-rule threshold testing, which name above- and
 below-the-line testing explicitly. The engine recommends; a threshold change is a
 governed model-change decision that a human approves and documents. The recall floor

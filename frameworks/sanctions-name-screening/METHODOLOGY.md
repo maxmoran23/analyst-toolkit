@@ -219,10 +219,10 @@ procedure is in [`tuning.md`](tuning.md).
 
 ---
 
-## 7. Model-governance framing (SR 11-7)
+## 7. Model-governance framing (SR 26-2)
 
-Mapped to public guidance — Federal Reserve / OCC **SR 11-7** and **OCC Bulletin
-2011-12** (model risk management), the **FFIEC BSA/AML Examination Manual**
+Mapped to public guidance — Federal Reserve **SR 26-2** and **OCC Bulletin
+2026-13** (model risk management), the **FFIEC BSA/AML Examination Manual**
 (screening program expectations), and **Wolfsberg Group** guidance on sanctions
 screening control effectiveness and threshold testing. Generic and public; no
 institution-specific policy. See the shared [`../GOVERNANCE.md`](../GOVERNANCE.md)

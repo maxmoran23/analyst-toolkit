@@ -287,7 +287,7 @@ seeds before the held-out seeds were scored.
 
 ## 5. Governance and boundaries
 
-Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 11-7, FFIEC,
+Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 26-2, FFIEC,
 **FATF Recommendation 15 / 16** (virtual assets and the Travel Rule), and Wolfsberg.
 The engine dispositions; the freeze / SAR / off-boarding decision is a documented
 human action. Note the dependency: the exposure features come from an upstream

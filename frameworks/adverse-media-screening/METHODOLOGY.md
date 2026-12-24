@@ -109,7 +109,7 @@ recency half-life in `_lib/relevance` are the deeper calibration surface. See
 
 ## 7. Governance and boundaries
 
-Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) (SR 11-7, FFIEC,
+Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) (SR 26-2, FFIEC,
 FATF, Wolfsberg). The engine dispositions screening hits; the enhanced-review, exit,
 or SAR decision is a documented human action. Note the dependency: `category` and
 `role` come from an upstream media classifier whose own error rate compounds with

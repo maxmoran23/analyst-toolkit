@@ -75,7 +75,7 @@ Every candidate output contains:
 - `generate_synthetic_data.py`: seeded labelled corpus and sample-pack generator
 - `run_validation.py`: unit tests, stability trials, evidence emission, and fail-closed gates
 - `negative_control_scorer.py`: deliberately unsafe test double proving the gates are live
-- `METHODOLOGY.md`: full rules, thresholds, weights, limitations, and SR 11-7-style model-risk framing
+- `METHODOLOGY.md`: full rules, thresholds, weights, limitations, and model-risk framing in the style of SR 26-2
 - `DEPLOYMENT.md`: offline deployment and operational controls
 - `evidence/`: harness-emitted evidence
 

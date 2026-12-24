@@ -67,7 +67,7 @@ read one you can navigate any other:
 | File | Role |
 |---|---|
 | `README.md` | Two-audience front door: plain-terms summary + technical overview + run commands + headline result. |
-| `METHODOLOGY.md` | The full spec — every input, weight, threshold, and named decision rule, in firing order, with rationale, plus the SR 11-7 framing. The engine is its executable form. |
+| `METHODOLOGY.md` | The full spec — every input, weight, threshold, and named decision rule, in firing order, with rationale, plus the model-risk framing mapped to SR 26-2. The engine is its executable form. |
 | `scorer.py` (or engine) | The deterministic reference implementation. Pure stdlib + `_lib/`. Named-reason dispositions; auto-clear only on a provable cause; never auto-block or auto-file. |
 | `generate_synthetic_data.py` | Seeded, labelled, scalable population. Every negative carries a category; the design plants adversarial cases. |
 | `run_validation.py` | Runs the engine over the population, computes the metrics, writes the evidence pack, and **exits non-zero if a false-negative-safety invariant is violated**. |
@@ -83,7 +83,7 @@ Shared across the pillar:
 |---|---|
 | [`EVIDENCE.md`](EVIDENCE.md) | **The evidence archive** — the reproduction command per framework, the exact confidence bound behind every safety claim, a results digest per pack, and what the evidence does *not* establish. Generated from the committed packs; CI fails if hand-edited. |
 | [`REPRODUCE.json`](REPRODUCE.json) | Single source of truth for the command that re-derives each evidence pack. |
-| [`GOVERNANCE.md`](GOVERNANCE.md) | The SR 11-7 / model-risk framing every framework instantiates. |
+| [`GOVERNANCE.md`](GOVERNANCE.md) | The model-risk framing every framework instantiates, mapped to SR 26-2 / OCC Bulletin 2026-13. |
 | [`DEPLOYMENT-PATTERN.md`](DEPLOYMENT-PATTERN.md) | The reusable Copilot Studio mapping. |
 | [`RIGOR-CONTRACT.md`](RIGOR-CONTRACT.md) | What `run_validation.py` must enforce and how it wires into CI. |
 | [`_lib/`](_lib/) | Shared pure-stdlib primitives, reused across frameworks: name normalization + token rarity, matching (Jaro-Winkler / Soundex / IDF-weighted token-set), evaluation metrics, deviation/aggregation stats, a named-rule mechanism, weighted-composite scoring + monotonicity, content relevance, transaction-graph taint propagation, provenance-stamped evidence records, and exact attribute-sampling statistics (binomial/hypergeometric tails, upper deviation limit). |

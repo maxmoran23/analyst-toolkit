@@ -4,7 +4,7 @@
 
 The engine determines whether known sanctioned ownership of a candidate entity reaches 50% in the aggregate, even when the candidate is not itself present in a sanctions seed set. The threshold and aggregation rules are modeled on public OFAC 50 Percent Rule guidance. The implementation is illustrative, not legal advice, and does not represent an official designation, blocking, licensing, reporting, or enforcement determination.
 
-This is an SR 11-7-style model-risk frame: transparent calculations; documented intended use and limits; seeded, repeatable validation; adversarial effective challenge; emitted outcomes; provenance; and mandatory revalidation after code, threshold, source, completeness, or control-policy changes.
+This is a model-risk frame in the style of the interagency guidance (SR 26-2, which superseded SR 11-7 in April 2026; see [`../GOVERNANCE.md`](../GOVERNANCE.md)): transparent calculations; documented intended use and limits; seeded, repeatable validation; adversarial controls that support effective challenge; emitted outcomes; provenance; and mandatory revalidation after code, threshold, source, completeness, or control-policy changes.
 
 ## Ownership calculation
 

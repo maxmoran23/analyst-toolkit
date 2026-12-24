@@ -172,7 +172,7 @@ gate and is the move that introduces false passes.
 
 ## 8. Governance and boundaries
 
-Mapped to public guidance — SR 11-7 / OCC 2011-12 and the FFIEC BSA/AML
+Mapped to public guidance — SR 26-2 / OCC 2026-13 and the FFIEC BSA/AML
 Examination Manual's expectations for investigation documentation and
 independent review — per the shared [`../GOVERNANCE.md`](../GOVERNANCE.md).
 Conceptual soundness: every check, weight, and gate is documented here and

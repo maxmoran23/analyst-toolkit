@@ -109,7 +109,7 @@ calibration surface. Recalibration procedure in [`tuning.md`](tuning.md).
 
 ## 7. Governance and boundaries
 
-Mapped to public guidance — SR 11-7 / OCC 2011-12, the FFIEC BSA/AML Examination
+Mapped to public guidance — SR 26-2 / OCC 2026-13, the FFIEC BSA/AML Examination
 Manual, FATF customer-risk guidance, and Wolfsberg — per the shared
 [`../GOVERNANCE.md`](../GOVERNANCE.md). The engine produces a rating that drives due
 diligence and monitoring intensity; it does not make the onboarding or exit

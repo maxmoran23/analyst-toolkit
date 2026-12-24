@@ -122,9 +122,11 @@ appears only on stdout, never in deterministic evidence.
 
 ## 7. Model-risk governance
 
-The implementation follows SR 11-7-style principles relevant to a transparent rule
-engine: documented purpose and limitations, independent challenge, outcome
-analysis, change control, reproducible evidence, and ongoing monitoring. A real
+The implementation applies model-risk principles in the style of the interagency
+guidance (SR 26-2; [`../GOVERNANCE.md`](../GOVERNANCE.md) covers whether a rule engine
+falls inside that guidance's definition of a model): documented purpose and
+limitations, reproducible evidence that supports independent challenge, outcome
+analysis, change control, and ongoing monitoring. A real
 owner must validate input lineage, sampling representativeness, segment outcomes,
 policy/legal treatment of step-up and declines, drift, override behavior, and
 downstream case handling. Synthetic results cannot establish live performance.

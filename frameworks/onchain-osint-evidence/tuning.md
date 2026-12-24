@@ -39,7 +39,8 @@ error.
    determinism gates must still pass (they are threshold-independent, so a failure
    indicates a code change, not a calibration choice).
 5. Record the change, old/new values, the labelled-sample result, and the
-   rationale — observation thresholds are model parameters in the SR 11-7 sense.
+   rationale — observation thresholds are governed parameters, and a change to one
+   is a documented, re-validated change.
 
 ## What not to do
 

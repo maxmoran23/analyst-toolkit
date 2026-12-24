@@ -154,9 +154,9 @@ of an evidence pack meaningful.
 
 ## 9. Governance and boundaries
 
-Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 11-7 /
-OCC 2011-12 (conceptual soundness: this spec; outcomes analysis: the harness and
-committed evidence; ongoing monitoring: the gates and multi-seed runs; limitations:
+Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 26-2 /
+OCC 2026-13 (conceptual soundness: this spec; outcomes analysis: the harness and
+committed evidence; change control: the gates and multi-seed runs; limitations:
 §10), FFIEC expectations that tooling logic be documented and understood, and
 **FATF Recommendations 15/16** for the virtual-asset context. Boundaries:
 

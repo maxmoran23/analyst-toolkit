@@ -192,10 +192,10 @@ posture. Recalibration procedure in [`tuning.md`](tuning.md).
 | `ADVERSE_DECAY_FLOOR` | 0.5 | decay floor when an adverse indicator is present. |
 | `JURISDICTION_WEIGHT` | 1.0/0.75/0.55 | ILLUSTRATIVE bucket weights. |
 
-## 7. Model-governance framing (SR 11-7)
+## 7. Model-governance framing (SR 26-2)
 
-Mapped to public guidance — Federal Reserve / OCC **SR 11-7** and **OCC
-Bulletin 2011-12** (model risk management), the **FFIEC BSA/AML Examination
+Mapped to public guidance — Federal Reserve **SR 26-2** and **OCC
+Bulletin 2026-13** (model risk management), the **FFIEC BSA/AML Examination
 Manual** (customer-due-diligence and screening expectations, including the
 risk-based treatment of politically exposed persons), and **FATF
 Recommendation 12** (PEP measures; the source of the tier / current-vs-former /

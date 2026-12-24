@@ -4,7 +4,7 @@
 
 For each natural-person candidate and target entity, the engine calculates aggregate effective ownership, evaluates non-equity control, assesses graph resolvability, and returns a documented disposition. It uses symmetric safety controls: a true beneficial owner must never be auto-cleared, and an incomplete graph must never support auto-clearance.
 
-This is an SR 11-7-style model-risk framework: intended use and limits are documented; calculations are transparent; validation is independent and repeatable; adversarial controls provide effective challenge; provenance and outcomes are emitted; and any code, threshold, prong, or completeness change requires revalidation. This framing is not a representation that the engine has received regulatory validation.
+This is a model-risk frame in the style of the interagency guidance (SR 26-2, which superseded SR 11-7 in April 2026; see [`../GOVERNANCE.md`](../GOVERNANCE.md)): intended use and limits are documented; calculations are transparent; validation is seeded and repeatable, so an independent reviewer can re-run it; adversarial controls support effective challenge; provenance and outcomes are emitted; and any code, threshold, prong, or completeness change requires revalidation. This framing is not a representation that the engine has received regulatory validation.
 
 ## Effective ownership
 

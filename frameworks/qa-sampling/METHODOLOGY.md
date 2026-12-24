@@ -112,11 +112,11 @@ scenario bands) shape the validation population, not the engine.
 
 ## 8. Governance and boundaries
 
-Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 11-7 /
-OCC 2011-12 (this framework serves the independent-testing leg of model risk
-management: exact, reproducible outcomes analysis for control testing), and the
+Mapped to public guidance per [`../GOVERNANCE.md`](../GOVERNANCE.md) — SR 26-2 /
+OCC 2026-13 for how the engine itself is documented and tested, and the
 FFIEC BSA/AML Examination Manual expectation that independent testing be
-risk-based, documented, and defensible in its sampling approach. Limitations,
+risk-based, documented, and defensible in its sampling approach, which is the
+use this engine serves: exact, reproducible sampling arithmetic for control testing. Limitations,
 stated plainly: the engine quantifies **sampling risk only** — non-sampling
 risk (the tester misreading an item) is unaffected by sample size and is
 managed by review; deviations in real populations cluster, so stratify on the

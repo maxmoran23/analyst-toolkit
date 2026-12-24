@@ -268,7 +268,8 @@ on similarity alone. It must fail, and it does: the gates are capable of failing
 
 ## 8. Governance and boundaries
 
-Mapped to the four pillars in [`../GOVERNANCE.md`](../GOVERNANCE.md).
+Mapped to the validation components and limitations headings in
+[`../GOVERNANCE.md`](../GOVERNANCE.md) (SR 26-2).
 
 - **Conceptual soundness.** Every rule is in this document and in one file of standard
   library Python. There is no trained component. The merge rule is an equality test on

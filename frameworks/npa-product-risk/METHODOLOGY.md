@@ -182,9 +182,9 @@ surface. Recalibration procedure in [`tuning.md`](tuning.md).
 
 ## 9. Governance and boundaries
 
-Mapped to public guidance — SR 11-7 / OCC 2011-12 (conceptual soundness: this
+Mapped to public guidance — SR 26-2 / OCC 2026-13 (conceptual soundness: this
 document plus a readable pure-stdlib engine; outcomes analysis: the reproducible
-evidence pack; ongoing monitoring: the build-gated floors and multi-seed runs;
+evidence pack; change control: the build-gated floors and multi-seed runs;
 limitations: stated in every report), the FFIEC BSA/AML Examination Manual's
 expectation that new products and services be risk-assessed before launch, and
 FATF Recommendation 15 (new-technology risk assessment) — per the shared

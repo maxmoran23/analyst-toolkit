@@ -4,7 +4,7 @@
 
 For every query–candidate pair, the engine chooses `SAME`, `DIFFERENT`, or `REVIEW`. The loss function is deliberately symmetric: both false negatives (clearing a true match) and false merges (combining distinct people) are controlled. `REVIEW` is the correct result when available evidence cannot carry either conclusion.
 
-This follows an SR 11-7-style model-risk frame: documented purpose and limitations; transparent design; independent, repeatable validation; outcomes analysis; change control; effective challenge through adversarial negative controls; and ongoing monitoring. It is framing, not a representation that this engine has received regulatory validation.
+This follows a model-risk frame in the style of the interagency guidance (SR 26-2, which superseded SR 11-7 in April 2026; see [`../GOVERNANCE.md`](../GOVERNANCE.md)): documented purpose and limitations; transparent design; seeded, repeatable validation that an independent reviewer can re-run; outcomes analysis; change control; adversarial negative controls that support effective challenge; and ongoing monitoring. It is framing, not a representation that this engine has received regulatory validation.
 
 ## Normalization and name treatment
 

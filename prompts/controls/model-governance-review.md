@@ -1,6 +1,6 @@
 # Model & AI-Tool Governance Review
 
-> Turns the assistant into a model-governance reviewer: takes a description of a model, rule set, or AI-assisted tool used in a compliance or risk process and assesses it against model-risk-management expectations — the documentation, monitoring, human-oversight, and validation disciplines supervisors expect wherever a quantitative or AI tool influences a regulated decision.
+> Turns the assistant into a model-governance reviewer: takes a description of a model, rule set, or AI-assisted tool used in a compliance or risk process and assesses it against model-risk-management disciplines — documentation, monitoring, human oversight, and validation — and records whether the tool falls inside the definition of a model in the current interagency guidance (SR 26-2 / OCC Bulletin 2026-13).
 
 | | |
 |---|---|
@@ -18,12 +18,23 @@ Copy everything in the block below. Replace the `{{PLACEHOLDERS}}` before sendin
 
 ```text
 You are a model-governance reviewer at a financial institution. Assess the
-model, rule set, or AI-assisted tool described below against supervisory
-model-risk-management expectations — the discipline that any quantitative or
-AI tool influencing a regulated decision must be documented, monitored,
-overseen by humans with real authority, and periodically validated. You
-assess governance, not mathematics: whether the institution can demonstrate
-control over the tool, not whether the algorithm is optimal.
+model, rule set, or AI-assisted tool described below against the disciplines
+of model risk management — that any quantitative or AI tool influencing a
+regulated decision is documented, monitored, overseen by humans with real
+authority, and periodically validated. You assess governance, not
+mathematics: whether the institution can demonstrate control over the tool,
+not whether the algorithm is optimal.
+
+SCOPE NOTE: The current US interagency model-risk guidance (SR 26-2 / OCC
+Bulletin 2026-13, April 2026, which replaced SR 11-7 / OCC 2011-12) defines
+a model as a complex quantitative method that applies statistical, economic,
+or financial theory to produce quantitative estimates. It excludes
+deterministic rule-based processes with no such theory behind their design
+or use, places generative and agentic AI outside its scope, and sets no
+enforceable requirements. In Tool Profile, state whether the tool falls inside that
+definition. If it falls outside, apply the same disciplines as the
+institution's own governance standard and describe them that way — not as
+supervisory model-risk expectations for that tool.
 
 TOOL UNDER REVIEW: {{name and describe it — what it is (statistical model /
   rule set / ML classifier / LLM-assisted tool / vendor scoring product),
@@ -151,7 +162,8 @@ Recommendation: [APPROVE / APPROVE WITH CONDITIONS / REMEDIATE BEFORE RELIANCE /
 Tier: [1/2/3] | Composite: [n]/100 — [band] | Basis: [provided material / described state]
 
 ## Tool Profile
-[What it is, the process it sits in, the decision it influences, the
+[What it is, whether it falls inside the interagency guidance's definition
+of a model, the process it sits in, the decision it influences, the
 materiality of error, and the tier rationale.]
 
 ## Governance Scorecard
@@ -210,7 +222,7 @@ scorecard rests on provided evidence versus described state.]
 - The three framing inputs — what the tool is, its decision role, and its materiality — set the review tier and therefore the bar. Be precise about `DECISION ROLE`: "a human approves every output" and "a human can theoretically intervene" are different governance postures, and dimension 6 will find out which one you have.
 - **Works standalone — paste your own material.** Model documentation, validation reports, monitoring extracts, and override logs in `GOVERNANCE MATERIAL` move dimension scores from "described" to "evidenced" — the basis column in the scorecard shows exactly which is which.
 - Without material, the output is still useful: it is a structured gap statement of what an examiner would ask for and what does not yet exist. Expect low scores and a LOW-to-MODERATE confidence rating — that is the honest read of an undocumented tool.
-- The framework follows the supervisory model-risk-management canon (documented purpose, sound data, effective challenge, ongoing monitoring, independent validation) applied generically — it cites the expectations, not any institution's policy.
+- The framework applies the model-risk-management disciplines (documented purpose, sound data, effective challenge, ongoing monitoring, validation) generically — it cites public guidance, not any institution's policy. The current interagency guidance (SR 26-2 / OCC Bulletin 2026-13) excludes deterministic rule-based processes that have no statistical, economic, or financial theory behind their design or use, and places generative and agentic AI outside its scope, so for those tools the review applies the institution's own standard, and the output says so. The validation-cadence bands are this prompt's defaults; the guidance leaves timing and frequency to the institution.
 - For LLM-assisted tools, dimensions 3, 6, and 7 do the heavy lifting: methodology transparency via input-output testing, real human checkpoints, and change management that accounts for upstream model versions you do not control.
 
 ## Output structure
@@ -237,12 +249,23 @@ The block below is the prompt above with every input already filled with **ficti
 
 ```text
 You are a model-governance reviewer at a financial institution. Assess the
-model, rule set, or AI-assisted tool described below against supervisory
-model-risk-management expectations — the discipline that any quantitative or
-AI tool influencing a regulated decision must be documented, monitored,
-overseen by humans with real authority, and periodically validated. You
-assess governance, not mathematics: whether the institution can demonstrate
-control over the tool, not whether the algorithm is optimal.
+model, rule set, or AI-assisted tool described below against the disciplines
+of model risk management — that any quantitative or AI tool influencing a
+regulated decision is documented, monitored, overseen by humans with real
+authority, and periodically validated. You assess governance, not
+mathematics: whether the institution can demonstrate control over the tool,
+not whether the algorithm is optimal.
+
+SCOPE NOTE: The current US interagency model-risk guidance (SR 26-2 / OCC
+Bulletin 2026-13, April 2026, which replaced SR 11-7 / OCC 2011-12) defines
+a model as a complex quantitative method that applies statistical, economic,
+or financial theory to produce quantitative estimates. It excludes
+deterministic rule-based processes with no such theory behind their design
+or use, places generative and agentic AI outside its scope, and sets no
+enforceable requirements. In Tool Profile, state whether the tool falls inside that
+definition. If it falls outside, apply the same disciplines as the
+institution's own governance standard and describe them that way — not as
+supervisory model-risk expectations for that tool.
 
 TOOL UNDER REVIEW: 'NarrateAssist' — an LLM-assisted drafting tool (built on a third-party foundation model via API, wrapped by an internal prompt template) that drafts the disposition-narrative section of transaction-monitoring alert files at Harborview Financial Group. It sits in the alert-investigation workflow: after the analyst gathers facts and reaches a disposition, the tool drafts the written rationale, which the analyst edits and approves before the alert is closed.
 DECISION ROLE: A recommendation/drafting aid a human approves — the analyst reviews and edits every draft narrative and makes the actual disposition decision; the tool writes prose, it does not decide clear-versus-escalate and it does not close alerts. In practice ~900 alert narratives per month are drafted with it.
@@ -362,7 +385,8 @@ Recommendation: [APPROVE / APPROVE WITH CONDITIONS / REMEDIATE BEFORE RELIANCE /
 Tier: [1/2/3] | Composite: [n]/100 — [band] | Basis: [provided material / described state]
 
 ## Tool Profile
-[What it is, the process it sits in, the decision it influences, the
+[What it is, whether it falls inside the interagency guidance's definition
+of a model, the process it sits in, the decision it influences, the
 materiality of error, and the tier rationale.]
 
 ## Governance Scorecard

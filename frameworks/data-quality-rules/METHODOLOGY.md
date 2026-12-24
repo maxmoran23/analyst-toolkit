@@ -189,7 +189,7 @@ standards.
 
 ## 8. Governance and boundaries
 
-Mapped to public guidance — SR 11-7 / OCC 2011-12 (conceptual soundness,
+Mapped to public guidance — SR 26-2 / OCC 2026-13 (conceptual soundness,
 outcomes analysis, ongoing monitoring, limitations), the FFIEC BSA/AML
 Examination Manual's expectation that institutions understand and test the
 data feeding their screening and monitoring systems, and BCBS 239's principles
