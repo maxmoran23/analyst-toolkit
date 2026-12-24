@@ -37,6 +37,7 @@ third file**, and a CI job fails the build if any prompt breaks that rule.
 | [travel-rule-compliance-review](travel-rule-compliance-review.md) | Assess Travel Rule readiness and per-transfer data completeness; severity-rated gap table with remediation owners |
 | [vasp-counterparty-assessment](vasp-counterparty-assessment.md) | Score a counterparty VASP/DASP on licensing, ownership, controls, enforcement, and nested exposure — observed vs claimed evidence |
 | [stablecoin-reserve-review](stablecoin-reserve-review.md) | Review a stablecoin issuer's reserve attestations, composition, redemption terms, and depeg risk |
+| [stablecoin-issuer-cip-review](stablecoin-issuer-cip-review.md) | Test a stablecoin issuer's CIP against the rule text: perimeter map, element gaps, reliance conditions, above-the-floor items |
 | [bridge-mixer-exposure-playbook](bridge-mixer-exposure-playbook.md) | Disposition mixer, bridge, and privacy-protocol exposure — typing, materiality, sanctioned-service handling, clear vs escalate |
 
 Every prompt is a standalone copy/paste tool — see the [prompt catalog](../README.md) for how the files are built and the [repository overview](../../README.md) for the full toolkit.
