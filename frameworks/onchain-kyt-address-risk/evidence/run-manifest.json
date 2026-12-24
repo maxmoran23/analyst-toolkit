@@ -6,8 +6,8 @@
   "stress_addresses": 20000,
   "stress_seed": 1000045,
   "stress_truly_tainted": 1611,
-  "git_sha": "ab15330",
-  "generated_utc": "2026-12-24 07:29 UTC",
+  "git_sha": "ece584d",
+  "generated_utc": "2026-12-24 11:19 UTC",
   "git_dirty": false,
   "environment": {
     "python": "3.14.7",
@@ -15,5 +15,5 @@
     "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
     "machine": "arm64"
   },
-  "wall_clock_seconds": 2.4
+  "wall_clock_seconds": 9.15
 }

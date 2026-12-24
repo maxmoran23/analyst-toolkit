@@ -38,11 +38,11 @@ and the pillar-wide index [`../../EVIDENCE.md`](../../EVIDENCE.md).
 | | |
 |---|---|
 | Seed | `42` |
-| Generated at commit | `ab15330` |
-| Generated (UTC) | 2026-12-24 07:29 UTC |
-| Wall-clock runtime | 2.4s |
+| Generated at commit | `ece584d` |
+| Generated (UTC) | 2026-12-24 11:19 UTC |
+| Wall-clock runtime | 9.15s |
 | Interpreter | CPython 3.14.7 |
-| Results digest | `51143a94d2d966b2` |
+| Results digest | `ed18420f7f470870` |
 
 ---
 

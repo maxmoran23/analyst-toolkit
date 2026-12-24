@@ -127,6 +127,95 @@
         "human_reviewed": 2786,
         "review_share": 0.1393,
         "tainted_per_100_reviewed": 57.82
+      },
+      "hop_limit_at_trace_horizon": {
+        "misses": 83,
+        "recall": 0.9485,
+        "fn_rate_upper_bound_95": 0.061517,
+        "recall_lower_bound_95": 0.938483,
+        "human_reviewed": 2865,
+        "review_share": 0.1432,
+        "tainted_per_100_reviewed": 53.33,
+        "max_actionable_hops": 6
+      }
+    },
+    "clause_audit": {
+      "benign_category": {
+        "decision": "clear",
+        "addresses": 9583,
+        "truly_tainted": 47,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      },
+      "broken_intermediary": {
+        "decision": "clear",
+        "addresses": 1874,
+        "truly_tainted": 15,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      },
+      "de_minimis": {
+        "decision": "clear",
+        "addresses": 4089,
+        "truly_tainted": 0,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      },
+      "exposure_under_floor": {
+        "decision": "clear",
+        "addresses": 1589,
+        "truly_tainted": 21,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      },
+      "beyond_hop_limit": {
+        "decision": "clear",
+        "addresses": 38,
+        "truly_tainted": 13,
+        "cutoff_decides_otherwise": 38,
+        "truly_tainted_among_those": 13
+      },
+      "distance_not_published": {
+        "decision": "keep",
+        "addresses": 437,
+        "truly_tainted": 157,
+        "cutoff_decides_otherwise": 88,
+        "truly_tainted_among_those": 0
+      },
+      "material_exposure": {
+        "decision": "keep",
+        "addresses": 815,
+        "truly_tainted": 744,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      },
+      "residual_exposure": {
+        "decision": "keep",
+        "addresses": 1575,
+        "truly_tainted": 614,
+        "cutoff_decides_otherwise": 0,
+        "truly_tainted_among_those": 0
+      }
+    },
+    "zero_observed_exposure": {
+      "addresses": 13190,
+      "truly_tainted": 62,
+      "with_material_value_share": 2876,
+      "truly_tainted_with_material_value_share": 60,
+      "material_value_share": 0.25,
+      "by_reason": {
+        "benign_or_absent_label": {
+          "addresses": 9583,
+          "truly_tainted": 47,
+          "with_material_value_share": 2475,
+          "truly_tainted_with_material_value_share": 45
+        },
+        "commingling_flag": {
+          "addresses": 3607,
+          "truly_tainted": 15,
+          "with_material_value_share": 401,
+          "truly_tainted_with_material_value_share": 15
+        }
       }
     },
     "funnel": {
@@ -274,6 +363,709 @@
     "structural_gate": {
       "truly_tainted_auto_cleared_on_error_free_features": 0,
       "passed": true
+    },
+    "six_seed": {
+      "tuning_seeds": [
+        42,
+        43,
+        44
+      ],
+      "held_out_seeds": [
+        45,
+        46,
+        47
+      ],
+      "addresses_per_seed": 20000,
+      "rows": [
+        {
+          "seed": 42,
+          "role": "tuning",
+          "stress_seed": 1000045,
+          "truly_tainted": 1611,
+          "rule_set": {
+            "misses": 96,
+            "human_reviewed": 2827
+          },
+          "naive_cutoff": {
+            "misses": 83,
+            "human_reviewed": 2777
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 83,
+            "human_reviewed": 2865
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 38,
+            "truly_tainted": 13
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 88,
+            "truly_tainted": 0
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        },
+        {
+          "seed": 43,
+          "role": "tuning",
+          "stress_seed": 1000046,
+          "truly_tainted": 1589,
+          "rule_set": {
+            "misses": 106,
+            "human_reviewed": 2865
+          },
+          "naive_cutoff": {
+            "misses": 90,
+            "human_reviewed": 2813
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 90,
+            "human_reviewed": 2912
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 47,
+            "truly_tainted": 16
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 99,
+            "truly_tainted": 0
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        },
+        {
+          "seed": 44,
+          "role": "tuning",
+          "stress_seed": 1000047,
+          "truly_tainted": 1634,
+          "rule_set": {
+            "misses": 105,
+            "human_reviewed": 2951
+          },
+          "naive_cutoff": {
+            "misses": 91,
+            "human_reviewed": 2902
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 91,
+            "human_reviewed": 2995
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 44,
+            "truly_tainted": 14
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 93,
+            "truly_tainted": 0
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        },
+        {
+          "seed": 45,
+          "role": "held_out",
+          "stress_seed": 1000048,
+          "truly_tainted": 1591,
+          "rule_set": {
+            "misses": 118,
+            "human_reviewed": 2807
+          },
+          "naive_cutoff": {
+            "misses": 96,
+            "human_reviewed": 2772
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 95,
+            "human_reviewed": 2857
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 50,
+            "truly_tainted": 23
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 85,
+            "truly_tainted": 1
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        },
+        {
+          "seed": 46,
+          "role": "held_out",
+          "stress_seed": 1000049,
+          "truly_tainted": 1575,
+          "rule_set": {
+            "misses": 107,
+            "human_reviewed": 2854
+          },
+          "naive_cutoff": {
+            "misses": 89,
+            "human_reviewed": 2807
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 89,
+            "human_reviewed": 2907
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 53,
+            "truly_tainted": 18
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 100,
+            "truly_tainted": 0
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        },
+        {
+          "seed": 47,
+          "role": "held_out",
+          "stress_seed": 1000050,
+          "truly_tainted": 1710,
+          "rule_set": {
+            "misses": 114,
+            "human_reviewed": 2955
+          },
+          "naive_cutoff": {
+            "misses": 103,
+            "human_reviewed": 2899
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 103,
+            "human_reviewed": 2992
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 37,
+            "truly_tainted": 11
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 93,
+            "truly_tainted": 0
+          },
+          "verdict": "does_not_beat",
+          "truly_tainted_auto_cleared_on_error_free_features": 0
+        }
+      ],
+      "groups": {
+        "tuning": {
+          "seeds": [
+            42,
+            43,
+            44
+          ],
+          "truly_tainted": 4834,
+          "rule_set": {
+            "misses": 307,
+            "human_reviewed": 8643
+          },
+          "naive_cutoff": {
+            "misses": 264,
+            "human_reviewed": 8492
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 264,
+            "human_reviewed": 8772
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 129,
+            "truly_tainted": 43
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 280,
+            "truly_tainted": 0
+          },
+          "seeds_with_fewer_misses_than_cutoff": 0,
+          "seeds_beating_cutoff": 0,
+          "verdict": "does_not_beat",
+          "verdict_sentence": "**The rule set does not beat the naive cutoff pooled over the 3 tuning seeds.** It misses more truly tainted addresses and sends more addresses to a human (307 against 264 misses; 8,643 against 8,492 addresses to a human).",
+          "hop_limit_at_trace_horizon_verdict": "does_not_beat"
+        },
+        "held_out": {
+          "seeds": [
+            45,
+            46,
+            47
+          ],
+          "truly_tainted": 4876,
+          "rule_set": {
+            "misses": 339,
+            "human_reviewed": 8616
+          },
+          "naive_cutoff": {
+            "misses": 288,
+            "human_reviewed": 8478
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 287,
+            "human_reviewed": 8756
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 140,
+            "truly_tainted": 52
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 278,
+            "truly_tainted": 1
+          },
+          "seeds_with_fewer_misses_than_cutoff": 0,
+          "seeds_beating_cutoff": 0,
+          "verdict": "does_not_beat",
+          "verdict_sentence": "**The rule set does not beat the naive cutoff pooled over the 3 held-out seeds.** It misses more truly tainted addresses and sends more addresses to a human (339 against 288 misses; 8,616 against 8,478 addresses to a human).",
+          "hop_limit_at_trace_horizon_verdict": "trade"
+        },
+        "all": {
+          "seeds": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
+          ],
+          "truly_tainted": 9710,
+          "rule_set": {
+            "misses": 646,
+            "human_reviewed": 17259
+          },
+          "naive_cutoff": {
+            "misses": 552,
+            "human_reviewed": 16970
+          },
+          "rule_set_hop_limit_at_trace_horizon": {
+            "misses": 551,
+            "human_reviewed": 17528
+          },
+          "cleared_by_rule_set_only": {
+            "addresses": 269,
+            "truly_tainted": 95
+          },
+          "kept_by_rule_set_only": {
+            "addresses": 558,
+            "truly_tainted": 1
+          },
+          "seeds_with_fewer_misses_than_cutoff": 0,
+          "seeds_beating_cutoff": 0,
+          "verdict": "does_not_beat",
+          "verdict_sentence": "**The rule set does not beat the naive cutoff pooled over the 6 seeds.** It misses more truly tainted addresses and sends more addresses to a human (646 against 552 misses; 17,259 against 16,970 addresses to a human).",
+          "hop_limit_at_trace_horizon_verdict": "trade"
+        }
+      }
+    },
+    "redesign_test": {
+      "share_bands": [
+        0.02,
+        0.04,
+        0.06,
+        0.08,
+        0.1,
+        0.125,
+        0.15,
+        0.1875,
+        0.25,
+        0.3125,
+        0.4,
+        0.6
+      ],
+      "prior": {
+        "tainted": 0.5,
+        "addresses": 10
+      },
+      "arms": {
+        "serious_labels": {
+          "folds": [
+            {
+              "test_seed": 42,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 83,
+                "human_reviewed": 2777,
+                "serious_label_reviews": 2089,
+                "grey_label_reviews": 688,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 81,
+                "human_reviewed": 2825,
+                "serious_label_reviews": 2137,
+                "grey_label_reviews": 688,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 168,
+              "cells_kept": 51,
+              "verdict": "trade"
+            },
+            {
+              "test_seed": 43,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                42,
+                44
+              ],
+              "cutoff": {
+                "misses": 90,
+                "human_reviewed": 2813,
+                "serious_label_reviews": 2085,
+                "grey_label_reviews": 728,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 93,
+                "human_reviewed": 2835,
+                "serious_label_reviews": 2107,
+                "grey_label_reviews": 728,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 168,
+              "cells_kept": 51,
+              "verdict": "does_not_beat"
+            },
+            {
+              "test_seed": 44,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                42,
+                43
+              ],
+              "cutoff": {
+                "misses": 91,
+                "human_reviewed": 2902,
+                "serious_label_reviews": 2171,
+                "grey_label_reviews": 731,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 99,
+                "human_reviewed": 2844,
+                "serious_label_reviews": 2113,
+                "grey_label_reviews": 731,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 167,
+              "cells_kept": 49,
+              "verdict": "does_not_beat"
+            },
+            {
+              "test_seed": 45,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 96,
+                "human_reviewed": 2772,
+                "serious_label_reviews": 2070,
+                "grey_label_reviews": 702,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 99,
+                "human_reviewed": 2747,
+                "serious_label_reviews": 2045,
+                "grey_label_reviews": 702,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 168,
+              "cells_kept": 51,
+              "verdict": "does_not_beat"
+            },
+            {
+              "test_seed": 46,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 89,
+                "human_reviewed": 2807,
+                "serious_label_reviews": 2067,
+                "grey_label_reviews": 740,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 89,
+                "human_reviewed": 2785,
+                "serious_label_reviews": 2045,
+                "grey_label_reviews": 740,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 168,
+              "cells_kept": 51,
+              "verdict": "matches_misses_fewer_reviews"
+            },
+            {
+              "test_seed": 47,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 103,
+                "human_reviewed": 2899,
+                "serious_label_reviews": 2187,
+                "grey_label_reviews": 712,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 105,
+                "human_reviewed": 2898,
+                "serious_label_reviews": 2186,
+                "grey_label_reviews": 712,
+                "benign_or_absent_label_reviews": 0
+              },
+              "cells_fitted": 168,
+              "cells_kept": 51,
+              "verdict": "does_not_beat"
+            }
+          ],
+          "pooled": {
+            "tuning_left_out": {
+              "cutoff": {
+                "misses": 264,
+                "human_reviewed": 8492,
+                "serious_label_reviews": 6345,
+                "grey_label_reviews": 2147,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 273,
+                "human_reviewed": 8504,
+                "serious_label_reviews": 6357,
+                "grey_label_reviews": 2147,
+                "benign_or_absent_label_reviews": 0
+              },
+              "verdict": "does_not_beat",
+              "seeds": 3,
+              "seeds_where_reranking_beats_cutoff": 0
+            },
+            "held_out": {
+              "cutoff": {
+                "misses": 288,
+                "human_reviewed": 8478,
+                "serious_label_reviews": 6324,
+                "grey_label_reviews": 2154,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 293,
+                "human_reviewed": 8430,
+                "serious_label_reviews": 6276,
+                "grey_label_reviews": 2154,
+                "benign_or_absent_label_reviews": 0
+              },
+              "verdict": "does_not_beat",
+              "seeds": 3,
+              "seeds_where_reranking_beats_cutoff": 0
+            }
+          }
+        },
+        "all_labels": {
+          "folds": [
+            {
+              "test_seed": 42,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 83,
+                "human_reviewed": 2777,
+                "serious_label_reviews": 2089,
+                "grey_label_reviews": 688,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 65,
+                "human_reviewed": 2882,
+                "serious_label_reviews": 2486,
+                "grey_label_reviews": 363,
+                "benign_or_absent_label_reviews": 33
+              },
+              "cells_fitted": 680,
+              "cells_kept": 244,
+              "verdict": "trade"
+            },
+            {
+              "test_seed": 43,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                42,
+                44
+              ],
+              "cutoff": {
+                "misses": 90,
+                "human_reviewed": 2813,
+                "serious_label_reviews": 2085,
+                "grey_label_reviews": 728,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 64,
+                "human_reviewed": 2905,
+                "serious_label_reviews": 2479,
+                "grey_label_reviews": 398,
+                "benign_or_absent_label_reviews": 28
+              },
+              "cells_fitted": 682,
+              "cells_kept": 250,
+              "verdict": "trade"
+            },
+            {
+              "test_seed": 44,
+              "role": "tuning_left_out",
+              "fit_seeds": [
+                42,
+                43
+              ],
+              "cutoff": {
+                "misses": 91,
+                "human_reviewed": 2902,
+                "serious_label_reviews": 2171,
+                "grey_label_reviews": 731,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 88,
+                "human_reviewed": 2884,
+                "serious_label_reviews": 2503,
+                "grey_label_reviews": 364,
+                "benign_or_absent_label_reviews": 17
+              },
+              "cells_fitted": 686,
+              "cells_kept": 259,
+              "verdict": "beats"
+            },
+            {
+              "test_seed": 45,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 96,
+                "human_reviewed": 2772,
+                "serious_label_reviews": 2070,
+                "grey_label_reviews": 702,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 81,
+                "human_reviewed": 2748,
+                "serious_label_reviews": 2473,
+                "grey_label_reviews": 260,
+                "benign_or_absent_label_reviews": 15
+              },
+              "cells_fitted": 702,
+              "cells_kept": 212,
+              "verdict": "beats"
+            },
+            {
+              "test_seed": 46,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 89,
+                "human_reviewed": 2807,
+                "serious_label_reviews": 2067,
+                "grey_label_reviews": 740,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 71,
+                "human_reviewed": 2776,
+                "serious_label_reviews": 2478,
+                "grey_label_reviews": 271,
+                "benign_or_absent_label_reviews": 27
+              },
+              "cells_fitted": 702,
+              "cells_kept": 212,
+              "verdict": "beats"
+            },
+            {
+              "test_seed": 47,
+              "role": "held_out",
+              "fit_seeds": [
+                42,
+                43,
+                44
+              ],
+              "cutoff": {
+                "misses": 103,
+                "human_reviewed": 2899,
+                "serious_label_reviews": 2187,
+                "grey_label_reviews": 712,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 84,
+                "human_reviewed": 2893,
+                "serious_label_reviews": 2596,
+                "grey_label_reviews": 274,
+                "benign_or_absent_label_reviews": 23
+              },
+              "cells_fitted": 702,
+              "cells_kept": 212,
+              "verdict": "beats"
+            }
+          ],
+          "pooled": {
+            "tuning_left_out": {
+              "cutoff": {
+                "misses": 264,
+                "human_reviewed": 8492,
+                "serious_label_reviews": 6345,
+                "grey_label_reviews": 2147,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 217,
+                "human_reviewed": 8671,
+                "serious_label_reviews": 7468,
+                "grey_label_reviews": 1125,
+                "benign_or_absent_label_reviews": 78
+              },
+              "verdict": "trade",
+              "seeds": 3,
+              "seeds_where_reranking_beats_cutoff": 1
+            },
+            "held_out": {
+              "cutoff": {
+                "misses": 288,
+                "human_reviewed": 8478,
+                "serious_label_reviews": 6324,
+                "grey_label_reviews": 2154,
+                "benign_or_absent_label_reviews": 0
+              },
+              "reranked": {
+                "misses": 236,
+                "human_reviewed": 8417,
+                "serious_label_reviews": 7547,
+                "grey_label_reviews": 805,
+                "benign_or_absent_label_reviews": 65
+              },
+              "verdict": "beats",
+              "seeds": 3,
+              "seeds_where_reranking_beats_cutoff": 3
+            }
+          }
+        }
+      }
     }
   },
   "manifest": {
@@ -284,8 +1076,8 @@
     "stress_addresses": 20000,
     "stress_seed": 1000045,
     "stress_truly_tainted": 1611,
-    "git_sha": "ab15330",
-    "generated_utc": "2026-12-24 07:29 UTC",
+    "git_sha": "ece584d",
+    "generated_utc": "2026-12-24 11:19 UTC",
     "git_dirty": false,
     "environment": {
       "python": "3.14.7",
@@ -293,6 +1085,6 @@
       "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
       "machine": "arm64"
     },
-    "wall_clock_seconds": 2.4
+    "wall_clock_seconds": 9.15
   }
 }

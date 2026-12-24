@@ -50,7 +50,7 @@ cd frameworks/onchain-kyt-address-risk
 python3 run_validation.py --seed 42 --addresses 50000
 ```
 
-Pure Python standard library: nothing to install, no network access, about 2 seconds. It prints
+Pure Python standard library: nothing to install, no network access, about 9 seconds. It prints
 the same figures published on this page. A continuous-integration job re-runs it on every
 change, on a machine the author does not control — the
 [workflow](../../.github/workflows/validate.yml) is public, and every claim across the
