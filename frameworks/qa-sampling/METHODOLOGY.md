@@ -1,6 +1,6 @@
 # Methodology — QA / Independent-Testing Attribute-Sampling Engine
 
-The regulator-facing specification of the sampling logic. Every input,
+The full specification of the sampling logic. Every input,
 threshold, and named rule below exists as a named construct in
 [`engine.py`](engine.py) and [`../_lib/sampling.py`](../_lib/sampling.py); those
 files are its executable form. Evidence:

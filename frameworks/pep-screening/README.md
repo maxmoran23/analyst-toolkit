@@ -106,7 +106,7 @@ python3 scorer.py "DAVID KIM"
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — tier weights, decay horizons, jurisdiction buckets, disposition rules, SR 11-7 framing. `scorer.py` is its executable form. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — tier weights, decay horizons, jurisdiction buckets, disposition rules, SR 11-7 framing. `scorer.py` is its executable form. |
 | [`scorer.py`](scorer.py) | The deterministic engine (reuses `../_lib/match` + `../_lib/text_normalize`; prominence/decay tiering lives here). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded fictional PEP list + labelled alerts, with adversarial plants. |
 | [`run_validation.py`](run_validation.py) | Validation harness + evidence pack; FN-safety gate. |

@@ -1,6 +1,6 @@
 # Methodology — PEP Screening Disposition Engine
 
-The regulator-facing specification of the scoring and disposition logic. Every
+The full specification of the scoring and disposition logic. Every
 input, weight, threshold, and decision rule below exists as a named constant or
 branch in [`scorer.py`](scorer.py); that file is the executable form of this
 document, and the two are kept in step. Validation evidence:

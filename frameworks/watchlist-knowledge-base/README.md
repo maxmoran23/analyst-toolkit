@@ -97,7 +97,7 @@ entities, merges, review = dedup.resolve(records)
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — the five stages, the zero-false-merge guarantee, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — the five stages, the zero-false-merge guarantee, governance. |
 | [`../_lib/knowledge_base/`](../_lib/knowledge_base/) | The library: `sources` (registry + OFAC / UN / UK parsers), `ingest`, `dedup`, `delta`, `feedback`. |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded multi-list population with ground truth. |
 | [`run_validation.py`](run_validation.py) | Pipeline validation harness + evidence; the zero-false-merge gate. |

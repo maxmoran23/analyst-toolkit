@@ -1,6 +1,6 @@
 # Methodology — Adverse-Media Screening Disposition Engine
 
-The regulator-facing specification of the scoring and disposition logic. Every input,
+The full specification of the scoring and disposition logic. Every input,
 component, threshold, and rule below exists as a named construct in
 [`scorer.py`](scorer.py); that file is the executable form. Evidence:
 [`evidence/VALIDATION-REPORT.md`](evidence/VALIDATION-REPORT.md). Shared governance:

@@ -120,7 +120,7 @@ with a transliterated duplicate pair and a drifted country code).
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — CDE inventory, rules, thresholds, disposition logic, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — CDE inventory, rules, thresholds, disposition logic, governance. |
 | [`scorer.py`](scorer.py) | The deterministic engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded, labelled, scalable synthetic extract with adversarial plants. |
 | [`run_validation.py`](run_validation.py) | The validation harness; evidence pack; safety gates. |

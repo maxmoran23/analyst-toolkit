@@ -104,7 +104,7 @@ python3 scorer.py "HARBORVIEW CAPITAL PARTNERS" ENTITY
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — every weight, threshold, and rule, plus the SR 11-7 framing. `scorer.py` is its executable form. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — every weight, threshold, and rule, plus the SR 11-7 framing. `scorer.py` is its executable form. |
 | [`scorer.py`](scorer.py) | The deterministic disposition engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded, labelled, scalable synthetic population. |
 | [`run_validation.py`](run_validation.py) | The validation harness; emits the evidence pack; enforces the FN-safety gate. |

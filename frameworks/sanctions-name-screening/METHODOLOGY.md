@@ -1,6 +1,6 @@
 # Methodology — Sanctions Name-Screening Disposition Engine
 
-This is the regulator-facing specification of the scoring and disposition logic.
+This is the full specification of the scoring and disposition logic.
 Every input, component, weight, threshold, and decision rule below exists as a
 named constant or branch in [`scorer.py`](scorer.py); that file is the executable
 form of this document, and the two are kept in step. The validation evidence that

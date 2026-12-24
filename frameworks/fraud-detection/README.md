@@ -105,7 +105,7 @@ python3 generate_synthetic_data.py --seed 42 --transactions 50000
 
 | File | Purpose |
 | --- | --- |
-| [`METHODOLOGY.md`](METHODOLOGY.md) | Regulator-facing rules, thresholds, invariant, and model-risk framing. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full rules, thresholds, invariant, and model-risk framing. |
 | [`scorer.py`](scorer.py) | Deterministic dataclasses, named rules, and disposition contract. |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded labelled population, boundary cases, and legitimate mimics. |
 | [`run_validation.py`](run_validation.py) | Dual safety gates, evidence renderer, stability, and failure injection. |

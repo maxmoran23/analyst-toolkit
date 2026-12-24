@@ -1,6 +1,6 @@
 # Methodology — Source-of-Funds Corroboration Engine
 
-The regulator-facing specification of the corroboration and routing logic. Every
+The full specification of the corroboration and routing logic. Every
 input, table, threshold and rule below exists as a named construct in
 [`scorer.py`](scorer.py); that file is the executable form. Evidence:
 [`evidence/VALIDATION-REPORT.md`](evidence/VALIDATION-REPORT.md). Shared governance:

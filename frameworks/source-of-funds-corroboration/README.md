@@ -221,7 +221,7 @@ same for any directory holding `declarations.csv`, `wallets.csv` and `inflows.cs
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec: contract, rules in firing order, what it cannot detect, validation design, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec: contract, rules in firing order, what it cannot detect, validation design, governance. |
 | [`scorer.py`](scorer.py) | The deterministic corroboration engine, the reason-code table and the CSV loader. |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Latent-truth population: real provenance, declaration scenario, attribution layer with injected error, ground truth. Imports nothing from the engine. |
 | [`run_validation.py`](run_validation.py) | Validation harness and evidence: four gates, the undetectable-class measurement, burden tables, sweep, baselines, multi-seed stability. |

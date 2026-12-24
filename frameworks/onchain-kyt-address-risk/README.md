@@ -161,7 +161,7 @@ Ad-hoc: `python3 scorer.py` composes the graph layer with the engine on one exam
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — exposure features, disposition logic, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — exposure features, disposition logic, governance. |
 | [`scorer.py`](scorer.py) | The deterministic disposition engine (consumes graph-derived features). |
 | [`../_lib/graph.py`](../_lib/graph.py) | Taint propagation with hop-decay + breaker nodes (the chain-analytics layer). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Constructed population: seeded addresses built around the disposition outcomes; features derived via the graph layer. |

@@ -1,6 +1,6 @@
 # Methodology — NPA Product-Risk Engine
 
-The regulator-facing specification of the new-product / new-activity (NPA)
+The full specification of the new-product / new-activity (NPA)
 assessment logic. Every factor, weight, band, floor, prohibited attribute, route,
 and condition below exists as a named construct in [`scorer.py`](scorer.py); that
 file is the executable form of this document. The evidence that the score

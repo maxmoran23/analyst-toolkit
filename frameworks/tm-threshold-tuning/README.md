@@ -84,7 +84,7 @@ Ad-hoc: `python3 engine.py` tunes one example rule.
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — ATL/BTL testing, tuning logic, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — ATL/BTL testing, tuning logic, governance. |
 | [`engine.py`](engine.py) | The deterministic tuning engine (a thin layer over `../_lib/metrics.sweep`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded rules + labelled populations across designed scenarios. |
 | [`run_validation.py`](run_validation.py) | Validation harness + evidence; below-the-line safety gate. |

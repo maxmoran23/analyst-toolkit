@@ -1,6 +1,6 @@
 # Methodology — Investigations Case-File QA Engine
 
-The regulator-facing specification of the QA grading and disposition logic.
+The full specification of the QA grading and disposition logic.
 Every check, severity class, weight, and decision rule below exists as a named
 construct in [`scorer.py`](scorer.py); that file is the executable form of this
 document. The evidence that the logic performs as specified is in

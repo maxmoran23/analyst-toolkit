@@ -67,7 +67,7 @@ read one you can navigate any other:
 | File | Role |
 |---|---|
 | `README.md` | Two-audience front door: plain-terms summary + technical overview + run commands + headline result. |
-| `METHODOLOGY.md` | The regulator-facing spec — every input, weight, threshold, and named decision rule, in firing order, with rationale, plus the SR 11-7 framing. The engine is its executable form. |
+| `METHODOLOGY.md` | The full spec — every input, weight, threshold, and named decision rule, in firing order, with rationale, plus the SR 11-7 framing. The engine is its executable form. |
 | `scorer.py` (or engine) | The deterministic reference implementation. Pure stdlib + `_lib/`. Named-reason dispositions; auto-clear only on a provable cause; never auto-block or auto-file. |
 | `generate_synthetic_data.py` | Seeded, labelled, scalable population. Every negative carries a category; the design plants adversarial cases. |
 | `run_validation.py` | Runs the engine over the population, computes the metrics, writes the evidence pack, and **exits non-zero if a false-negative-safety invariant is violated**. |

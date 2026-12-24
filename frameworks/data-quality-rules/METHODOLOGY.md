@@ -1,6 +1,6 @@
 # Methodology — Data-Quality Rules Engine (CDE fitness for screening)
 
-The regulator-facing specification of the assessment and disposition logic.
+The full specification of the assessment and disposition logic.
 Every input, rule, threshold, weight, and decision below exists as a named
 construct in [`scorer.py`](scorer.py); that file is the executable form of this
 document. The evidence that the logic performs as specified is in

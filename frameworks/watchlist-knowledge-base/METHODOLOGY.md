@@ -1,6 +1,6 @@
 # Methodology — Watchlist Knowledge Base
 
-The regulator-facing specification of the self-maintaining watchlist pipeline. The
+The full specification of the self-maintaining watchlist pipeline. The
 library lives in [`../_lib/knowledge_base/`](../_lib/knowledge_base/) (sources, ingest,
 dedup, delta, feedback); this package is its runnable demonstration and evidence.
 Validation: [`evidence/VALIDATION-REPORT.md`](evidence/VALIDATION-REPORT.md). Shared

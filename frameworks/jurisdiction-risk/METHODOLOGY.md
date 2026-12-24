@@ -1,6 +1,6 @@
 # Methodology — Jurisdiction-Risk Framework
 
-The regulator-facing specification of the engine: every dimension, its normalization
+The full specification of the engine: every dimension, its normalization
 from a raw public index, the weighting, the tier bands, and the hard-risk floors. The
 engine in [`scorer.py`](scorer.py) is the executable form of this document; nothing it
 does is outside this spec.

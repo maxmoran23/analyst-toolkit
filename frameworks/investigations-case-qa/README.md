@@ -108,7 +108,7 @@ hidden-contradiction file).
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — checks, severities, weights, disposition logic, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — checks, severities, weights, disposition logic, governance. |
 | [`scorer.py`](scorer.py) | The deterministic QA engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded, labelled, scalable synthetic case-file population with adversarial plants. |
 | [`run_validation.py`](run_validation.py) | The validation harness; evidence pack; critical-deficiency safety gate. |

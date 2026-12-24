@@ -98,7 +98,7 @@ Ad-hoc single check: `python3 scorer.py` (runs a built-in structuring example).
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — rules, thresholds, disposition logic, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — rules, thresholds, disposition logic, governance. |
 | [`scorer.py`](scorer.py) | The deterministic engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded, labelled, scalable synthetic population. |
 | [`run_validation.py`](run_validation.py) | The validation harness; evidence pack; FN-safety gate. |

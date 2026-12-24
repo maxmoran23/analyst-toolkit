@@ -1,6 +1,6 @@
 # Methodology — On-Chain OSINT Evidence Engine
 
-The regulator-facing specification of the collection, normalization, and evidencing
+The full specification of the collection, normalization, and evidencing
 logic. Every field, threshold, and named rule below exists as a named construct in
 [`engine.py`](engine.py) and [`../_lib/provenance.py`](../_lib/provenance.py); those
 files are the executable form. Evidence:

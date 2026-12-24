@@ -86,7 +86,7 @@ Ad-hoc: `python3 scorer.py` rates four example customers.
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — factors, weights, bands, floors, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — factors, weights, bands, floors, governance. |
 | [`scorer.py`](scorer.py) | The deterministic rating engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded customers in designed-risk strata. |
 | [`run_validation.py`](run_validation.py) | Discrimination / monotonicity / floor-safety harness + evidence. |

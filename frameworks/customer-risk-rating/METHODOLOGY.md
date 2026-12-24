@@ -1,6 +1,6 @@
 # Methodology — Customer Risk-Rating Engine
 
-The regulator-facing specification of the rating logic. Every factor, weight, band,
+The full specification of the rating logic. Every factor, weight, band,
 and floor below exists as a named construct in [`scorer.py`](scorer.py); that file is
 the executable form of this document. The evidence that the rating discriminates,
 is monotonic, and never under-rates a hard-risk customer is in

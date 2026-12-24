@@ -99,7 +99,7 @@ Ad-hoc: `python3 scorer.py` assesses four example proposals.
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — factors, weights, bands, floors, prohibited list, routing map, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — factors, weights, bands, floors, prohibited list, routing map, governance. |
 | [`scorer.py`](scorer.py) | The deterministic assessment engine (pure stdlib + `../_lib/`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded proposals in designed-risk strata, with adversarial buried-attribute plants. |
 | [`run_validation.py`](run_validation.py) | Discrimination / monotonicity / floor-safety / prohibited-routing harness + evidence. |

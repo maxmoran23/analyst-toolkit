@@ -1,6 +1,6 @@
 # Methodology — On-Chain KYT Address-Risk Engine
 
-The regulator-facing specification of the scoring and disposition logic. Every input,
+The full specification of the scoring and disposition logic. Every input,
 threshold, and rule below exists as a named construct in [`scorer.py`](scorer.py) and
 [`../_lib/graph.py`](../_lib/graph.py); those files are the executable form. Evidence:
 [`evidence/VALIDATION-REPORT.md`](evidence/VALIDATION-REPORT.md). Shared governance:

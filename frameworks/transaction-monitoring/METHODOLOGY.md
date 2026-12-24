@@ -1,6 +1,6 @@
 # Methodology — Transaction-Monitoring Alert-Scoring Engine
 
-The regulator-facing specification of the scoring and disposition logic. Every
+The full specification of the scoring and disposition logic. Every
 input, rule, threshold, and decision below exists as a named construct in
 [`scorer.py`](scorer.py); that file is the executable form of this document. The
 evidence that the logic performs as specified is in

@@ -93,7 +93,7 @@ Ad-hoc: `python3 engine.py` plans, selects, and evaluates one example control.
 
 | File | What |
 |---|---|
-| [`METHODOLOGY.md`](METHODOLOGY.md) | The regulator-facing spec — exact solver, selection, UDL, named rules in firing order, governance. |
+| [`METHODOLOGY.md`](METHODOLOGY.md) | The full spec — exact solver, selection, UDL, named rules in firing order, governance. |
 | [`engine.py`](engine.py) | The deterministic plan-select-evaluate engine (a thin layer over `../_lib/sampling.py`). |
 | [`generate_synthetic_data.py`](generate_synthetic_data.py) | Seeded controls + labelled item populations across designed scenarios, including the planted adversarial case. |
 | [`run_validation.py`](run_validation.py) | Validation harness + evidence; four build gates including the independent UDL cross-check. |

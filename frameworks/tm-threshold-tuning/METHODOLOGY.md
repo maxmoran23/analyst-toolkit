@@ -1,6 +1,6 @@
 # Methodology — Transaction-Monitoring Threshold-Tuning Engine
 
-The regulator-facing specification of the tuning logic. Every input, threshold, and
+The full specification of the tuning logic. Every input, threshold, and
 rule below exists as a named construct in [`engine.py`](engine.py); that file is its
 executable form. Evidence: [`evidence/VALIDATION-REPORT.md`](evidence/VALIDATION-REPORT.md).
 Shared governance: [`../GOVERNANCE.md`](../GOVERNANCE.md).
