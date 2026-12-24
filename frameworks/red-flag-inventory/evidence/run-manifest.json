@@ -1,0 +1,38 @@
+{
+  "candidates": 3600,
+  "entries": 600,
+  "environment": {
+    "implementation": "CPython",
+    "machine": "arm64",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7"
+  },
+  "framework": "red-flag-inventory",
+  "generated_utc": "2026-12-24 07:17 UTC",
+  "git_dirty": true,
+  "git_sha": "cb99279",
+  "horizon_scans": 3,
+  "intake_sha256": "26add2186423c5142d31c5ac2d435ea88c52bfc9006309c063287775c22f6889",
+  "inventory_sha256": "2d86e163632b6e4663051cd36e7a8d7dce3c912f6c08c78817dfd25e99cc5070",
+  "matcher_config": {
+    "max_generic_residue": 3,
+    "merge_threshold": 0.8,
+    "min_shared_terms": 3,
+    "require_numeric_agreement": true,
+    "require_order_agreement": true,
+    "residual_budget": 0,
+    "review_threshold": 0.45,
+    "top_k": 5
+  },
+  "matters": 800,
+  "negative_control": false,
+  "records": 3600,
+  "seed": 42,
+  "source_sha256": {
+    "engine.py": "1529552ee97a69718779e65d88a2cd3109d77c15681740aaaa36aad252475aaf",
+    "generate_synthetic_data.py": "f2bcae12b8a29cd573c8a71f2c0f01e29b34c43537d4128eb57467ef8d15b72d",
+    "run_validation.py": "ea5aada66d3f5841c8236973aa292600983917779f417a67988427d7bcbe8518"
+  },
+  "trials": 3,
+  "wall_clock_seconds": 5.96
+}

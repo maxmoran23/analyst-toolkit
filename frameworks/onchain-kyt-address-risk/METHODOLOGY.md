@@ -87,21 +87,109 @@ false-negative safety gate. Rule 4 therefore routes absent distance to review ra
 than to a clear, and **a caller must never substitute a fabricated hop count** (for
 example mapping "indirect" to 2) to obtain a disposition.
 
-This branch is unreachable from this package's own synthetic population, so no
-population metric can verify it. `run_validation.py` therefore constructs the case
+This branch is unreachable from the constructed population, so no metric on that
+population can verify it. `run_validation.py` therefore constructs the case
 directly and gates on it (`absent_distance_gate`), asserting both that absent distance
 does not clear and that a *provable* remote source still does. That gate fails the
-build while every population metric stays green — which is precisely the point: the
-generator cannot express this failure mode, so coverage of the metric was never
-coverage of the risk.
+build while every constructed-population metric stays green — which is precisely the
+point: that generator cannot express this failure mode, so coverage of the metric was
+never coverage of the risk. The stress population (§3b) does reach the branch, because
+its attribution layer withholds the hop distance on a share of addresses, but the
+direct gate stays: a population metric is not a substitute for it.
 
 ### Why false-negative safety is structural
 
 Material, proximate, unbroken exposure to a serious illicit category cannot satisfy
 any clear cause: the category is not benign, the trail is not broken, the value is
 not de-minimis, and the source is not diluted/distant. So a genuinely high-risk
-address is never auto-cleared. The validation harness enforces this as a build gate
-(recall floor 1.0).
+address is never auto-cleared **when the features describing it are correct**. The
+validation harness enforces this as two build gates: recall floor 1.0 on the
+constructed population, and zero auto-clears of truly tainted addresses on error-free
+features in the stress population (§3b).
+
+The argument says nothing about wrong features. Every clear cause reads an input
+the attribution layer supplies, so a wrong input can satisfy one: a serious source
+mislabelled as benign fires rule 1, a spurious commingling flag fires rule 2, an
+understated value share fires rule 3 or 5, and unlabelled relay wallets push the
+observed distance past rule 5's hop limit. The engine cannot detect any of these.
+The stress population measures how often they turn into misses at assumed error
+rates.
+
+## 3b. Validation design — two populations, two questions
+
+| | Constructed population | Stress population |
+|---|---|---|
+| Module | [`generate_synthetic_data.py`](generate_synthetic_data.py) | [`stress_population.py`](stress_population.py) |
+| How ground truth is set | By the group an address is generated into | By a latent flow model, before any feature exists |
+| How features are set | Chosen so each group lands on one disposition | Derived from the latent record through an attribution layer with injected error |
+| Knows the engine's thresholds | Yes — groups are built around them | No — imports nothing from `scorer.py` |
+| Question it answers | Are the rules implemented as written? | Do the rules hold on cases not designed around them, and what do wrong inputs cost? |
+| Gate | Zero misses (recall floor 1.0) | Zero truly tainted addresses auto-cleared on error-free features |
+| Expected misses | None | Some — they are the measurement |
+
+**The constructed population is circular, and is kept for what it is good at.** Its
+false-positive groups are generated to satisfy the clear causes in §3 and its
+high-risk groups are generated where no clear cause reaches. Zero misses there is an
+implementation test and a regression guard. It is not evidence that the rules are
+right, and it cannot tell the rule set apart from a single exposure cutoff at the
+dilution floor: the two make the same clear-or-keep decision on every address in it.
+
+**The stress population starts from a latent truth.** For each address the generator
+first simulates what happened: a source entity with a true category, relay wallets
+the entity itself controls, a chain of transfers each carrying a share of the
+receiving wallet's inflow, and on some paths a commingling service. Ground truth is
+read from that record only. An address is *truly tainted* when a serious illicit
+source supplies at least 25% of its inflow, at most 3 transfers away, with no
+commingling service on the path (`MATERIAL_SHARE`, `PROXIMATE_HOPS` in
+`stress_population.py`).
+
+**The engine then sees an attribution view, not the truth.** Injected independently
+of the truth class:
+
+| Injected error | Effect on the features the engine sees |
+|---|---|
+| `unlabelled_intermediary` | The entity's relay wallets are not attributed to it, so the observed path starts further back and `hops` is too large |
+| `category_mislabel` | `top_category` is wrong, or unlabelled |
+| `commingling_flag_missing` | A real commingling service is not flagged, so `via_breaker` is false when it should be true |
+| `commingling_flag_spurious` | An ordinary intermediary is flagged, so `via_breaker` is true when it should be false |
+| `value_share_noise` | Ordinary estimation noise on `amount_fraction` and `exposure` |
+| `value_share_partial_trace` | Only part of the value is traced, so `amount_fraction` and `exposure` are understated |
+| `distance_unpublished` | `hops` is null and no distance decay can be applied (§3a) |
+
+The harness turns each view into engine features with the same `_lib/graph`
+propagation and the same severity table the constructed population uses. The
+generator itself holds no engine constant.
+
+**The stress gate is structural, not a miss count.** Each truly tainted address is
+scored twice: on its observed features and on its error-free features. A miss on
+observed features is expected and reported. A truly tainted address auto-cleared on
+*error-free* features fails the build, because no injected error is available to
+explain it — the rules themselves cleared it. Each observed miss is then attributed
+by applying its injected errors one at a time to the error-free view and recording
+which of them is sufficient to clear the address on its own.
+
+**Head-to-head against a naive cutoff.** The same stress addresses are also run
+through a one-line policy: exposure at or above 0.04 goes to review, everything else
+clears. The report states the comparison in plain words whichever way it falls. On
+observed features the two policies can only disagree in two places: the rule set
+clears an address past the hop limit that the cutoff keeps, and the rule set keeps an
+address with no published distance that the cutoff clears.
+
+**What the materiality definition leaves out.** The definition is a stated choice,
+and the engine clears below it by design. On error-free features rule 5 clears any
+address whose `severity × value share × hop_decay^hops` falls under the dilution
+floor; at the defaults a 14% share three transfers from a lowest-severity serious
+source scores 0.78 × 0.14 × 0.7³ ≈ 0.037 and is cleared. Addresses like that are
+latent taint outside the positive class and outside the gate. The report's stratum
+table counts them, including how many the engine clears on error-free features.
+Whether that band is acceptable is a policy decision for the deploying institution.
+
+**Limits of the stress design.** The error rates are assumptions, not measured
+vendor rates, so stress recall is conditional on them. Each address has one funding
+path from one source; an address funded by several illicit sources, each under the
+materiality line, is not modelled, and the engine's input contract (one strongest
+exposure) could not represent it. The gate shows that misses come from wrong inputs.
+It does not make wrong inputs tolerable.
 
 ## 4. Tunable constants
 
@@ -109,6 +197,11 @@ address is never auto-cleared. The validation harness enforces this as a build g
 `dilution_floor` (0.04), `escalate_floor` (0.30), review bands. The category
 severities and the propagation `hop_decay` are the deeper calibration surface. See
 [`tuning.md`](tuning.md).
+
+The stress population has its own constants, all in `stress_population.py` and none
+shared with the engine: the materiality definition, the latent path distributions,
+and the assumed error rates. `run_validation.py` holds the naive baseline cutoff
+(`NAIVE_EXPOSURE_CUTOFF`) and the default stress size (`STRESS_ADDRESSES_DEFAULT`).
 
 ## 5. Governance and boundaries
 

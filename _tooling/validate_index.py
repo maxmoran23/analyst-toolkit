@@ -86,6 +86,8 @@ CLAIMS = [
     ("teams/README.md", r"(\d+) worked evidence packs", ["frameworks"]),
     ("teams/model-risk-governance.md", r"(\w+) worked, reproducible validation evidence packs", ["frameworks"]),
     ("teams/model-risk-governance.md", r"So do the other (\w+) —", ["frameworks_minus_one"]),
+    ("frameworks/README.md", r"\*\*(\w+) small, transparent scoring engines", ["frameworks"]),
+    ("frameworks/RIGOR-CONTRACT.md", r"re-derivation of all (\w+) packs", ["frameworks"]),
 ]
 
 FRAMEWORK_REQUIRED = ["README.md", "METHODOLOGY.md", "run_validation.py", "evidence/VALIDATION-REPORT.md"]

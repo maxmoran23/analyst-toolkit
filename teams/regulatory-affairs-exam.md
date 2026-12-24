@@ -28,6 +28,7 @@ This team watches the regulatory landscape, reads new and amended rules, and tra
 | Score jurisdiction / geopolitical risk | geopolitical-risk-monitor | prompt | [../prompts/regulatory/geopolitical-risk-monitor.md](../prompts/regulatory/geopolitical-risk-monitor.md) |
 | Regulatory-intelligence reference | regulatory-intelligence | reference | [../reference/regulatory-intelligence.md](../reference/regulatory-intelligence.md) |
 | See a finished obligation register | obligation-extraction-sample | sample | [../samples/reports/obligation-extraction-sample.md](../samples/reports/obligation-extraction-sample.md) |
+| Keep the log for a recurring regulatory horizon scan, so each run reports only what changed | red-flag-inventory (horizon mode) | framework (runnable; no material change reported as unchanged in 675) | [../frameworks/red-flag-inventory/](../frameworks/red-flag-inventory/) |
 
 ## How the pieces fit
 

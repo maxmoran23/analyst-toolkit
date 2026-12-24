@@ -33,6 +33,7 @@ npa = load_engine('npa-product-risk')
 kyt = load_engine('onchain-kyt-address-risk')
 tuning = load_engine('tm-threshold-tuning', 'engine.py')
 qa = load_engine('qa-sampling', 'engine.py')
+sof = load_engine('source-of-funds-corroboration')
 
 
 class BoundaryTests(unittest.TestCase):
@@ -105,6 +106,71 @@ class BoundaryTests(unittest.TestCase):
             self.assertEqual(result['disposition'], 'REVIEW')
             self.assertFalse(result['auto_clear_eligible'])
 
+
+    def test_source_of_funds_missing_evidence_never_reaches_standard_review(self):
+        claim = sof.SourceClaim('c1', 'trading_gains', 100000.0, 2019, 2021, False)
+        clean = dict(wallet_id='w1', control_proof='signed_message', evidence_available=True,
+                     first_seen_date='2019-03-01',
+                     inflows=(sof.InflowFact(2020, 'exchange', 100000.0),),
+                     exposure_sanctioned=0.0, exposure_mixer=0.0, exposure_darknet=0.0,
+                     exposure_scam=0.0)
+
+        def route(*wallets, claims=(claim,)):
+            return sof.score_declaration(sof.Declaration('synthetic', 'individual', claims, wallets)).route
+
+        self.assertEqual(route(sof.WalletEvidence(**clean)), 'STANDARD_REVIEW')
+        self.assertEqual(route(), 'REQUEST_INFORMATION')
+        held = (
+            dict(clean, control_proof='none'),
+            dict(clean, exposure_mixer=None),
+            dict(clean, exposure_sanctioned=0.0001),
+            dict(clean, inflows=(sof.InflowFact(2020, 'unattributed', 100000.0),)),
+        )
+        for wallet in held:
+            with self.subTest(wallet=wallet):
+                self.assertNotEqual(route(sof.WalletEvidence(**wallet)), 'STANDARD_REVIEW')
+        no_export = sof.WalletEvidence('w2', 'signed_message', False)
+        self.assertEqual(route(sof.WalletEvidence(**clean), no_export), 'REQUEST_INFORMATION')
+        early = sof.SourceClaim('c1', 'trading_gains', 100000.0, 2012, 2014, False)
+        self.assertEqual(route(sof.WalletEvidence(**clean), claims=(early,)), 'ESCALATE')
+
+    def test_source_of_funds_rejects_malformed_inputs(self):
+        claim = sof.SourceClaim('c1', 'trading_gains', 100000.0, 2019, 2021, False)
+        clean = dict(wallet_id='w1', control_proof='signed_message', evidence_available=True,
+                     first_seen_date='2019-03-01',
+                     inflows=(sof.InflowFact(2020, 'exchange', 100000.0),),
+                     exposure_sanctioned=0.0, exposure_mixer=0.0, exposure_darknet=0.0,
+                     exposure_scam=0.0)
+        bad_wallets = (
+            dict(clean, exposure_mixer=1.2),
+            dict(clean, exposure_mixer=float('nan')),
+            dict(clean, first_seen_date='03/2019'),
+            dict(clean, control_proof='notarised_letter'),
+            dict(clean, inflows=(sof.InflowFact(2020, 'exchange', -1.0),)),
+            dict(clean, inflows=(sof.InflowFact(2020, 'casino', 5.0),)),
+            dict(clean, inflows=(sof.InflowFact(2018, 'exchange', 5.0),)),
+            dict(clean, evidence_available=False),
+        )
+        for wallet in bad_wallets:
+            with self.subTest(wallet=wallet):
+                with self.assertRaises(ValueError):
+                    sof.score_declaration(sof.Declaration(
+                        'synthetic', 'individual', (claim,), (sof.WalletEvidence(**wallet),)))
+        bad_claims = (
+            sof.SourceClaim('c1', 'lottery_win', 100000.0, 2019, 2021, False),
+            sof.SourceClaim('c1', 'trading_gains', 0.0, 2019, 2021, False),
+            sof.SourceClaim('c1', 'trading_gains', True, 2019, 2021, False),
+            sof.SourceClaim('c1', 'trading_gains', 100000.0, 2021, 2019, False),
+        )
+        for bad in bad_claims:
+            with self.subTest(claim=bad):
+                with self.assertRaises(ValueError):
+                    sof.score_declaration(sof.Declaration(
+                        'synthetic', 'individual', (bad,), (sof.WalletEvidence(**clean),)))
+        with self.assertRaises(ValueError):
+            sof.score_declaration(
+                sof.Declaration('synthetic', 'individual', (claim,), (sof.WalletEvidence(**clean),)),
+                sof.Config(corroboration_floor=1.5))
 
 class RatingInputContractTests(unittest.TestCase):
     def test_feature_only_scoring_requires_the_declared_population(self):

@@ -24,6 +24,13 @@ guidance and contains no institution-specific policy.
 This is general domain reference, not legal advice. Confirm the current state of any
 rule against the issuing body before relying on it.
 
+> **Currency note (checked December 2026).** The Federal Reserve lists SR 11-7 as
+> superseded by SR 26-2 on April 17, 2026; the OCC companion is Bulletin 2026-13. The
+> four-pillar structure below originates in SR 11-7 and is kept here as a general way
+> to document a model. This page has **not** been re-mapped to the text of SR 26-2.
+> Wherever this repository says "SR 11-7", read it as that historical framing, and map
+> to the current letter before citing any of it in a live validation.
+
 ## The four pillars, and how each framework evidences them
 
 ### 1. Conceptual soundness — *is the method defensible and transparent?*

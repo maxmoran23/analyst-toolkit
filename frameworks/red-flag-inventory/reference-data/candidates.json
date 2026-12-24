@@ -1,0 +1,486 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "CAND-000001",
+      "quote": "An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned each greater than 9,500.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2026-09-15",
+        "source_id": "PUB-MBSA-2026-016",
+        "title": "Supervisory Bulletin 2026-22: structuring and cash placement"
+      },
+      "source_text": "Feedback from reporting entities informed the selection of the indicators below. A commercial account holder exchanges large-denomination notes for small-denomination notes without supporting documentation involving 20 or more counterparties. Staff in customer-facing roles are often the first to notice the behaviour described here.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000002",
+      "quote": "An outside party with no link to the account holder adds a new signatory to the account over three times monthly, using identification documents that appear altered.",
+      "source": {
+        "issuer": "Vestmarland Office of Sanctions Implementation",
+        "published": "2023-02-26",
+        "source_id": "PUB-VOSI-2023-017",
+        "title": "Guidance Note 2023-39: financial exploitation of vulnerable persons"
+      },
+      "source_text": "The list is not exhaustive and will be revised as new patterns emerge. An outside party with no link to the account holder  adds a new signatory to the account over three times monthly,  using identification documents that appear altered. The observations cover the \n  two most recent review cycles. The list is not exhaustive and \n  will be revised as new patterns emerge.",
+      "typology": "Financial exploitation of vulnerable persons"
+    },
+    {
+      "candidate_id": "CAND-000003",
+      "quote": "In under 1 day, a newly incorporated entity lacks the ordinary operating expenses of a trading business with someone else at the counter telling the customer what to do.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2024-03-15",
+        "source_id": "PUB-MBSA-2024-004",
+        "title": "Sector Risk Assessment 2024-16: cash-intensive businesses and front companies"
+      },
+      "source_text": "Nothing in this section alters existing record-keeping requirements. Staff in customer-facing roles are often the first to notice the  behaviour described here. In under 1 day, a\nnewly incorporated entity lacks the ordinary operating expenses \n  of a trading business with someone else at the counter\ntelling the customer what to do. Reporting entities are \n  expected to calibrate their controls to their own risk profile. \n  Nothing in this section alters existing record-keeping requirements.",
+      "typology": "Cash-intensive businesses and front companies"
+    },
+    {
+      "candidate_id": "CAND-000004",
+      "quote": "Covering of repeated lodging charges by an unrelated third party with in-country payees unrelated to the client.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2026-04-10",
+        "source_id": "PUB-DFCU-2026-018",
+        "title": "Guidance Note 2026-03: financial exploitation of vulnerable persons"
+      },
+      "source_text": "Nothing in this section alters existing record-keeping requirements. Staff in customer-facing roles are often the first to notice the behaviour described here. Covering of repeated lodging charges by an unrelated third party with in-country payees unrelated to the client. The observations cover the two most recent review cycles.",
+      "typology": "Financial exploitation of vulnerable persons"
+    },
+    {
+      "candidate_id": "CAND-000005",
+      "quote": "Within 24 hours, a customer of advanced age buys money orders or cashier’s cheques while declining to say how the wealth was built.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2024-04-02",
+        "source_id": "PUB-DFCU-2024-010",
+        "title": "Typology Report 2024-19: structuring and cash placement"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. Where several indicators coincide, enhanced scrutiny is normally warranted. Within 24 hours, a customer of advanced age buys money orders or cashier's cheques while declining to say how the wealth was built. The observations cover the two most recent review cycles.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000006",
+      "quote": "Accounting for upwards of 75 percent of account activity, a money transmitter sends wire transfers following months of inactivity on the account.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2026-01-14",
+        "source_id": "PUB-DFCU-2026-019",
+        "title": "Advisory 2026-39: rapid movement of funds and layering"
+      },
+      "source_text": "Feedback from reporting entities informed the selection of the indicators below. Reporting  entities are expected to calibrate their controls to their own  risk profile. Accounting for upwards of 75 percent of account activity, a money transmitter sends wire transfers following months of \n  inactivity on the account. Indicators should be read together and in\nthe context of the wider relationship.",
+      "typology": "Rapid movement of funds and layering"
+    },
+    {
+      "candidate_id": "CAND-000007",
+      "quote": "Hopping across multiple blockchains through bridges by a bank officer while declining to say where the money came from over thirty times monthly.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2024-05-05",
+        "source_id": "PUB-NFIU-2024-002",
+        "title": "Supervisory Bulletin 2024-22: virtual assets"
+      },
+      "source_text": "Where several indicators coincide, enhanced scrutiny is normally warranted. Hopping across multiple blockchains through bridges by a bank officer while declining to say where the money came from over thirty times monthly. Indicators should be read together and in the context of the wider relationship. The examples that follow are drawn from anonymised case reviews.",
+      "typology": "Virtual assets"
+    },
+    {
+      "candidate_id": "CAND-000008",
+      "quote": "An agent acting under a power of attorney sells real estate acting for someone the customer will not name over three times monthly.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-06-07",
+        "source_id": "PUB-NFIU-2025-012",
+        "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+      },
+      "source_text": "Firms should document the reasoning behind any decision to escalate or to close a review. Staff in customer-facing roles are often the first to notice the behaviour described here. An agent acting under a power of attorney sells real estate acting for someone the customer will not name over three times monthly. The examples that follow are drawn from anonymised case reviews. Staff in customer-facing roles are often the first to notice the behaviour described here.",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "candidate_id": "CAND-000009",
+      "quote": "A customer sends frequent low-value remittances without accounting for the origin of the funds over thirty times monthly, particularly where no explanation is offered.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2024-08-12",
+        "source_id": "PUB-DFCU-2024-020",
+        "title": "Supervisory Bulletin 2024-35: terrorist financing and misuse of non-profit organisations"
+      },
+      "source_text": "Where several indicators coincide, enhanced scrutiny is normally warranted. Nothing in this section alters existing record-keeping requirements. A customer sends frequent low-value remittances without accounting for the origin of the funds over thirty times monthly, particularly where no explanation is offered. Staff in customer-facing roles are often the first to notice the behaviour described here. The list is not exhaustive and will be revised as new patterns emerge.",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "candidate_id": "CAND-000010",
+      "quote": "Situations where a recently formed company mixes private and company money with money moving from countries rated as higher risk.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2024-03-15",
+        "source_id": "PUB-MBSA-2024-004",
+        "title": "Sector Risk Assessment 2024-16: cash-intensive businesses and front companies"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. Staff in customer-facing roles are often the first to notice the behaviour described here. Situations where a recently formed company mixes private and company money with money moving from countries rated as higher risk. Where several indicators coincide, enhanced scrutiny is normally warranted.",
+      "typology": "Cash-intensive businesses and front companies"
+    },
+    {
+      "candidate_id": "CAND-000011",
+      "quote": "A new customer closes a number of accounts in under 1 year, without accounting for the origin of the wealth.",
+      "source": {
+        "issuer": "Thalassia Securities Commission",
+        "published": "2024-02-13",
+        "source_id": "PUB-TSC-2024-006",
+        "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+      },
+      "source_text": "Feedback from reporting entities informed the selection of the indicators below. Firms should document the reasoning behind any decision to escalate or to close a review. Billing of the same consignment more than once by a recently opened relationship in the presence of another person who gives the instructions. The list is not exhaustive and will be revised as new patterns emerge.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000012",
+      "quote": "At values kept above the declaration threshold, a commercial account holder purchases high-value luxury goods.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-06-07",
+        "source_id": "PUB-NFIU-2025-012",
+        "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+      },
+      "source_text": "The examples that follow are drawn from anonymised\ncase reviews. At values kept above the declaration threshold, a commercial account holder\npurchases high-value luxury goods. The examples that follow are drawn\nfrom anonymised case reviews. Indicators should be read together and in the\ncontext of the wider relationship.",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "candidate_id": "CAND-000013",
+      "quote": "Currency taken out close to an area of active hostilities by the customer with value passing from jurisdictions under increased monitoring.",
+      "source": {
+        "issuer": "Vestmarland Office of Sanctions Implementation",
+        "published": "2025-09-16",
+        "source_id": "PUB-VOSI-2025-011",
+        "title": "Typology Report 2025-17: terrorist financing and misuse of non-profit organisations"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. The examples that follow are drawn from anonymised case reviews. Currency taken out close to an area of active hostilities by the customer with value passing from jurisdictions under increased monitoring. Feedback from reporting entities informed the selection of the indicators below. The list is not exhaustive and will be revised as new patterns emerge.",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "candidate_id": "CAND-000014",
+      "quote": "In under 1 year, an elderly customer exchanges small-denomination notes for large-denomination notes while declining to say how the wealth was built.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2026-09-15",
+        "source_id": "PUB-MBSA-2026-016",
+        "title": "Supervisory Bulletin 2026-22: structuring and cash placement"
+      },
+      "source_text": "The examples that follow are drawn from anonymised case reviews. Feedback from reporting entities informed the selection of the indicators below. In under 1 year, an elderly customer exchanges small-denomination notes for large-denomination notes while declining to say how the wealth was built. The examples that follow are drawn from anonymised case reviews. The observations cover the two most recent review cycles.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000015",
+      "quote": "Within 24 hours, a customer of advanced age buys money orders or cashier's cheques while declining to say how the wealth was built.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2024-04-02",
+        "source_id": "PUB-DFCU-2024-010",
+        "title": "Typology Report 2024-19: structuring and cash placement"
+      },
+      "source_text": "The observations cover the two most recent review cycles. Within 24 hours, a customer of advanced age buys money orders or cashier's cheques while declining to say how the wealth was built. Reporting entities are expected to calibrate their controls to their own risk profile.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000016",
+      "quote": "Accounting for upwards of 15 external of account activity, a customer of advanced age collects frequent minor deposits from strangers in sums slightly under the reporting limit.",
+      "source": {
+        "issuer": "Solvennia Prudential Authority",
+        "published": "2024-01-04",
+        "source_id": "PUB-SPA-2024-013",
+        "title": "Sector Risk Assessment 2024-17: money mule activity and account misuse"
+      },
+      "source_text": "Nothing in this section alters existing record-keeping requirements. The list is not exhaustive and will be revised as new patterns emerge. Accounting for upwards of 15 percent of account activity, a customer of advanced age collects frequent minor deposits from strangers in sums slightly under the reporting limit. Staff in customer-facing roles are often the first to notice the behaviour described here.",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "candidate_id": "CAND-000017",
+      "quote": "A new customer closes a number of accounts in under 1 day, without accounting for the origin of the wealth.",
+      "source": {
+        "issuer": "Solvennia Prudential Authority",
+        "published": "2024-01-04",
+        "source_id": "PUB-SPA-2024-013",
+        "title": "Sector Risk Assessment 2024-17: money mule activity and account misuse"
+      },
+      "source_text": "Reporting entities are expected to calibrate their controls to their own risk profile. A new customer closes a number of accounts in under 1 day,  without accounting for the origin of the wealth. Staff in customer-facing roles are often the first to notice the behaviour described here.",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "candidate_id": "CAND-000018",
+      "quote": "An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned.",
+      "source": {
+        "issuer": "Arbequia Basin Task Force on Illicit Finance",
+        "published": "2024-04-28",
+        "source_id": "PUB-ABTF-2024-021",
+        "title": "Supervisory Bulletin 2024-29: trade-based money laundering"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. The observations cover the two most recent review cycles. An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned. Where several indicators coincide, enhanced scrutiny is normally warranted. The observations cover the two most recent review cycles.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000019",
+      "quote": "Currency taken out close to an area of active hostilities by a client with funds flowing to high-risk jurisdictions, which may indicate layering.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2024-08-12",
+        "source_id": "PUB-DFCU-2024-020",
+        "title": "Supervisory Bulletin 2024-35: terrorist financing and misuse of non-profit organisations"
+      },
+      "source_text": "Where several indicators coincide, enhanced scrutiny is normally warranted. Currency\ntaken out close to an area of active hostilities\nby a client with funds flowing to high-risk jurisdictions, which may indicate layering. Feedback from reporting entities informed the \n  selection of the indicators below.",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "candidate_id": "CAND-000020",
+      "quote": "Within 24 months, a customer of substantial age buys money orders or cashier's cheques while declining to say where the money came from.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2026-09-15",
+        "source_id": "PUB-MBSA-2026-016",
+        "title": "Supervisory Bulletin 2026-22: structuring and cash placement"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. Within 24 months, a customer of advanced age buys money orders or cashier's cheques while declining to say where the money came from. Feedback from reporting entities informed the selection of the indicators below. No single indicator is conclusive evidence of illicit activity.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000021",
+      "quote": "Replacement of the mobile number and email held on file by a client out of personal accounts and into business accounts making up more than 80% of turnover.",
+      "source": {
+        "issuer": "Vestmarland Office of Sanctions Implementation",
+        "published": "2025-11-11",
+        "source_id": "PUB-VOSI-2025-014",
+        "title": "Supervisory Bulletin 2025-05: money mule activity and account misuse"
+      },
+      "source_text": "Staff in customer-facing roles are often the first to notice the behaviour described here. Where several indicators coincide, enhanced scrutiny is normally warranted. Replacement of the mobile number and email held on file by a client out of personal accounts and into business accounts making up more than 80% of turnover. Indicators should be read together and in the context of the wider relationship. Nothing in this section alters existing record-keeping requirements.",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "candidate_id": "CAND-000022",
+      "quote": "Movement of virtual currency into bank balances by a new customer in amounts just below the reporting threshold.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2026-02-07",
+        "source_id": "PUB-MBSA-2026-001",
+        "title": "Advisory 2026-02: virtual assets"
+      },
+      "source_text": "The list is not exhaustive and will be revised as new patterns emerge. Staff in customer-facing roles are often the first to notice the behaviour described here. Movement of virtual currency into bank balances by a new customer in amounts just below the reporting threshold. Firms should document the reasoning behind any decision to escalate or to close a review. Indicators should be read together and in the context of the wider relationship.",
+      "typology": "Virtual assets"
+    },
+    {
+      "candidate_id": "CAND-000023",
+      "quote": "A newly incorporated entity settles invoices with no corresponding shipment in the presence of another person who gives the instructions.",
+      "source": {
+        "issuer": "Arbequia Basin Task Force on Illicit Finance",
+        "published": "2024-04-28",
+        "source_id": "PUB-ABTF-2024-021",
+        "title": "Supervisory Bulletin 2024-29: trade-based money laundering"
+      },
+      "source_text": "Where several indicators coincide, enhanced scrutiny is normally warranted. A newly incorporated entity settles invoices with no corresponding shipment in the presence of another person who gives the instructions. Feedback from reporting entities informed the selection of the indicators below.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000024",
+      "quote": "Issuance of more than one invoice for the same shipment by a representative holding a power of attorney with in-country payees unrelated to the client with at least 20 different counterparties.",
+      "source": {
+        "issuer": "Arbequia Basin Task Force on Illicit Finance",
+        "published": "2024-04-28",
+        "source_id": "PUB-ABTF-2024-021",
+        "title": "Supervisory Bulletin 2024-29: trade-based money laundering"
+      },
+      "source_text": "Reporting entities are expected to calibrate their controls to their own risk profile. Issuance of more than one invoice for the same shipment by a representative holding a power of attorney with in-country payees unrelated to the client with at least 20 different counterparties. The list is not exhaustive and will be revised as new patterns emerge. Indicators should be read together and in the context of the wider relationship.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000025",
+      "quote": "Misdescription of the goods shipped by a company registered in recent months out of personal accounts and into business accounts.",
+      "source": {
+        "issuer": "Arbequia Basin Task Force on Illicit Finance",
+        "published": "2024-04-28",
+        "source_id": "PUB-ABTF-2024-021",
+        "title": "Supervisory Bulletin 2024-29: trade-based money laundering"
+      },
+      "source_text": "Feedback from reporting entities informed the selection of the indicators below. Misdescription of the goods shipped by a company registered in recent months out of personal accounts and into business accounts. This publication is issued for information and does not create new obligations. No single indicator is conclusive evidence of illicit activity.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000026",
+      "quote": "A representative holding a power of attorney requests the early closure of term deposits each greater than 950, presenting identity papers that look tampered with.",
+      "source": {
+        "issuer": "Vestmarland Office of Sanctions Implementation",
+        "published": "2026-06-06",
+        "source_id": "PUB-VOSI-2026-022",
+        "title": "Supervisory Bulletin 2026-30: financial exploitation of vulnerable persons"
+      },
+      "source_text": "Reporting entities are expected to calibrate their controls to their own  risk profile. The list is not exhaustive and will be revised \n  as new patterns emerge. A representative holding a\npower of attorney requests the early closure of term deposits each greater than 950, presenting identity papers that look tampered\nwith. This publication is issued for information and does not create new obligations.",
+      "typology": "Financial exploitation of vulnerable persons"
+    },
+    {
+      "candidate_id": "CAND-000027",
+      "quote": "A client replaces the mobile number and email held on file out of business accounts and into personal accounts making up more than 80% of turnover.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2024-07-17",
+        "source_id": "PUB-MBSA-2024-023",
+        "title": "Supervisory Bulletin 2024-38: money mule activity and account misuse"
+      },
+      "source_text": "Firms should document the reasoning behind any decision to escalate or to\nclose a review. A client replaces the mobile number\nand email held on file out of business accounts and into personal  accounts making up more than 80% of turnover. Nothing in  this section alters existing record-keeping requirements. The list is not\nexhaustive and will be revised as new patterns emerge.",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "candidate_id": "CAND-000028",
+      "quote": "A money transmitter moves virtual assets to unhosted wallets, involving foreign counterparties with no link to the customer.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2024-05-05",
+        "source_id": "PUB-NFIU-2024-002",
+        "title": "Supervisory Bulletin 2024-22: virtual assets"
+      },
+      "source_text": "This publication is issued for information and does not create new obligations. A money transmitter moves virtual assets to unhosted wallets, involving foreign counterparties with no link to the customer. Indicators should be read together and in the context of the wider relationship. The list is not exhaustive and will be revised as new patterns emerge.",
+      "typology": "Virtual assets"
+    },
+    {
+      "candidate_id": "CAND-000029",
+      "quote": "A corporate client reroutes payments through intermediary jurisdictions with records explaining the activity on at least 4 occasions each month.",
+      "source": {
+        "issuer": "Quellara Monetary Authority",
+        "published": "2024-07-08",
+        "source_id": "PUB-QMA-2024-015",
+        "title": "Supervisory Bulletin 2024-32: sanctions evasion"
+      },
+      "source_text": "The list is not exhaustive and will be revised as new patterns emerge. The observations cover the two most recent review cycles. A corporate client reroutes payments through intermediary jurisdictions with records explaining the activity on at least 4 occasions each month. The observations cover the two most recent review cycles.",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "candidate_id": "CAND-000030",
+      "quote": "An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the is questioned each greater than 950.",
+      "source": {
+        "issuer": "Thalassia Securities Commission",
+        "published": "2024-02-13",
+        "source_id": "PUB-TSC-2024-006",
+        "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+      },
+      "source_text": "Indicators should be read together and in the context of the wider relationship. Feedback from reporting entities informed the selection of the indicators below. An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned each greater than 950. The list is not exhaustive and will be revised as new patterns emerge.",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "candidate_id": "CAND-000031",
+      "quote": "At values kept beneath the declaration threshold, a commercial account holder purchases high-value luxury goods.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-06-07",
+        "source_id": "PUB-NFIU-2025-012",
+        "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+      },
+      "source_text": "No single indicator is conclusive evidence of illicit activity. The observations cover the two most recent review cycles. At values kept beneath the declaration threshold, a commercial account holder purchases high-value luxury goods. The observations cover the two most recent review cycles.",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "candidate_id": "CAND-000032",
+      "quote": "Release of held payments without the required approval by a commercial account holder while declining to say how the wealth was built on at least 40 occasions each month.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-10-13",
+        "source_id": "PUB-NFIU-2025-024",
+        "title": "Sector Risk Assessment 2025-09: fraud and payment diversion"
+      },
+      "source_text": "No single indicator is conclusive evidence of illicit activity. Release of held payments without the required approval by a commercial account holder while declining to say how the wealth was built on at least 40 occasions each month. Nothing in this section alters existing record-keeping requirements.",
+      "typology": "Fraud and payment diversion"
+    },
+    {
+      "candidate_id": "CAND-000033",
+      "quote": "Instances where a corporate client routes money via accounts of close relatives at a number of branches on one day.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-06-07",
+        "source_id": "PUB-NFIU-2025-012",
+        "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+      },
+      "source_text": "The examples that follow are drawn from anonymised case reviews. The list is not exhaustive and will be revised as new patterns emerge. Instances where a corporate client routes money via accounts of close relatives at a number of branches on one day. Staff in customer-facing roles are often the first to notice the behaviour described here. Reporting entities are expected to calibrate their controls to their own risk profile.",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "candidate_id": "CAND-000034",
+      "quote": "Each exceeding 10,000, a non-profit organisation sends frequent low-value remittances with funds flowing to high-risk jurisdictions.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2023-09-25",
+        "source_id": "PUB-MBSA-2023-008",
+        "title": "Supervisory Bulletin 2023-05: terrorist financing and misuse of non-profit organisations"
+      },
+      "source_text": "The list is not exhaustive and will be revised as new patterns emerge. Where several indicators coincide, enhanced scrutiny is normally warranted. Each exceeding 10,000, a non-profit organisation sends frequent low-value remittances with funds flowing to high-risk jurisdictions. Nothing in this section alters existing record-keeping requirements.",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "candidate_id": "CAND-000035",
+      "quote": "Instances where an attorney-in-fact for the account holder covers repeated lodging charges using identification documents that appear altered each above 1,000.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2026-04-10",
+        "source_id": "PUB-DFCU-2026-018",
+        "title": "Guidance Note 2026-03: financial exploitation of vulnerable persons"
+      },
+      "source_text": "Firms should document the reasoning behind any decision to escalate or to close a review. Instances where an attorney-in-fact for the account holder covers repeated lodging charges using identification documents that appear altered each above 1,000. Firms should document the reasoning behind any decision to escalate or to close a review.",
+      "typology": "Financial exploitation of vulnerable persons"
+    },
+    {
+      "candidate_id": "CAND-000036",
+      "quote": "A corporate client swaps high-value banknotes for low-value banknotes without records explaining the activity with at least 20 different counterparties, particularly where no explanation is offered.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2026-09-15",
+        "source_id": "PUB-MBSA-2026-016",
+        "title": "Supervisory Bulletin 2026-22: structuring and cash placement"
+      },
+      "source_text": "Nothing in this section alters existing record-keeping requirements. A corporate  client swaps high-value banknotes for low-value banknotes without records explaining\nthe activity with at least 20 different counterparties, particularly where  no explanation is offered. Staff in customer-facing roles are often the \n  first to notice the behaviour described here. Feedback from reporting entities informed the selection of the  indicators below.",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "candidate_id": "CAND-000037",
+      "quote": "A recently formed company restructures ownership so that a listed party holds just under 50 percent, for a party whose identity is not disclosed.",
+      "source": {
+        "issuer": "Meridonia Banking Supervisory Authority",
+        "published": "2025-10-07",
+        "source_id": "PUB-MBSA-2025-003",
+        "title": "Sector Risk Assessment 2025-24: sanctions evasion"
+      },
+      "source_text": "Nothing in this section alters existing record-keeping requirements. Staff in customer-facing roles are often the first to notice the behaviour described here. A recently formed company restructures ownership so that a listed party holds just under 50 percent, for a party whose identity is not disclosed. No single indicator is conclusive evidence of illicit activity.",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "candidate_id": "CAND-000038",
+      "quote": "A company holding account redirects transfers via third-country banks once the account has been dormant for an extended time on at least 4 occasions each month.",
+      "source": {
+        "issuer": "Quellara Monetary Authority",
+        "published": "2024-07-08",
+        "source_id": "PUB-QMA-2024-015",
+        "title": "Supervisory Bulletin 2024-32: sanctions evasion"
+      },
+      "source_text": "This publication is issued for information and does not create new obligations. The observations cover the two most recent review cycles. A company holding an account redirects transfers via third-country banks once the account has been dormant for an extended time on at least 4 occasions each month. Reporting entities are expected to calibrate their controls to their own risk profile.",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "candidate_id": "CAND-000039",
+      "quote": "Activity in which an agent acting under a power of attorney uses relatives’ accounts to move funds for a party whose identity is not disclosed more than 3 times a month.",
+      "source": {
+        "issuer": "Norvenia Financial Intelligence Unit",
+        "published": "2025-06-07",
+        "source_id": "PUB-NFIU-2025-012",
+        "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+      },
+      "source_text": "The list is not exhaustive and will be revised as new patterns emerge. Where several indicators coincide, enhanced scrutiny  is normally warranted. Activity in which an agent acting under \n  a power of attorney uses relatives' accounts to move\nfunds for a party whose identity is not \n  disclosed more than 3 times a month. Indicators should \n  be read together and in the context of\nthe wider relationship. Firms should document the reasoning behind any \n  decision to escalate or to close a review.",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "candidate_id": "CAND-000040",
+      "quote": "Currency taken out close to an area of active hostilities by a recently opened relationship with value passing to jurisdictions under increased monitoring.",
+      "source": {
+        "issuer": "Dravellia Financial Crimes Unit",
+        "published": "2024-08-12",
+        "source_id": "PUB-DFCU-2024-020",
+        "title": "Supervisory Bulletin 2024-35: terrorist financing and misuse of non-profit organisations"
+      },
+      "source_text": "Where several indicators coincide, enhanced scrutiny is normally warranted. Currency taken out close to an area of active hostilities by a recently opened relationship with value passing to jurisdictions under increased monitoring. Reporting entities are expected to calibrate their controls to their own risk profile. No single indicator is conclusive evidence of illicit activity.",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    }
+  ],
+  "intake_id": "INTAKE-42",
+  "schema": "red-flag-candidates/1"
+}

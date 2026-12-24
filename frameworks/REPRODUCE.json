@@ -132,6 +132,17 @@
         "kind": "statistical attribute-sampling engine"
       }
     },
+    "red-flag-inventory": {
+      "command": "python3 run_validation.py --seed 42 --entries 600 --candidates 3600 --matters 800 --trials 3",
+      "positive_class": "candidate red flags whose latent concept is not in the inventory (each must stay out of every existing entry)",
+      "brief": {
+        "audience": "Financial-crime typology and red-flag inventory owners, transaction-monitoring coverage teams, and regulatory-change teams that run a recurring horizon scan.",
+        "question": "Is this extracted red flag really in the source, is it already in our inventory, and who approved the change?",
+        "never": "It never merges a red flag into an existing entry on similarity alone: one changed word, number or direction routes to review, and a false merge is a hard build gate. It never changes the inventory without an approval record from a named reviewer, and it never accepts a quote that is not verbatim in the source text supplied.",
+        "structural_claim": "The claim here is structural: **zero false merges** and **zero unverifiable quotes accepted**. Folding a new red flag into an existing entry would silently erase it, so the run fails outright if it ever happens. It is a build gate, not a score.",
+        "kind": "quote-verification, reconciliation, and change-tracking engine"
+      }
+    },
     "sanctions-name-screening": {
       "command": "python3 run_validation.py --seed 42 --watchlist 4000 --alerts 50000",
       "positive_class": "true matches",
@@ -150,6 +161,16 @@
         "question": "Is this entity blocked by ownership — owned 50% or more, individually or in the aggregate, directly or indirectly, by sanctioned parties — even though no list names it?",
         "never": "It never blocks, freezes, or rejects. It never auto-clears a candidate while any path from a sanctioned party is unresolved, and sanctioned control without qualifying equity routes to review, never to a clear. Thresholds are modeled on public guidance and are not legal advice.",
         "kind": "ownership-aggregation engine"
+      }
+    },
+    "source-of-funds-corroboration": {
+      "command": "python3 run_validation.py --seed 42 --customers 6000 --trials 4",
+      "positive_class": "contradicted or unsupported declarations",
+      "brief": {
+        "audience": "KYC, onboarding and enhanced-due-diligence analysts assessing customers with digital-asset wealth.",
+        "question": "Does the on-chain evidence for the wallets a customer declared support the source of funds they declared, claim by claim?",
+        "never": "It never accepts or refuses a customer, and it never treats a story that matches the wallets as verified. Unknown or missing evidence goes to a person, never to the lowest-scrutiny route.",
+        "kind": "scoring engine"
       }
     },
     "tm-threshold-tuning": {

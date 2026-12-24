@@ -21,11 +21,11 @@ affairs. It assumes you know your domain. It does not assume you write code.
 
 **What it gives you.** Two things, and they are different in kind:
 
-- **89 prompts.** A page of written instructions you copy and paste into an AI assistant
+- **91 prompts.** A page of written instructions you copy and paste into an AI assistant
   you already have — Microsoft 365 Copilot, GitHub Copilot, Claude, ChatGPT. Nothing to
   install. Each one turns the assistant into a specific analyst with a defined method, a
   scoring rubric, and a fixed output shape, so reviewers can compare the method and output structure across runs. Model-generated results still require verification.
-- **18 runnable engines.** Small, transparent calculators for the problems that are
+- **20 runnable engines.** Small, transparent calculators for the problems that are
   really about volume — triaging 50,000 sanctions alerts, tuning a monitoring threshold,
   resolving who ultimately owns an entity, deciding whether two similar names are the
   same person, deciding whether a customer extract is fit to screen against.
@@ -84,7 +84,7 @@ A library of reusable, paste-ready **prompt templates**, runnable **scoring engi
 
 The library is written for **every team inside a financial-crime organization** — sanctions and screening, transaction monitoring, fraud, trade and communications surveillance, investigations and SAR, crypto/blockchain intelligence, KYC/CDD onboarding, third-party and correspondent banking, risk assessment, controls and independent testing, model risk and governance, data governance, new-product approval, and regulatory affairs — as well as the research, market, and quantitative work that sits alongside them, and for any analyst outside one doing comparable work. Fifteen [team hubs](teams/) index it by function. Nothing here assumes a specific firm, vendor, or toolchain.
 
-It is **not a system to deploy**. There is nothing to install, no runtime, no scheduler, and nothing you must connect it to. You browse, copy, paste, fill in the `{{PLACEHOLDERS}}`, and run. The work product is the prompt itself — the analytical method, the scoring rubric, the output structure, and the quality bar baked into each one. The one exception is [`frameworks/`](frameworks/): eighteen small, pure-standard-library scoring engines for the problems that are genuinely about volume, each shipping reproducible evidence of how accurately it performs. Those you run offline from a fixed seed; everything else you paste. (Two of the eighteen offer an *optional* live-ingest path to a public list or block explorer — opt-in, isolated, and never exercised by a validation run. See [`frameworks/README.md`](frameworks/README.md#on-network-access).)
+It is **not a system to deploy**. There is nothing to install, no runtime, no scheduler, and nothing you must connect it to. You browse, copy, paste, fill in the `{{PLACEHOLDERS}}`, and run. The work product is the prompt itself — the analytical method, the scoring rubric, the output structure, and the quality bar baked into each one. The one exception is [`frameworks/`](frameworks/): twenty small, pure-standard-library scoring engines for the problems that are genuinely about volume, each shipping reproducible evidence of how accurately it performs. Those you run offline from a fixed seed; everything else you paste. (Two of the eighteen offer an *optional* live-ingest path to a public list or block explorer — opt-in, isolated, and never exercised by a validation run. See [`frameworks/README.md`](frameworks/README.md#on-network-access).)
 
 Each template was extracted and generalized from a production autonomous-agent fleet, then stripped to its portable core — the part that travels to any assistant, any account, any machine.
 
@@ -127,13 +127,13 @@ There is never a third file. [`BASE.md`](BASE.md) is the entire 4-file methodolo
 | **[`BASE.md`](BASE.md)** | **The one companion file** — the entire methodology framework (voice + method + quality bar + renderer) consolidated into a single attachable document. Any prompt + `BASE.md` = full toolkit quality. Generated from `methodology/`; CI keeps it in sync. |
 | **[`methodology/`](methodology/)** | **The 4-file framework base** — analytical patterns, audit-defensible writing voice, quality standards per output type, and the multi-format report-templates renderer. Load all four as Copilot agent / Claude Project / ChatGPT custom GPT instructions once; every task becomes a thin prompt after that. Prefer one file? Use [`BASE.md`](BASE.md). |
 | **[`standalone/`](standalone/)** | **Single-file copy/paste prompts** — each one a complete instruction set, no cross-references, no other files needed; embeds the same renderer as `methodology/report-templates.md`. Best for one-off use or sharing one file with a teammate |
-| **[`prompts/`](prompts/)** | 89 paste-ready analytical prompt templates across 15 categories — the broader library; each file pairs a prompt block with how-to and tuning sections |
+| **[`prompts/`](prompts/)** | 91 paste-ready analytical prompt templates across 15 categories — the broader library; each file pairs a prompt block with how-to and tuning sections |
 | **[`output-templates/`](output-templates/)** | Document scaffolds — interactive dashboards, PDF reports, compliance documents, communications |
 | **[`samples/`](samples/)** | Rendered example outputs with previews — what the prompts and templates actually produce |
 | **[`reference/`](reference/)** | Domain cheat-sheets — AML typologies, blockchain entity typologies, compliance, audit, regulatory, financial analysis |
 | **[`quant/`](quant/)** | A dependency-free Python quant library — VaR, Sharpe, Kelly, Monte Carlo, DCF, drawdown |
 | **[`quant-jvm/`](quant-jvm/)** | Kotlin/JVM port of `quant/` — same math, same JSON I/O contract, verified by cross-language parity tests |
-| **[`frameworks/`](frameworks/)** | **18 runnable scoring engines with validation evidence** — pure-stdlib reference engines for measurable scoring, triage, matching, threshold, fraud, and control-testing problems, each with a seeded synthetic-data generator and a harness that emits reproducible evidence and fails the build on its named safety invariant. A different artifact class from the paste-prompts; runnable, multi-file. |
+| **[`frameworks/`](frameworks/)** | **20 runnable scoring engines with validation evidence** — pure-stdlib reference engines for measurable scoring, triage, matching, threshold, fraud, and control-testing problems, each with a seeded synthetic-data generator and a harness that emits reproducible evidence and fails the build on its named safety invariant. A different artifact class from the paste-prompts; runnable, multi-file. |
 | **[`teams/`](teams/)** | **Start here by your function** — 15 hub pages, one per team across the financial-crime organization (sanctions/screening, transaction monitoring, fraud, surveillance, crypto, KYC, investigations & SAR, third-party & correspondent, risk assessment, controls/testing, model governance, data governance, new-product approval, regulatory affairs, adverse media), each bundling the relevant prompts, frameworks, references, and templates in one place, in plain English. Pure navigation over the by-type folders. |
 | **[`docs/`](docs/)** | Usage guides — the Copilot copy/paste workflow, running on any assistant, and **[how-the-system-works.md](docs/how-the-system-works.md)**: a plain-English walkthrough of the whole library for non-technical senior reviewers. |
 
@@ -183,19 +183,19 @@ Full workflow, including the Copilot copy/paste loop and getting output into cle
 
 ## Prompt catalog
 
-89 prompts across 15 categories. The complete, per-prompt index — each file with a worked example and a paste-ready demo — lives in **[`prompts/`](prompts/)**; this is the category map.
+91 prompts across 15 categories. The complete, per-prompt index — each file with a worked example and a paste-ready demo — lives in **[`prompts/`](prompts/)**; this is the category map.
 
 The financial-crime categories run a full analytical lifecycle — **detect** → **monitor** → **investigate** → **decide** → **quality-check** → **report** — and the controls, data, and regulatory categories run the assurance lifecycle around it. The `npa/` category runs the same discipline forward in time, before a product generates its first alert. The shared severity vocabulary (CRITICAL / HIGH / MEDIUM / LOW) and confidence ratings (HIGH / MODERATE / LOW) are deliberately consistent across the library, so outputs compose.
 
 | Category | Prompts | What it covers |
 |---|---|---|
-| **[`compliance/`](prompts/compliance/)** | 15 | Financial crime & compliance — screening, alert triage, investigation, SAR decisioning, UBO, case QA, identity resolution |
+| **[`compliance/`](prompts/compliance/)** | 16 | Financial crime & compliance — screening, alert triage, investigation, SAR decisioning, UBO, case QA, identity resolution, EDD escalation conclusions |
 | **[`fraud/`](prompts/fraud/)** | 5 | Fraud detection & response — APP scams, wire and check fraud, mule accounts, typology mapping |
 | **[`surveillance/`](prompts/surveillance/)** | 3 | Trade & communications surveillance — manipulation patterns, e-comms conduct, market-abuse cases |
 | **[`third-party/`](prompts/third-party/)** | 4 | ABC, vendors & correspondent banking — vendor diligence, bribery risk, nested access, TBML |
 | **[`blockchain/`](prompts/blockchain/)** | 16 | Blockchain intelligence — on-chain screening and tracing, tokens, stablecoins and stablecoin-issuer CIP, tokenized assets, prediction markets, wallet attribution |
 | **[`regulatory/`](prompts/regulatory/)** | 6 | Regulatory landscape & obligations — intelligence scans, obligation extraction, policy-gap analysis, exam response, Section 311 special-measures assessment |
-| **[`controls/`](prompts/controls/)** | 9 | Controls, testing & governance — control matrix, risk register, EWRA, independent testing, model validation, data quality |
+| **[`controls/`](prompts/controls/)** | 10 | Controls, testing & governance — control matrix, risk register, EWRA, independent testing, model validation, data quality, AI / automation use-case prioritization |
 | **[`data-governance/`](prompts/data-governance/)** | 4 | Data governance for financial-crime systems — CDE inventory, lineage, DQ-rule authoring, incident triage |
 | **[`npa/`](prompts/npa/)** | 3 | New-product approval & review — pre-launch risk, launch readiness, post-implementation review |
 | **[`research/`](prompts/research/)** | 7 | Deep research & idea work — STORM research, cross-source synthesis, calibration debate, frontier/futures |

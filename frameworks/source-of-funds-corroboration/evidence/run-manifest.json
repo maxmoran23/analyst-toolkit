@@ -1,0 +1,17 @@
+{
+  "framework": "source-of-funds-corroboration",
+  "seed": 42,
+  "customers": 6000,
+  "trials": 4,
+  "positive_class": 1353,
+  "git_sha": "cb99279",
+  "generated_utc": "2026-12-24 07:15 UTC",
+  "git_dirty": true,
+  "environment": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64"
+  },
+  "wall_clock_seconds": 11.73
+}

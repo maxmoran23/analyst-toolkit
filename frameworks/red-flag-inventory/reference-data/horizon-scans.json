@@ -1,0 +1,361 @@
+{
+  "scans": [
+    {
+      "items": [
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-00-00001",
+          "jurisdiction": "Quellara",
+          "key_date": "2026-06-17",
+          "reference": "QMA/2026/0001",
+          "stage": "OPEN",
+          "summary": "Views are sought by Quellara Monetary Authority on beneficial ownership reporting as it applies to money services businesses. Firms in scope may submit an attestation of controls monthly. The requirement leaves firms below 500 customers subject to it. The next key date is 2026-06-17.",
+          "title": "Beneficial ownership reporting: consultation with money services businesses"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-00-00002",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "QMA/2026/0002",
+          "stage": "ISSUED",
+          "summary": "Money services businesses are the audience for guidance on beneficial ownership reporting by Quellara Monetary Authority. A control attestation must be filed annually by covered firms. Firms with fewer than 500 customers are exempt from the requirement. The next key date is 2026-05-08.",
+          "title": "Beneficial ownership reporting: expectations for money services businesses"
+        },
+        {
+          "authority": "Meridonia Banking Supervisory Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-00-00003",
+          "jurisdiction": "Meridonia",
+          "key_date": "2026-04-09",
+          "reference": "MBSA/2026/0003",
+          "stage": "DRAFT",
+          "summary": "Guidance on transaction monitoring addressed to money services businesses comes from Meridonia Banking Supervisory Authority. A control attestation must be filed monthly by covered firms. Firms with fewer than 5,000 customers are exempt from the requirement. The next key date is 2026-04-09.",
+          "title": "Guidance on transaction monitoring for money services businesses"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-00-00004",
+          "jurisdiction": "Quellara",
+          "key_date": "2026-08-07",
+          "reference": "QMA/2026/0004",
+          "stage": "ANNOUNCED",
+          "summary": "Quellara Monetary Authority has taken enforcement action against Meridian Digital Exchange for weaknesses in suspicious activity reporting timelines. The penalty is 3.9 million. Covered firms may file a control attestation annually. Any firm serving under 50 customers is exempt from the requirement. The next key date is 2026-08-07.",
+          "title": "Sanction imposed on Meridian Digital Exchange concerning suspicious activity reporting timelines"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "RULEMAKING",
+          "item_id": "ITEM-00-00005",
+          "jurisdiction": "Arbequia",
+          "key_date": "2027-05-12",
+          "reference": "ABTF/2025/0005",
+          "stage": "PROPOSED",
+          "summary": "Virtual asset service providers are in scope of a rule on payment transparency from Arbequia Basin Task Force on Illicit Finance. Covered firms must file a control attestation quarterly. Any firm serving under 5,000 customers is exempt from the requirement. The relevant date is 2027-05-12.",
+          "title": "Payment transparency requirements applying to virtual asset service providers"
+        },
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-00-00006",
+          "jurisdiction": "Vestmarland",
+          "key_date": "2027-10-02",
+          "reference": "VOSI/2026/0006",
+          "stage": "ANNOUNCED",
+          "summary": "Weaknesses in transaction monitoring led Vestmarland Office of Sanctions Implementation to act against Dravellia Brokerage House. The penalty is 47.5 million. Covered firms may file a control attestation annually. The requirement leaves firms below 50,000 customers exempt from it. The next key date is 2027-10-02.",
+          "title": "Dravellia Brokerage House: penalty for failings in transaction monitoring"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-00-00007",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "ABTF/2026/0007",
+          "stage": "OPEN",
+          "summary": "Views are sought by Arbequia Basin Task Force on Illicit Finance on outsourcing of compliance functions as it applies to broker-dealers. A control attestation must be filed monthly by covered firms. The requirement leaves firms below 50,000 customers subject to it. The date to note is 2027-07-24.",
+          "title": "Consultation on outsourcing of compliance functions for broker-dealers"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "LEGISLATION",
+          "item_id": "ITEM-00-00008",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "",
+          "stage": "COMMITTEE",
+          "summary": "A bill on independent testing of controls affecting payment institutions is before the legislature of Arbequia. Covered firms may file a control attestation annually. Firms with fewer than 50 customers are exempt from the requirement. The next key date is 2026-04-19.",
+          "title": "Independent testing of controls legislation covering payment institutions"
+        },
+        {
+          "authority": "Thalassia Securities Commission",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-00-00009",
+          "jurisdiction": "Thalassia",
+          "key_date": "2027-03-19",
+          "reference": "",
+          "stage": "DRAFT",
+          "summary": "Thalassia Securities Commission has set out guidance on stablecoin reserve disclosure for broker-dealers. A control attestation may be filed quarterly by covered firms. Firms with fewer than 50,000 customers are subject to the requirement. The relevant date is 2027-03-19.",
+          "title": "Stablecoin reserve disclosure: expectations for broker-dealers"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-00-00010",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "",
+          "stage": "EXTENDED",
+          "summary": "Views are sought by Quellara Monetary Authority on oversight of cash-intensive businesses as it applies to virtual asset service providers. Covered firms may file a control attestation annually. The requirement leaves firms below 500 customers subject to it. The date to note is 2026-09-01.",
+          "title": "Call for views: oversight of cash-intensive businesses (virtual asset service providers)"
+        }
+      ],
+      "scan_date": "2026-03-02"
+    },
+    {
+      "items": [
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-01-00001",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "QMA/2026/0002",
+          "stage": "ISSUED",
+          "summary": "Money services businesses are the audience for guidance on beneficial ownership reporting by Quellara Monetary Authority. A control attestation may be filed annually by covered firms. Firms with fewer than 500 customers are exempt from the requirement. The next key date is 2026-05-08.",
+          "title": "Beneficial ownership reporting: expectations for money services businesses"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "RULEMAKING",
+          "item_id": "ITEM-01-00004",
+          "jurisdiction": "Arbequia",
+          "key_date": "2027-05-12",
+          "reference": "ABTF/2025/0005",
+          "stage": "PROPOSED",
+          "summary": "A rule on payment transparency is being made by Arbequia Basin Task Force on Illicit Finance and applies to virtual asset service providers. A control attestation must be filed quarterly by covered firms. Any firm serving under 5,000 customers is subject to the requirement. The relevant date is 2027-05-12.",
+          "title": "Payment transparency requirements applying to virtual asset service providers"
+        },
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-01-00005",
+          "jurisdiction": "Vestmarland",
+          "key_date": "2027-10-02",
+          "reference": "VOSI/2026/0006",
+          "stage": "ANNOUNCED",
+          "summary": "Weaknesses in transaction monitoring led Vestmarland Office of Sanctions\nImplementation to act against Dravellia Brokerage House. The \n  penalty is 47.5 million. Covered firms may file a control  attestation annually. The requirement leaves firms below 50,000 customers exempt from\nit. The next key date is 2027-10-02.",
+          "title": "Dravellia Brokerage House: penalty for failings in transaction monitoring"
+        },
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-01-00010",
+          "jurisdiction": "Vestmarland",
+          "key_date": "",
+          "reference": "VOSI/2025/0011",
+          "stage": "ANNOUNCED",
+          "summary": "Zembrata Payments Group is the subject of enforcement action by Vestmarland Office of Sanctions Implementation relating to transaction monitoring. The amount of the penalty is 35.7 million. Firms in scope may submit an attestation of controls monthly. The requirement leaves firms below 5,000 customers subject to it. The date to note is 2026-08-27.",
+          "title": "Sanction imposed on Zembrata Payments Group concerning transaction monitoring"
+        },
+        {
+          "authority": "Meridonia Banking Supervisory Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-01-00002",
+          "jurisdiction": "Meridonia",
+          "key_date": "2026-04-09",
+          "reference": "MBSA/2026/0003",
+          "stage": "DRAFT",
+          "summary": "Guidance on transaction monitoring addressed to money services businesses comes from Meridonia Banking Supervisory Authority. A control attestation may be filed monthly by covered firms. Firms with fewer than 5,000 customers are exempt from the requirement. The next key date is 2026-04-09.",
+          "title": "Guidance on transaction monitoring for money services businesses"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-01-00003",
+          "jurisdiction": "Quellara",
+          "key_date": "2026-08-07",
+          "reference": "QMA/2026/0004",
+          "stage": "ANNOUNCED",
+          "summary": "Weaknesses in suspicious activity reporting timelines led Quellara Monetary Authority to act against Meridian Digital Exchange. The penalty is 3.9 million. Covered firms may file a control attestation annually. Any firm serving under 50 customers is exempt from the requirement. The relevant date is 2026-08-07.",
+          "title": "Sanction imposed on Meridian Digital Exchange concerning suspicious activity reporting timelines"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "LEGISLATION",
+          "item_id": "ITEM-01-00007",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "",
+          "stage": "COMMITTEE",
+          "summary": "Payment institutions would be covered by a bill on independent testing of controls in Arbequia. Firms in scope may submit an attestation of controls annually. Firms with fewer than 50 customers are exempt from the requirement. The next key date is 2026-04-19.",
+          "title": "Independent testing of controls legislation covering payment institutions"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-01-00009",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "",
+          "stage": "EXTENDED",
+          "summary": "Views are sought by Quellara Monetary Authority on oversight of cash-intensive businesses as it applies to virtual asset service providers. Covered firms may file a control attestation monthly. The requirement leaves firms below 500 customers subject to it. The date to note is 2026-09-01.",
+          "title": "Call for views: oversight of cash-intensive businesses (virtual asset service providers)"
+        },
+        {
+          "authority": "Thalassia Securities Commission",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-01-00008",
+          "jurisdiction": "Thalassia",
+          "key_date": "2027-03-19",
+          "reference": "",
+          "stage": "DRAFT",
+          "summary": "Thalassia Securities Commission has set out guidance on stablecoin reserve disclosure for broker-dealers. A control attestation may be filed monthly by covered firms. Firms with fewer than 50,000 customers are subject to the requirement. The relevant date is 2027-03-19.",
+          "title": "Stablecoin reserve disclosure: expectations for broker-dealers"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-01-00006",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "ABTF/2026/0007",
+          "stage": "OPEN",
+          "summary": "Views are sought by Arbequia Basin Task Force on Illicit Finance on outsourcing of compliance functions as it applies to broker-dealers. A control attestation must be filed monthly by covered firms. The requirement leaves firms below 50 customers subject to it. The date to note is 2027-07-24.",
+          "title": "Consultation on outsourcing of compliance functions for broker-dealers"
+        }
+      ],
+      "scan_date": "2026-04-09"
+    },
+    {
+      "items": [
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "LEGISLATION",
+          "item_id": "ITEM-02-00011",
+          "jurisdiction": "Vestmarland",
+          "key_date": "2026-09-08",
+          "reference": "VOSI/2025/0012",
+          "stage": "COMMITTEE",
+          "summary": "Lawmakers in Vestmarland are considering a bill on outsourcing of compliance functions for broker-dealers. Covered firms must file a control attestation quarterly. Firms with fewer than 5,000 customers are exempt from the requirement. The next key date is 2026-09-08.",
+          "title": "Outsourcing of compliance functions legislation covering broker-dealers"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "LEGISLATION",
+          "item_id": "ITEM-02-00008",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "",
+          "stage": "COMMITTEE",
+          "summary": "Payment institutions would be covered by a bill on independent\ntesting of controls in Arbequia. Firms in scope  may submit an attestation of controls annually. Firms with fewer than 50 customers are exempt from\nthe requirement. The next key date is 2026-04-19.",
+          "title": "Independent testing of controls legislation covering payment institutions"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-02-00009",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "",
+          "stage": "EXTENDED",
+          "summary": "Views are sought by Quellara Monetary Authority on oversight of cash-intensive businesses as it applies to virtual asset service providers. Covered firms may file a control attestation monthly. The requirement leaves firms below 50 customers subject to it. The date to note is 2026-09-01.",
+          "title": "Call for views: oversight of cash-intensive businesses (virtual asset service providers)"
+        },
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-02-00006",
+          "jurisdiction": "Vestmarland",
+          "key_date": "2027-10-02",
+          "reference": "VOSI/2026/0006",
+          "stage": "ANNOUNCED",
+          "summary": "Dravellia Brokerage House is the subject of enforcement action by Vestmarland Office of Sanctions Implementation relating to transaction monitoring. The amount of the penalty is 47.5 million. Firms in scope may submit an attestation of controls annually. The requirement leaves firms below 50,000 customers exempt from it. The relevant date is 2027-10-02.",
+          "title": "Enforcement action against Dravellia Brokerage House over transaction monitoring"
+        },
+        {
+          "authority": "Vestmarland Office of Sanctions Implementation",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-02-00010",
+          "jurisdiction": "Vestmarland",
+          "key_date": "",
+          "reference": "VOSI/2025/0011",
+          "stage": "ANNOUNCED",
+          "summary": "Zembrata Payments Group is the subject of enforcement action by Vestmarland Office of Sanctions Implementation relating to transaction monitoring. The amount of the penalty is 35.7 million. Firms in scope may submit an attestation of controls monthly. Any firm serving under 5,000 customers is subject to the requirement. The date to note is 2026-08-27.",
+          "title": "Sanction imposed on Zembrata Payments Group concerning transaction monitoring"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "RULEMAKING",
+          "item_id": "ITEM-02-00005",
+          "jurisdiction": "Arbequia",
+          "key_date": "2027-05-12",
+          "reference": "ABTF/2025/0005",
+          "stage": "PROPOSED",
+          "summary": "Virtual asset service providers are in scope of a rule on payment transparency from Arbequia Basin Task Force on Illicit Finance. Covered firms must file a control attestation quarterly. The requirement leaves firms below 5,000 customers subject to it. The relevant date is 2027-05-12.",
+          "title": "Payment transparency requirements applying to virtual asset service providers"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-02-00001",
+          "jurisdiction": "Quellara",
+          "key_date": "2026-06-17",
+          "reference": "QMA/2026/0001",
+          "stage": "OPEN",
+          "summary": "Views are sought by Quellara Monetary Authority on beneficial ownership reporting as it applies to money services businesses. Firms in scope may submit an attestation of controls annually. The requirement leaves firms below 500 customers subject to it. The next key date is 2026-06-17.",
+          "title": "Beneficial ownership reporting: consultation with money services businesses"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "ENFORCEMENT",
+          "item_id": "ITEM-02-00004",
+          "jurisdiction": "Quellara",
+          "key_date": "2026-08-07",
+          "reference": "QMA/2026/0004",
+          "stage": "ANNOUNCED",
+          "summary": "Weaknesses in suspicious activity reporting timelines led Quellara Monetary Authority to act against Meridian Digital Exchange. The penalty is 3.9 million. Covered firms may file a control attestation annually. Firms with fewer than 50 customers are exempt from the requirement. The next key date is 2026-08-07.",
+          "title": "Meridian Digital Exchange: penalty for failings in suspicious activity reporting timelines"
+        },
+        {
+          "authority": "Arbequia Basin Task Force on Illicit Finance",
+          "development_type": "CONSULTATION",
+          "item_id": "ITEM-02-00007",
+          "jurisdiction": "Arbequia",
+          "key_date": "",
+          "reference": "ABTF/2026/0007",
+          "stage": "OPEN",
+          "summary": "Views are sought by Arbequia Basin Task Force on Illicit Finance on outsourcing of compliance functions as it applies to broker-dealers. A control attestation must be filed monthly by covered firms. The requirement leaves firms below 50 customers subject to it. The date to note is 2027-07-24.",
+          "title": "Consultation on outsourcing of compliance functions for broker-dealers"
+        },
+        {
+          "authority": "Quellara Monetary Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-02-00002",
+          "jurisdiction": "Quellara",
+          "key_date": "",
+          "reference": "QMA/2026/0002",
+          "stage": "ISSUED",
+          "summary": "Money services businesses are the audience for guidance on beneficial ownership reporting by Quellara Monetary Authority. A control attestation may be filed annually by covered firms. Firms with fewer than 500 customers are exempt from the requirement. The next key date is 2026-05-08.",
+          "title": "Beneficial ownership reporting: expectations for money services businesses"
+        },
+        {
+          "authority": "Meridonia Banking Supervisory Authority",
+          "development_type": "GUIDANCE",
+          "item_id": "ITEM-02-00003",
+          "jurisdiction": "Meridonia",
+          "key_date": "2026-04-09",
+          "reference": "MBSA/2026/0003",
+          "stage": "DRAFT",
+          "summary": "Guidance on transaction monitoring addressed to money services businesses comes from Meridonia Banking Supervisory Authority. A control attestation may be filed monthly by covered firms. Any firm serving under 5,000 customers is exempt from the requirement. The date to note is 2026-04-09.",
+          "title": "Guidance on transaction monitoring for money services businesses"
+        }
+      ],
+      "scan_date": "2026-05-16"
+    }
+  ],
+  "schema": "regulatory-horizon-scans/1"
+}

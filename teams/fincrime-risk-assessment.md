@@ -26,6 +26,7 @@ This team answers the question every examiner, auditor, and board risk committee
 | Risk-register workbook spec | risk-register | template | [../output-templates/compliance-docs/risk-register.md](../output-templates/compliance-docs/risk-register.md) |
 | Control-matrix workbook spec | control-matrix | template | [../output-templates/compliance-docs/control-matrix.md](../output-templates/compliance-docs/control-matrix.md) |
 | See a finished control matrix | control-matrix-sample | sample | [../samples/compliance/control-matrix-sample.md](../samples/compliance/control-matrix-sample.md) |
+| Reconcile newly extracted red flags against the inventory, with verbatim-quote checks and approval-gated changes | red-flag-inventory | framework (runnable; 0 false merges in 2,174, 0 unverifiable quotes accepted) | [../frameworks/red-flag-inventory/](../frameworks/red-flag-inventory/) |
 
 ## How the pieces fit
 

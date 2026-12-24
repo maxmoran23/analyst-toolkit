@@ -1,0 +1,495 @@
+{
+  "entries": [
+    {
+      "flag_id": "RF-000001",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2026-02-07",
+          "quote": "Hopping across multiple blockchains through bridges by an account holder while declining to say where the money came from over thirty times monthly.",
+          "source_id": "PUB-MBSA-2026-001",
+          "title": "Advisory 2026-02: virtual assets"
+        },
+        {
+          "issuer": "Norvenia Financial Intelligence Unit",
+          "published": "2024-05-05",
+          "quote": "A client swaps between several virtual assets in quick succession more than 30 times a month, while declining to say where the money came from.",
+          "source_id": "PUB-NFIU-2024-002",
+          "title": "Supervisory Bulletin 2024-22: virtual assets"
+        }
+      ],
+      "statement": "Hopping across multiple blockchains through bridges by an account holder while declining to say where the money came from over thirty times monthly.",
+      "status": "ACTIVE",
+      "typology": "Virtual assets"
+    },
+    {
+      "flag_id": "RF-000002",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2025-10-07",
+          "quote": "A company holding an account redirects transfers via third-country banks with records explaining the activity on at least 4 occasions each month.",
+          "source_id": "PUB-MBSA-2025-003",
+          "title": "Sector Risk Assessment 2025-24: sanctions evasion"
+        }
+      ],
+      "statement": "A company holding an account redirects transfers via third-country banks with records explaining the activity on at least 4 occasions each month.",
+      "status": "ACTIVE",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "flag_id": "RF-000003",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2024-03-15",
+          "quote": "Currency receipts out of line with peers by a corporate client involving domestic counterparties with no link to the customer with at least 2 different counterparties.",
+          "source_id": "PUB-MBSA-2024-004",
+          "title": "Sector Risk Assessment 2024-16: cash-intensive businesses and front companies"
+        }
+      ],
+      "statement": "Currency receipts out of line with peers by a corporate client involving domestic counterparties with no link to the customer with at least 2 different counterparties.",
+      "status": "ACTIVE",
+      "typology": "Cash-intensive businesses and front companies"
+    },
+    {
+      "flag_id": "RF-000004",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Dravellia Financial Crimes Unit",
+          "published": "2026-05-05",
+          "quote": "An agent acting under a power of attorney buys real estate acting for someone the customer will not name over three times monthly.",
+          "source_id": "PUB-DFCU-2026-005",
+          "title": "Supervisory Bulletin 2026-10: corruption and politically exposed persons"
+        }
+      ],
+      "statement": "An agent acting under a power of attorney buys real estate acting for someone the customer will not name over three times monthly.",
+      "status": "ACTIVE",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "flag_id": "RF-000005",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2024-02-13",
+          "quote": "Billing of the same consignment more than once by a company registered in recent months in the presence of another person who gives the instructions.",
+          "source_id": "PUB-TSC-2024-006",
+          "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+        }
+      ],
+      "statement": "Billing of the same consignment more than once by a company registered in recent months in the presence of another person who gives the instructions.",
+      "status": "ACTIVE",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "flag_id": "RF-000006",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2023-10-07",
+          "quote": "Cases in which an agent acting under a power of attorney grants another person access to the account relying on ID that shows signs of modification each above 1,000.",
+          "source_id": "PUB-TSC-2023-007",
+          "title": "Guidance Note 2023-33: financial exploitation of vulnerable persons"
+        }
+      ],
+      "statement": "Cases in which an agent acting under a power of attorney grants another person access to the account relying on ID that shows signs of modification each above 1,000.",
+      "status": "ACTIVE",
+      "typology": "Financial exploitation of vulnerable persons"
+    },
+    {
+      "flag_id": "RF-000007",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2023-09-25",
+          "quote": "Each exceeding 10,000, a non-profit organisation sends frequent low-value remittances with funds flowing from high-risk jurisdictions.",
+          "source_id": "PUB-MBSA-2023-008",
+          "title": "Supervisory Bulletin 2023-05: terrorist financing and misuse of non-profit organisations"
+        }
+      ],
+      "statement": "Each exceeding 10,000, a non-profit organisation sends frequent low-value remittances with funds flowing from high-risk jurisdictions.",
+      "status": "ACTIVE",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "flag_id": "RF-000008",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2024-02-13",
+          "quote": "Declaration of goods that differ from those shipped by a company registered in recent months from personal accounts to business accounts.",
+          "source_id": "PUB-TSC-2024-006",
+          "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+        }
+      ],
+      "statement": "Declaration of goods that differ from those shipped by a company registered in recent months from personal accounts to business accounts.",
+      "status": "ACTIVE",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "flag_id": "RF-000009",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2024-02-13",
+          "quote": "An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned each greater than 9,500.",
+          "source_id": "PUB-TSC-2024-006",
+          "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+        }
+      ],
+      "statement": "An agent acting under a power of attorney declares goods that differ from those shipped in a pattern that changes once the customer is questioned each greater than 9,500.",
+      "status": "ACTIVE",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "flag_id": "RF-000010",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2024-02-13",
+          "quote": "Situations where an agent acting under a power of attorney overstates the invoiced value of goods in the presence of another person who gives the instructions.",
+          "source_id": "PUB-TSC-2024-006",
+          "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+        }
+      ],
+      "statement": "Situations where an agent acting under a power of attorney overstates the invoiced value of goods in the presence of another person who gives the instructions.",
+      "status": "ACTIVE",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "flag_id": "RF-000011",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2026-01-21",
+          "quote": "Replacement of the mobile number and email held on file by a client out of business accounts and into personal accounts making up more than 80% of turnover.",
+          "source_id": "PUB-MBSA-2026-009",
+          "title": "Sector Risk Assessment 2026-07: money mule activity and account misuse"
+        }
+      ],
+      "statement": "Replacement of the mobile number and email held on file by a client out of business accounts and into personal accounts making up more than 80% of turnover.",
+      "status": "ACTIVE",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "flag_id": "RF-000012",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Dravellia Financial Crimes Unit",
+          "published": "2024-04-02",
+          "quote": "A commercial account holder swaps high-value banknotes for low-value banknotes without paperwork evidencing the underlying transaction with at least 20 different counterparties.",
+          "source_id": "PUB-DFCU-2024-010",
+          "title": "Typology Report 2024-19: structuring and cash placement"
+        }
+      ],
+      "statement": "A commercial account holder swaps high-value banknotes for low-value banknotes without paperwork evidencing the underlying transaction with at least 20 different counterparties.",
+      "status": "ACTIVE",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "flag_id": "RF-000013",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2023-09-25",
+          "quote": "A person unconnected to the customer takes out currency close to an area of active hostilities shortly after the account is closed.",
+          "source_id": "PUB-MBSA-2023-008",
+          "title": "Supervisory Bulletin 2023-05: terrorist financing and misuse of non-profit organisations"
+        }
+      ],
+      "statement": "A person unconnected to the customer takes out currency close to an area of active hostilities shortly after the account is closed.",
+      "status": "ACTIVE",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "flag_id": "RF-000014",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Thalassia Securities Commission",
+          "published": "2024-02-13",
+          "quote": "Issuance of more than one invoice for the same shipment by a representative holding a power of attorney with in-country payees unrelated to the client with at least 2 different counterparties.",
+          "source_id": "PUB-TSC-2024-006",
+          "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+        }
+      ],
+      "statement": "Issuance of more than one invoice for the same shipment by a representative holding a power of attorney with in-country payees unrelated to the client with at least 2 different counterparties.",
+      "status": "ACTIVE",
+      "typology": "Trade-based money laundering"
+    },
+    {
+      "flag_id": "RF-000015",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2023-09-25",
+          "quote": "Currency taken out close to an area of active hostilities by the customer with value passing to jurisdictions under increased monitoring.",
+          "source_id": "PUB-MBSA-2023-008",
+          "title": "Supervisory Bulletin 2023-05: terrorist financing and misuse of non-profit organisations"
+        },
+        {
+          "issuer": "Vestmarland Office of Sanctions Implementation",
+          "published": "2025-09-16",
+          "quote": "An account holder uses cash machines bordering a conflict-affected region with value passing to jurisdictions under increased monitoring.",
+          "source_id": "PUB-VOSI-2025-011",
+          "title": "Typology Report 2025-17: terrorist financing and misuse of non-profit organisations"
+        }
+      ],
+      "statement": "Currency taken out close to an area of active hostilities by the customer with value passing to jurisdictions under increased monitoring.",
+      "status": "ACTIVE",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "flag_id": "RF-000016",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Dravellia Financial Crimes Unit",
+          "published": "2026-05-05",
+          "quote": "Remittance of substantial advisory charges by a company registered in recent months through lenders based in non-transparent jurisdictions.",
+          "source_id": "PUB-DFCU-2026-005",
+          "title": "Supervisory Bulletin 2026-10: corruption and politically exposed persons"
+        },
+        {
+          "issuer": "Norvenia Financial Intelligence Unit",
+          "published": "2025-06-07",
+          "quote": "Through lenders based in non-transparent jurisdictions, a recently formed company settles sizeable commission invoices.",
+          "source_id": "PUB-NFIU-2025-012",
+          "title": "Guidance Note 2025-03: corruption and politically exposed persons"
+        }
+      ],
+      "statement": "Remittance of substantial advisory charges by a company registered in recent months through lenders based in non-transparent jurisdictions.",
+      "status": "ACTIVE",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "flag_id": "RF-000017",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Vestmarland Office of Sanctions Implementation",
+          "published": "2025-09-16",
+          "quote": "Frequent low-value remittances by a client while refusing to explain the source of funds over thirty times monthly.",
+          "source_id": "PUB-VOSI-2025-011",
+          "title": "Typology Report 2025-17: terrorist financing and misuse of non-profit organisations"
+        },
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2023-09-25",
+          "quote": "An account holder sends frequent low-value remittances while refusing to explain the source of funds on at least 40 occasions each month.",
+          "source_id": "PUB-MBSA-2023-008",
+          "title": "Supervisory Bulletin 2023-05: terrorist financing and misuse of non-profit organisations"
+        }
+      ],
+      "statement": "Frequent low-value remittances by a client while refusing to explain the source of funds over thirty times monthly.",
+      "status": "ACTIVE",
+      "typology": "Terrorist financing and misuse of non-profit organisations"
+    },
+    {
+      "flag_id": "RF-000018",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Solvennia Prudential Authority",
+          "published": "2024-01-04",
+          "quote": "A new customer closes a number of accounts in under 1 year, without accounting for the origin of the wealth.",
+          "source_id": "PUB-SPA-2024-013",
+          "title": "Sector Risk Assessment 2024-17: money mule activity and account misuse"
+        },
+        {
+          "issuer": "Vestmarland Office of Sanctions Implementation",
+          "published": "2025-11-11",
+          "quote": "A new customer closes a number of accounts in under 1 year, while refusing to explain the source of wealth.",
+          "source_id": "PUB-VOSI-2025-014",
+          "title": "Supervisory Bulletin 2025-05: money mule activity and account misuse"
+        }
+      ],
+      "statement": "A new customer closes a number of accounts in under 1 year, without accounting for the origin of the wealth.",
+      "status": "ACTIVE",
+      "typology": "Money mule activity and account misuse"
+    },
+    {
+      "flag_id": "RF-000019",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2026-02-07",
+          "quote": "A money transmitter moves virtual assets from unhosted wallets, involving foreign counterparties with no link to the customer.",
+          "source_id": "PUB-MBSA-2026-001",
+          "title": "Advisory 2026-02: virtual assets"
+        }
+      ],
+      "statement": "A money transmitter moves virtual assets from unhosted wallets, involving foreign counterparties with no link to the customer.",
+      "status": "ACTIVE",
+      "typology": "Virtual assets"
+    },
+    {
+      "flag_id": "RF-000020",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2025-10-07",
+          "quote": "A remittance provider re-presents a refused payment after editing its fields on at least 40 occasions each month, in sums greater than documented earnings.",
+          "source_id": "PUB-MBSA-2025-003",
+          "title": "Sector Risk Assessment 2025-24: sanctions evasion"
+        },
+        {
+          "issuer": "Quellara Monetary Authority",
+          "published": "2024-07-08",
+          "quote": "A money services business sends a blocked transfer again with changed particulars in amounts that exceed the customer’s known income on at least 40 occasions each month.",
+          "source_id": "PUB-QMA-2024-015",
+          "title": "Supervisory Bulletin 2024-32: sanctions evasion"
+        }
+      ],
+      "statement": "A remittance provider re-presents a refused payment after editing its fields on at least 40 occasions each month, in sums greater than documented earnings.",
+      "status": "ACTIVE",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "flag_id": "RF-000021",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Quellara Monetary Authority",
+          "published": "2024-07-08",
+          "quote": "A newly incorporated entity restructures ownership so that a listed party holds just under 50 percent, acting for someone the customer will not name.",
+          "source_id": "PUB-QMA-2024-015",
+          "title": "Supervisory Bulletin 2024-32: sanctions evasion"
+        }
+      ],
+      "statement": "A newly incorporated entity restructures ownership so that a listed party holds just under 50 percent, acting for someone the customer will not name.",
+      "status": "ACTIVE",
+      "typology": "Sanctions evasion"
+    },
+    {
+      "flag_id": "RF-000022",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Dravellia Financial Crimes Unit",
+          "published": "2024-04-02",
+          "quote": "Within 24 months, a customer of advanced age buys money orders or cashier's cheques while declining to say how the wealth was built.",
+          "source_id": "PUB-DFCU-2024-010",
+          "title": "Typology Report 2024-19: structuring and cash placement"
+        },
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2026-09-15",
+          "quote": "Purchases of monetary instruments by an elderly customer without accounting for the origin of the wealth in under 1 year.",
+          "source_id": "PUB-MBSA-2026-016",
+          "title": "Supervisory Bulletin 2026-22: structuring and cash placement"
+        }
+      ],
+      "statement": "Within 24 months, a customer of advanced age buys money orders or cashier's cheques while declining to say how the wealth was built.",
+      "status": "ACTIVE",
+      "typology": "Structuring and cash placement"
+    },
+    {
+      "flag_id": "RF-000023",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Dravellia Financial Crimes Unit",
+          "published": "2026-05-05",
+          "quote": "At values kept above the declaration threshold, a commercial account holder purchases high-value luxury goods.",
+          "source_id": "PUB-DFCU-2026-005",
+          "title": "Supervisory Bulletin 2026-10: corruption and politically exposed persons"
+        }
+      ],
+      "statement": "At values kept above the declaration threshold, a commercial account holder purchases high-value luxury goods.",
+      "status": "ACTIVE",
+      "typology": "Corruption and politically exposed persons"
+    },
+    {
+      "flag_id": "RF-000024",
+      "origin": {
+        "kind": "seed"
+      },
+      "sources": [
+        {
+          "issuer": "Meridonia Banking Supervisory Authority",
+          "published": "2026-02-07",
+          "quote": "Movement of virtual currency into bank balances by a money services business in amounts just below the reporting threshold.",
+          "source_id": "PUB-MBSA-2026-001",
+          "title": "Advisory 2026-02: virtual assets"
+        },
+        {
+          "issuer": "Norvenia Financial Intelligence Unit",
+          "published": "2024-05-05",
+          "quote": "In amounts just below the reporting threshold, a money services business moves virtual currency into bank balances.",
+          "source_id": "PUB-NFIU-2024-002",
+          "title": "Supervisory Bulletin 2024-22: virtual assets"
+        }
+      ],
+      "statement": "Movement of virtual currency into bank balances by a money services business in amounts just below the reporting threshold.",
+      "status": "ACTIVE",
+      "typology": "Virtual assets"
+    }
+  ],
+  "institution": "Harborview Financial Group",
+  "schema": "red-flag-inventory/1",
+  "version": 1
+}

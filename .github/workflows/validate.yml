@@ -193,6 +193,16 @@ jobs:
           cd frameworks/fraud-detection
           python3 run_validation.py --seed 42 --transactions 50000 --trials 6 --no-write
 
+      - name: Source-of-funds corroboration — false-negative safety gate + evidence
+        run: |
+          cd frameworks/source-of-funds-corroboration
+          python3 run_validation.py --seed 42 --customers 6000 --trials 4 --no-write
+
+      - name: Red-flag inventory — zero-false-merge / verbatim-quote / approval gate
+        run: |
+          cd frameworks/red-flag-inventory
+          python3 run_validation.py --seed 42 --entries 600 --candidates 3600 --matters 800 --trials 3 --no-write
+
   reference-data:
     # Same philosophy as `evidence`, applied to the committed sample inputs: each
     # framework's reference-data/ pack must be exactly what its own seeded

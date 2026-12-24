@@ -120,6 +120,10 @@ REGISTRY: dict[str, dict] = {
         "args": ["--controls", "12", "--population", "250"],
         "files": ["controls.csv", "items.csv"],
     },
+    "red-flag-inventory": {
+        "args": ["--entries", "24", "--candidates", "40", "--matters", "10"],
+        "files": ["inventory.json", "candidates.json", "horizon-scans.json", "truth.json"],
+    },
     "sanctions-ownership-aggregation": {
         "args": ["--true-blocked", "160", "--below", "240", "--unresolved", "80",
                  "--sample-size", "24"],
@@ -128,6 +132,10 @@ REGISTRY: dict[str, dict] = {
     "sanctions-name-screening": {
         "args": ["--watchlist", "120", "--alerts", "800"],
         "files": ["watchlist.csv", "alerts.csv"],
+    },
+    "source-of-funds-corroboration": {
+        "args": ["--customers", "150"],
+        "files": ["declarations.csv", "wallets.csv", "inflows.csv", "ground_truth.csv"],
     },
     "tm-threshold-tuning": {
         "args": ["--rules", "12", "--population", "600"],

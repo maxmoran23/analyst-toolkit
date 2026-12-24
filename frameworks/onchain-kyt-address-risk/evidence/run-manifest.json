@@ -3,14 +3,17 @@
   "seed": 42,
   "addresses": 50000,
   "true_risk": 3055,
-  "git_sha": "d2f4ef1",
-  "generated_utc": "2026-07-10 05:09 UTC",
-  "git_dirty": false,
+  "stress_addresses": 20000,
+  "stress_seed": 1000045,
+  "stress_truly_tainted": 1611,
+  "git_sha": "cb99279",
+  "generated_utc": "2026-12-24 06:29 UTC",
+  "git_dirty": true,
   "environment": {
-    "python": "3.14.5",
+    "python": "3.14.7",
     "implementation": "CPython",
-    "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
     "machine": "arm64"
   },
-  "wall_clock_seconds": 0.53
+  "wall_clock_seconds": 1.14
 }

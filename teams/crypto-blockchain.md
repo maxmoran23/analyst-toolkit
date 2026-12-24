@@ -21,7 +21,7 @@ This team answers a narrow but high-volume question: given a blockchain address,
 
 | Need | Tool | Type | Where |
 | --- | --- | --- | --- |
-| Score a flagged address by tainted-path exposure | onchain-kyt-address-risk | framework (runnable, recall 1.0, 88% FP-cut) | [../frameworks/onchain-kyt-address-risk/](../frameworks/onchain-kyt-address-risk/) |
+| Score a flagged address by tainted-path exposure | onchain-kyt-address-risk | framework (runnable; 0 misses on the constructed population, recall 0.94 on the independent stress population) | [../frameworks/onchain-kyt-address-risk/](../frameworks/onchain-kyt-address-risk/) |
 | Turn explorer data into a provenance-stamped evidence pack | onchain-osint-evidence | framework (runnable, 100% provenance, exact reconciliation, byte-identical re-runs) | [../frameworks/onchain-osint-evidence/](../frameworks/onchain-osint-evidence/) |
 | Trace fund flow across hops | fund-flow-tracing | prompt | [../prompts/blockchain/fund-flow-tracing.md](../prompts/blockchain/fund-flow-tracing.md) |
 | Screen an address against sanctions/mixers | onchain-sanctions-monitor | prompt | [../prompts/blockchain/onchain-sanctions-monitor.md](../prompts/blockchain/onchain-sanctions-monitor.md) |
@@ -35,6 +35,7 @@ This team answers a narrow but high-volume question: given a blockchain address,
 | Disposition mixer/bridge exposure in an alert | bridge-mixer-exposure-playbook | prompt | [../prompts/blockchain/bridge-mixer-exposure-playbook.md](../prompts/blockchain/bridge-mixer-exposure-playbook.md) |
 | Classify a blockchain entity type | blockchain-entity-typologies | reference | [../reference/blockchain-entity-typologies.md](../reference/blockchain-entity-typologies.md) |
 | See a finished fund-flow trace | fund-flow-tracing-sample | sample | [../samples/compliance/fund-flow-tracing-sample.md](../samples/compliance/fund-flow-tracing-sample.md) |
+| Test a declared source of funds or wealth against on-chain evidence for the declared wallets | source-of-funds-corroboration | framework (runnable; 0 of 1,353 unsupported declarations reached the lowest-scrutiny route; consistent fabrications reported as undetectable on-chain) | [../frameworks/source-of-funds-corroboration/](../frameworks/source-of-funds-corroboration/) |
 
 ## How the pieces fit
 

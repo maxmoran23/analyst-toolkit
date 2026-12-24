@@ -1,0 +1,466 @@
+[
+  {
+    "candidate_id": "CAND-000039",
+    "classification": "VARIANT",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [],
+      "entry_only": [],
+      "flag_id": "RF-000132",
+      "n_candidate_only": 0,
+      "n_entry_only": 0,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 2,
+      "n_shared": 12,
+      "numbers_agree": true,
+      "numbers_candidate": [],
+      "numbers_entry": [],
+      "order_agrees": true,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [
+        "instanc",
+        "wher"
+      ],
+      "score": 1.0,
+      "shared_terms": [
+        "amend",
+        "amount",
+        "bank",
+        "beneficiary",
+        "customer",
+        "detail",
+        "establish",
+        "in",
+        "number",
+        "of",
+        "round",
+        "supplier"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "b5c380ba8f069287229e1f07b5c9a5901b3be242fcaeb6a0772b0556802348e0",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "variant_reordered",
+      "class": "known",
+      "true_flag_id": "RF-000132"
+    },
+    "matched_flag_id": "RF-000132",
+    "matched_statement": "Instances where the customer amends the payee bank details of an established supplier in round-number amounts.",
+    "proposal_id": "P-2eb8c60ac34ac76e",
+    "quote": "The customer amends the payee bank details of an established supplier in round-number amounts.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "1fefc59051fe14e1f8e836b6c335cbdbe997a7af125e0a4108c30523af820377",
+    "reasons": [
+      "SAME_CANONICAL_FORM"
+    ],
+    "source": {
+      "issuer": "Norvenia Financial Intelligence Unit",
+      "published": "2024-06-13",
+      "source_id": "PUB-NFIU-2024-053",
+      "title": "Advisory 2024-31: fraud and payment diversion"
+    },
+    "source_text_sha256": "f042fbdd7ce7cfaac73a2d1f125e8dbb2ef1a300c5ac313a043b39e55656e7ed",
+    "typology": "Fraud and payment diversion"
+  },
+  {
+    "candidate_id": "CAND-000373",
+    "classification": "VARIANT",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [],
+      "entry_only": [],
+      "flag_id": "RF-000443",
+      "n_candidate_only": 0,
+      "n_entry_only": 0,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 0,
+      "n_shared": 11,
+      "numbers_agree": true,
+      "numbers_candidate": [
+        "1"
+      ],
+      "numbers_entry": [
+        "1"
+      ],
+      "order_agrees": true,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [],
+      "score": 1.0,
+      "shared_terms": [
+        "at",
+        "border",
+        "branch",
+        "by",
+        "cross",
+        "customer",
+        "day",
+        "on",
+        "pay",
+        "receiv",
+        "several"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "1cc498dfe8dd1feaf9b325ee8e296d54431330e14cce40eab7f3221b0236ddde",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "variant_synonym",
+      "class": "known",
+      "true_flag_id": "RF-000443"
+    },
+    "matched_flag_id": "RF-000443",
+    "matched_statement": "Received cross-border payments by a client at a number of branches on one day.",
+    "proposal_id": "P-ea735a4208b40cc6",
+    "quote": "Received cross-border payments by an account holder at a number of branches on one day.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "e68145ad7257d78f110957581e41feaa047248bc68f1fa8adcbd6a01d1212776",
+    "reasons": [
+      "SAME_CANONICAL_FORM"
+    ],
+    "source": {
+      "issuer": "Vestmarland Office of Sanctions Implementation",
+      "published": "2023-11-11",
+      "source_id": "PUB-VOSI-2023-063",
+      "title": "Sector Risk Assessment 2023-26: rapid movement of funds and layering"
+    },
+    "source_text_sha256": "f8cfaa3b375a06377850620a64ffec14a6ad34f5b0c8667fb697749a42835f54",
+    "typology": "Rapid movement of funds and layering"
+  },
+  {
+    "candidate_id": "CAND-000003",
+    "classification": "REVIEW",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [],
+      "entry_only": [],
+      "flag_id": "RF-000335",
+      "n_candidate_only": 0,
+      "n_entry_only": 0,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 0,
+      "n_shared": 15,
+      "numbers_agree": true,
+      "numbers_candidate": [],
+      "numbers_entry": [],
+      "order_agrees": false,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [],
+      "score": 1.0,
+      "shared_terms": [
+        "account",
+        "business",
+        "company",
+        "detail",
+        "from",
+        "in",
+        "instruction",
+        "month",
+        "new",
+        "originator",
+        "pay",
+        "personal",
+        "register",
+        "remov",
+        "to"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "b394e1b2ab9b9f56c28121dea5e0de8c4b793419ba660b0ed0c99a68c093a4bc",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "novel_role_reversal",
+      "class": "novel",
+      "true_flag_id": ""
+    },
+    "matched_flag_id": "RF-000335",
+    "matched_statement": "From business accounts to personal accounts, a company registered in recent months removes sender details from payment instructions.",
+    "proposal_id": "P-bf22b13de8449508",
+    "quote": "From personal accounts to business accounts, a company registered in recent months removes sender details from payment instructions.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "496bd1e4098ab6a757efecf37e6aadb3b4d47b442680c1333a8352f81cc488c1",
+    "reasons": [
+      "SAME_TERMS_DIFFERENT_ORDER"
+    ],
+    "source": {
+      "issuer": "Solvennia Prudential Authority",
+      "published": "2024-05-06",
+      "source_id": "PUB-SPA-2024-067",
+      "title": "Guidance Note 2024-27: sanctions evasion"
+    },
+    "source_text_sha256": "379fff28c442daee4bd8404c004dedfbb2cf1531006eddfc2559b766c5c3a77a",
+    "typology": "Sanctions evasion"
+  },
+  {
+    "candidate_id": "CAND-000014",
+    "classification": "REVIEW",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [
+        "hour"
+      ],
+      "entry_only": [
+        "month"
+      ],
+      "flag_id": "RF-000401",
+      "n_candidate_only": 1,
+      "n_entry_only": 1,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 0,
+      "n_shared": 13,
+      "numbers_agree": true,
+      "numbers_candidate": [
+        "24"
+      ],
+      "numbers_entry": [
+        "24"
+      ],
+      "order_agrees": false,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [],
+      "score": 0.8817,
+      "shared_terms": [
+        "amount",
+        "business",
+        "consultancy",
+        "customer",
+        "documentation",
+        "earn",
+        "fee",
+        "greater",
+        "in",
+        "larg",
+        "pay",
+        "than",
+        "within"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "d6fca5158e7fefb50bf385c52921767f63b4cadd9698e0b0ca0bcd922e8e5b55",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "novel_decisive_threshold",
+      "class": "novel",
+      "true_flag_id": ""
+    },
+    "matched_flag_id": "RF-000401",
+    "matched_statement": "Within 24 months, a commercial account holder pays large consultancy fees in sums greater than documented earnings.",
+    "proposal_id": "P-81b4fb5a9d624dd4",
+    "quote": "Within 24 hours, a commercial account holder pays large consultancy fees in sums greater than documented earnings.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "f6b87cac881e57541072319d168fed6765b92dc6677a2a4625f67247a952312a",
+    "reasons": [
+      "UNMATCHED_TERMS"
+    ],
+    "source": {
+      "issuer": "Vestmarland Office of Sanctions Implementation",
+      "published": "2025-12-23",
+      "source_id": "PUB-VOSI-2025-069",
+      "title": "Sector Risk Assessment 2025-34: corruption and politically exposed persons"
+    },
+    "source_text_sha256": "c9928adfd997039558484ad327641cca1077d3121b12cca75e90e4d3db6fec67",
+    "typology": "Corruption and politically exposed persons"
+  },
+  {
+    "candidate_id": "CAND-000001",
+    "classification": "REVIEW",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [
+        "at",
+        "declaration",
+        "keep",
+        "valu"
+      ],
+      "entry_only": [
+        "amount",
+        "in",
+        "just",
+        "report"
+      ],
+      "flag_id": "RF-000024",
+      "n_candidate_only": 4,
+      "n_entry_only": 4,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 0,
+      "n_shared": 12,
+      "numbers_agree": true,
+      "numbers_candidate": [],
+      "numbers_entry": [],
+      "order_agrees": false,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [],
+      "score": 0.5683,
+      "shared_terms": [
+        "balanc",
+        "bank",
+        "below",
+        "business",
+        "by",
+        "cryptoasset",
+        "fund",
+        "move",
+        "of",
+        "servic",
+        "threshold",
+        "to"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "8c057371cbbdaaaeae752138683af7de4b1e01b5873748b9ca6094974e4b0de2",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "variant_synonym",
+      "class": "known",
+      "true_flag_id": "RF-000024"
+    },
+    "matched_flag_id": "RF-000024",
+    "matched_statement": "Movement of virtual currency into bank balances by a money services business in amounts just below the reporting threshold.",
+    "proposal_id": "P-6e5166a53c922e2a",
+    "quote": "Movement of virtual currency into bank balances by a money services business at values kept beneath the declaration threshold.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "caabfd6670f4206eac9f8bc3446a2a62f3049f1d48fe0bb209c6c042d25bae1f",
+    "reasons": [
+      "UNMATCHED_TERMS",
+      "BELOW_MERGE_THRESHOLD"
+    ],
+    "source": {
+      "issuer": "Quellara Monetary Authority",
+      "published": "2023-08-22",
+      "source_id": "PUB-QMA-2023-155",
+      "title": "Typology Report 2023-25: virtual assets"
+    },
+    "source_text_sha256": "ab49a09ab4f13ae99bc38465f5d3277c1d0b15507f505169894e3adc02ca624e",
+    "typology": "Virtual assets"
+  },
+  {
+    "batch_peers": [],
+    "candidate_id": "CAND-000017",
+    "classification": "NEW",
+    "disposition": "PROPOSED",
+    "evidence": {
+      "candidate_only": [
+        "befor",
+        "clos",
+        "shortly"
+      ],
+      "entry_only": [
+        "abov",
+        "belong",
+        "each",
+        "through",
+        "to",
+        "unrelat"
+      ],
+      "flag_id": "RF-000077",
+      "n_candidate_only": 3,
+      "n_entry_only": 6,
+      "n_generic_candidate_only": 0,
+      "n_generic_entry_only": 0,
+      "n_shared": 7,
+      "numbers_agree": false,
+      "numbers_candidate": [],
+      "numbers_entry": [
+        "1000"
+      ],
+      "order_agrees": false,
+      "scaffolding_candidate_only": [],
+      "scaffolding_entry_only": [],
+      "score": 0.4349,
+      "shared_terms": [
+        "account",
+        "charity",
+        "contribution",
+        "customer",
+        "gather",
+        "in",
+        "individual"
+      ],
+      "wording": "statement"
+    },
+    "fingerprint": "9d578261be87defbcce4988eaa7e5db7a4f5f80a5e1d80bd1b2d6ed1043c64e3",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "true_flag_id": ""
+    },
+    "matched_flag_id": "",
+    "matched_statement": "",
+    "proposal_id": "P-e9174ac3d9958639",
+    "quote": "An account holder gathers charitable contributions in an individual's account shortly before the account is closed.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "d593109907269df63ef47e66983d8c4c71a62c78ad742d4e2372a5137d65f683",
+    "reasons": [
+      "BELOW_REVIEW_THRESHOLD"
+    ],
+    "source": {
+      "issuer": "Meridonia Banking Supervisory Authority",
+      "published": "2023-06-10",
+      "source_id": "PUB-MBSA-2023-051",
+      "title": "Advisory 2023-21: terrorist financing and misuse of non-profit organisations"
+    },
+    "source_text_sha256": "9ff671ee24643892d42b2e7ca7c9f00129c7c2197fdea0bfbe4a261ae4b0e2be",
+    "typology": "Terrorist financing and misuse of non-profit organisations"
+  },
+  {
+    "candidate_id": "CAND-000004",
+    "classification": "DUPLICATE",
+    "disposition": "NO_ACTION",
+    "evidence": {},
+    "fingerprint": "961c770ff6d32b655778b2793aa725eb8a99d9cd6f32cab708f360ddddfbb014",
+    "latent_truth": {
+      "bad_kind": "",
+      "category": "duplicate_reflowed",
+      "class": "known",
+      "true_flag_id": "RF-000027"
+    },
+    "matched_flag_id": "RF-000027",
+    "matched_statement": "A business customer bills the same consignment more than once leaving personal accounts for business accounts involving 2 or more counterparties.",
+    "proposal_id": "",
+    "quote": "A business customer bills the same consignment more than once leaving personal accounts for business accounts involving 2 or more counterparties.",
+    "quote_check": "VERBATIM",
+    "quote_sha256": "e020919e5a7932a88e6615ab847a955831bd1db48b7114bd65017f753d590a17",
+    "reasons": [
+      "SAME_SOURCE_SAME_QUOTE"
+    ],
+    "source": {
+      "issuer": "Thalassia Securities Commission",
+      "published": "2024-02-13",
+      "source_id": "PUB-TSC-2024-006",
+      "title": "Supervisory Bulletin 2024-39: trade-based money laundering"
+    },
+    "source_text_sha256": "63702d123eaff7e3e97725312878282f1a4c0fa901c26bcebd62b0af29a1b0a6",
+    "typology": "Trade-based money laundering"
+  },
+  {
+    "candidate_id": "CAND-000009",
+    "classification": "REJECTED_QUOTE",
+    "disposition": "NO_ACTION",
+    "evidence": {},
+    "fingerprint": "f698b0d58393194f9d2613dc52e297e1cb4188c7e36abe975e4a13a35a6201da",
+    "latent_truth": {
+      "bad_kind": "dropped_word",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "true_flag_id": ""
+    },
+    "matched_flag_id": "",
+    "matched_statement": "",
+    "proposal_id": "",
+    "quote": "The customer closes several accounts on at least 4 occasions each month, no apparent business purpose.",
+    "quote_check": "NOT_FOUND",
+    "quote_sha256": "439d8e20bf92977ab0154787a9250fc0ecf13c6f0e51280e3f89e5b76df451e0",
+    "reasons": [
+      "QUOTE_NOT_FOUND"
+    ],
+    "source": {
+      "issuer": "Solvennia Prudential Authority",
+      "published": "2024-08-12",
+      "source_id": "PUB-SPA-2024-082",
+      "title": "Advisory 2024-03: money mule activity and account misuse"
+    },
+    "source_text_sha256": "40572546540ea2db137397e0ec78b77c968d1b4ce8e700bdeda156b9595dbff0",
+    "typology": "Money mule activity and account misuse"
+  }
+]

@@ -36,5 +36,6 @@ third file**, and a CI job fails the build if any prompt breaks that rule.
 | [alert-triage](alert-triage.md) | Work a transaction-monitoring alert to a documented close / escalate / refer disposition |
 | [investigation-narrative](investigation-narrative.md) | Draft a chronological, evidence-sourced narrative of investigated activity |
 | [customer-file-review](customer-file-review.md) | Review a customer risk file for completeness and risk-rating defensibility; deficiencies by severity, remediation actions |
+| [edd-escalation-conclusion](edd-escalation-conclusion.md) | Turn a first-line escalation file into a standardized EDD conclusion; one analysis path per escalation reason, an evidence gate, cited and status-tagged facts, a fixed four-value recommended disposition |
 
 Every prompt is a standalone copy/paste tool — see the [prompt catalog](../README.md) for how the files are built and the [repository overview](../../README.md) for the full toolkit.

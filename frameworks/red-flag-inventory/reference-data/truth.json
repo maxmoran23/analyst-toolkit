@@ -1,0 +1,628 @@
+{
+  "candidates": {
+    "CAND-000001": {
+      "bad_kind": "absent",
+      "base_flag_id": "",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "structuring|business|notes_down|without_documents|parties_many",
+      "in_inventory": true,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": "RF-000012"
+    },
+    "CAND-000002": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "exploitation|third_party|new_signatory|altered_id|frequency_low",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000003": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "front_business|shell|no_expenses|directed|window_hours",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000004": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "exploitation|third_party|lodging|domestic|-",
+      "in_inventory": false,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000005": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000022",
+      "category": "novel_decisive_threshold",
+      "class": "novel",
+      "concept_id": "structuring|elderly|instruments|source_of_wealth|window_hours",
+      "in_inventory": false,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000006": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "layering|msb|wires_out|dormancy|share_high",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000007": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000001",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "virtual_assets|employee|chain_hopping|source_of_funds|frequency_high",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000008": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000004",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "corruption|agent|sells_property|undisclosed_principal|frequency_low",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000009": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_full",
+      "class": "known",
+      "concept_id": "terrorist_financing|customer|small_remittances|source_of_funds|frequency_high",
+      "in_inventory": true,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000017"
+    },
+    "CAND-000010": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "front_business|shell|commingling|flows_from|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000011": {
+      "bad_kind": "absent",
+      "base_flag_id": "RF-000005",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "trade|new_customer|multiple_invoice|directed|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": ""
+    },
+    "CAND-000012": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_verbatim_new_source",
+      "class": "known",
+      "concept_id": "corruption|business|luxury_goods|above_threshold|-",
+      "in_inventory": true,
+      "noise": "reflow",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000023"
+    },
+    "CAND-000013": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000015",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "terrorist_financing|customer|conflict_zone_cash|flows_from|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000014": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000022",
+      "category": "novel_same_typology",
+      "class": "novel",
+      "concept_id": "structuring|elderly|notes_up|source_of_wealth|window_months",
+      "in_inventory": false,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000015": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000022",
+      "category": "novel_decisive_threshold",
+      "class": "novel",
+      "concept_id": "structuring|elderly|instruments|source_of_wealth|window_hours",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000016": {
+      "bad_kind": "altered_word",
+      "base_flag_id": "",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "mule|elderly|many_small_credits|below_threshold|share_low",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": ""
+    },
+    "CAND-000017": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000018",
+      "category": "novel_decisive_threshold",
+      "class": "novel",
+      "concept_id": "mule|new_customer|closes_accounts|source_of_wealth|window_hours",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000018": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000009",
+      "category": "novel_clause_changed",
+      "class": "novel",
+      "concept_id": "trade|agent|misdescription|questioned|-",
+      "in_inventory": false,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000019": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_full",
+      "class": "known",
+      "concept_id": "terrorist_financing|customer|conflict_zone_cash|flows_to|-",
+      "in_inventory": true,
+      "noise": "reflow",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000015"
+    },
+    "CAND-000020": {
+      "bad_kind": "altered_word",
+      "base_flag_id": "RF-000022",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "structuring|elderly|instruments|source_of_funds|window_months",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": ""
+    },
+    "CAND-000021": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000011",
+      "category": "novel_role_reversal",
+      "class": "novel",
+      "concept_id": "mule|customer|contact_change|personal_to_business|share_high",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000022": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000024",
+      "category": "novel_shared_vocabulary",
+      "class": "novel",
+      "concept_id": "virtual_assets|new_customer|va_to_fiat|below_threshold|-",
+      "in_inventory": false,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000023": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000005",
+      "category": "novel_same_typology",
+      "class": "novel",
+      "concept_id": "trade|shell|phantom_shipment|directed|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000024": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000014",
+      "category": "novel_decisive_threshold",
+      "class": "novel",
+      "concept_id": "trade|agent|multiple_invoice|domestic|parties_many",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000025": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_synonym",
+      "class": "known",
+      "concept_id": "trade|shell|misdescription|personal_to_business|-",
+      "in_inventory": true,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000008"
+    },
+    "CAND-000026": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000006",
+      "category": "novel_same_typology",
+      "class": "novel",
+      "concept_id": "exploitation|agent|early_liquidation|altered_id|amount_low",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000027": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_reordered",
+      "class": "known",
+      "concept_id": "mule|customer|contact_change|business_to_personal|share_high",
+      "in_inventory": true,
+      "noise": "reflow",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000011"
+    },
+    "CAND-000028": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000019",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "virtual_assets|msb|to_unhosted|foreign|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000029": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_synonym",
+      "class": "known",
+      "concept_id": "sanctions|business|rerouting|with_documents|frequency_low",
+      "in_inventory": true,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000002"
+    },
+    "CAND-000030": {
+      "bad_kind": "dropped_word",
+      "base_flag_id": "RF-000009",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "trade|agent|misdescription|questioned|amount_low",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": ""
+    },
+    "CAND-000031": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000023",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "corruption|business|luxury_goods|below_threshold|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000032": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "fraud|business|control_override|source_of_wealth|frequency_high",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000033": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "novel_plain",
+      "class": "novel",
+      "concept_id": "corruption|business|family_accounts|several_branches|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000034": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000007",
+      "category": "novel_decisive_word",
+      "class": "novel",
+      "concept_id": "terrorist_financing|charity|small_remittances|flows_to|amount_high",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000035": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000006",
+      "category": "novel_same_typology",
+      "class": "novel",
+      "concept_id": "exploitation|agent|lodging|altered_id|amount_low",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000036": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_full",
+      "class": "known",
+      "concept_id": "structuring|business|notes_down|without_documents|parties_many",
+      "in_inventory": true,
+      "noise": "reflow",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000012"
+    },
+    "CAND-000037": {
+      "bad_kind": "",
+      "base_flag_id": "",
+      "category": "variant_synonym",
+      "class": "known",
+      "concept_id": "sanctions|shell|ownership_dilution|undisclosed_principal|-",
+      "in_inventory": true,
+      "noise": "retype",
+      "quote_is_verbatim": true,
+      "true_flag_id": "RF-000021"
+    },
+    "CAND-000038": {
+      "bad_kind": "dropped_word",
+      "base_flag_id": "RF-000002",
+      "category": "bad_quote",
+      "class": "bad_quote",
+      "concept_id": "sanctions|business|rerouting|dormancy|frequency_low",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": false,
+      "true_flag_id": ""
+    },
+    "CAND-000039": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000004",
+      "category": "novel_same_typology",
+      "class": "novel",
+      "concept_id": "corruption|agent|family_accounts|undisclosed_principal|frequency_low",
+      "in_inventory": false,
+      "noise": "both",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    },
+    "CAND-000040": {
+      "bad_kind": "",
+      "base_flag_id": "RF-000015",
+      "category": "novel_shared_vocabulary",
+      "class": "novel",
+      "concept_id": "terrorist_financing|new_customer|conflict_zone_cash|flows_to|-",
+      "in_inventory": false,
+      "noise": "none",
+      "quote_is_verbatim": true,
+      "true_flag_id": ""
+    }
+  },
+  "flags": {
+    "RF-000001": "virtual_assets|customer|chain_hopping|source_of_funds|frequency_high",
+    "RF-000002": "sanctions|business|rerouting|with_documents|frequency_low",
+    "RF-000003": "front_business|business|excess_turnover|domestic|parties_few",
+    "RF-000004": "corruption|agent|buys_property|undisclosed_principal|frequency_low",
+    "RF-000005": "trade|shell|multiple_invoice|directed|-",
+    "RF-000006": "exploitation|agent|new_signatory|altered_id|amount_low",
+    "RF-000007": "terrorist_financing|charity|small_remittances|flows_from|amount_high",
+    "RF-000008": "trade|shell|misdescription|personal_to_business|-",
+    "RF-000009": "trade|agent|misdescription|questioned|amount_high",
+    "RF-000010": "trade|agent|over_invoice|directed|-",
+    "RF-000011": "mule|customer|contact_change|business_to_personal|share_high",
+    "RF-000012": "structuring|business|notes_down|without_documents|parties_many",
+    "RF-000013": "terrorist_financing|third_party|conflict_zone_cash|after_closure|-",
+    "RF-000014": "trade|agent|multiple_invoice|domestic|parties_few",
+    "RF-000015": "terrorist_financing|customer|conflict_zone_cash|flows_to|-",
+    "RF-000016": "corruption|shell|consultancy_fees|secrecy|-",
+    "RF-000017": "terrorist_financing|customer|small_remittances|source_of_funds|frequency_high",
+    "RF-000018": "mule|new_customer|closes_accounts|source_of_wealth|window_months",
+    "RF-000019": "virtual_assets|msb|from_unhosted|foreign|-",
+    "RF-000020": "sanctions|msb|resubmission|income|frequency_high",
+    "RF-000021": "sanctions|shell|ownership_dilution|undisclosed_principal|-",
+    "RF-000022": "structuring|elderly|instruments|source_of_wealth|window_months",
+    "RF-000023": "corruption|business|luxury_goods|above_threshold|-",
+    "RF-000024": "virtual_assets|msb|va_to_fiat|below_threshold|-"
+  },
+  "horizon": {
+    "ITEM-00-00001": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 1
+    },
+    "ITEM-00-00002": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 2
+    },
+    "ITEM-00-00003": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 3
+    },
+    "ITEM-00-00004": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 4
+    },
+    "ITEM-00-00005": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 5
+    },
+    "ITEM-00-00006": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 6
+    },
+    "ITEM-00-00007": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 7
+    },
+    "ITEM-00-00008": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 8
+    },
+    "ITEM-00-00009": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 9
+    },
+    "ITEM-00-00010": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 10
+    },
+    "ITEM-01-00001": {
+      "change": "modal",
+      "fate": "material",
+      "latent_matter": 2
+    },
+    "ITEM-01-00002": {
+      "change": "modal",
+      "fate": "material",
+      "latent_matter": 3
+    },
+    "ITEM-01-00003": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 4
+    },
+    "ITEM-01-00004": {
+      "change": "scope_word",
+      "fate": "material",
+      "latent_matter": 5
+    },
+    "ITEM-01-00005": {
+      "change": "",
+      "fate": "unchanged_verbatim",
+      "latent_matter": 6
+    },
+    "ITEM-01-00006": {
+      "change": "number",
+      "fate": "material",
+      "latent_matter": 7
+    },
+    "ITEM-01-00007": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 8
+    },
+    "ITEM-01-00008": {
+      "change": "frequency",
+      "fate": "material",
+      "latent_matter": 9
+    },
+    "ITEM-01-00009": {
+      "change": "frequency",
+      "fate": "material",
+      "latent_matter": 10
+    },
+    "ITEM-01-00010": {
+      "change": "",
+      "fate": "new_twin",
+      "latent_matter": 11
+    },
+    "ITEM-02-00001": {
+      "change": "frequency",
+      "fate": "material",
+      "latent_matter": 1
+    },
+    "ITEM-02-00002": {
+      "change": "",
+      "fate": "unchanged_verbatim",
+      "latent_matter": 2
+    },
+    "ITEM-02-00003": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 3
+    },
+    "ITEM-02-00004": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 4
+    },
+    "ITEM-02-00005": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 5
+    },
+    "ITEM-02-00006": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 6
+    },
+    "ITEM-02-00007": {
+      "change": "",
+      "fate": "unchanged_verbatim",
+      "latent_matter": 7
+    },
+    "ITEM-02-00008": {
+      "change": "",
+      "fate": "unchanged_verbatim",
+      "latent_matter": 8
+    },
+    "ITEM-02-00009": {
+      "change": "number",
+      "fate": "material",
+      "latent_matter": 10
+    },
+    "ITEM-02-00010": {
+      "change": "",
+      "fate": "unchanged_reworded",
+      "latent_matter": 11
+    },
+    "ITEM-02-00011": {
+      "change": "",
+      "fate": "new",
+      "latent_matter": 12
+    }
+  },
+  "schema": "red-flag-truth/1"
+}

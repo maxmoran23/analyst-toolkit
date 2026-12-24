@@ -469,5 +469,42 @@
         "None \u2014 first resolution of this alert. Baseline."
       ]
     ]
+  },
+  "edd-escalation-conclusion.md": {
+    "scenario": "A Harborview EDD analyst concludes a source-of-funds escalation on a commercial customer that received $1,480,000 from Meridian Digital Exchange: two wires tie to an exchange statement, the third does not, and the origin of the assets sold is stated but not evidenced.",
+    "fills": [
+      [
+        "name or anonymized identifier",
+        "Ostrander Quay Trading LLC (customer ID HFG-CUS-70418), a private operating company - marine-equipment importer and distributor; relationship opened 2024-03-11."
+      ],
+      [
+        "one or more path codes",
+        "SOF-SOW"
+      ],
+      [
+        "what the first line saw and when",
+        "Escalated 2026-06-03 by the first-line commercial review team at Harborview Financial Group. Trigger as recorded on the escalation form: 'Three inbound wires from Meridian Digital Exchange between 2026-05-07 and 2026-05-21 totaling $1,480,000, against expected monthly credits of $150,000-$250,000. Customer says the funds are proceeds of digital assets. Source of funds not evidenced to our satisfaction; digital-asset activity was not in the onboarding profile.'"
+      ],
+      [
+        "the risk rating on file",
+        "Medium, on a Low / Medium / High scale. Standard transaction monitoring; no limits or restrictions before escalation. Since 2026-06-03 the first line has applied manual review to inbound credits above $100,000 pending this conclusion."
+      ],
+      [
+        "paste the whole first-line file",
+        "[F1] KYC profile (last refreshed 2025-03-14): Ostrander Quay Trading LLC, a Delaware LLC formed 2019-08; imports and distributes marine equipment to boatyards and chandlers in the US northeast; sole member and manager Lucinda Farrow-Holt (100%), identity verified 2024-03; stated source of wealth at onboarding: retained earnings of the business and the owner's prior salaried career in marine logistics; expected activity: monthly credits of $150,000-$250,000 from domestic trade customers by ACH and wire, monthly debits of similar scale to equipment suppliers in the US, Germany, and South Korea; no digital-asset activity declared. [F2] Transaction extract, 2025-06-01 to 2026-05-31: average monthly credits June 2025 to April 2026 $198,400 (range $141,000-$262,000), all from 30-40 recurring trade customers. May 2026 credits $1,671,300, of which three inbound wires from remitter 'Meridian Digital Exchange - client withdrawals': 2026-05-07 $640,000; 2026-05-08 $465,000; 2026-05-21 $375,000 (total $1,480,000); the remaining May credits of $191,300 are from recurring trade customers. Outbound after the wires: 2026-05-12 $520,000 to Kessling Marine GmbH (an existing supplier, 14 prior payments); 2026-05-26 $410,000 to a new beneficiary, Harrowgate Yacht Brokerage Inc, payment reference 'vessel deposit'; the balance of the wire proceeds remains in the account. [F3] Customer email from Lucinda Farrow-Holt to the relationship manager, 2026-06-01: 'The Meridian transfers are proceeds from selling digital assets the company has held since 2021 as a treasury reserve. We sold in May to fund a larger equipment order and a demonstration vessel. I can send the exchange statement.' [F4] Meridian Digital Exchange account statement, account holder Ostrander Quay Trading LLC, period 2026-05-01 to 2026-05-31, supplied by the customer 2026-06-02: opening balances 9.40 BTC, 310,000 USDC, and $0 fiat; 2026-05-06 sale of 9.40 BTC for $798,300; 2026-05-06 conversion of 310,000 USDC to $309,700; fiat withdrawals to the Harborview account ending 2207 of $640,000 on 2026-05-07 and $465,000 on 2026-05-08; closing fiat balance $3,000; no deposits of assets or fiat during the period; the statement shows no withdrawal on or near 2026-05-21. [F5] Information-request log: 2026-05-28 the relationship manager asked the customer by phone for the source of the Meridian wires (answered by F3 and F4); 2026-06-05 written request for (i) records of how and when the digital assets were acquired and (ii) documents supporting the 2026-05-21 wire of $375,000, response due 2026-06-19; no response as of 2026-06-12. [F6] Screening output run 2026-06-03: sanctions, PEP, and adverse-media screens on Ostrander Quay Trading LLC and Lucinda Farrow-Holt, no hits. [F7] Prior alerts and cases: none in the 24 months before May 2026."
+      ],
+      [
+        "the name or role of the person",
+        "Dana Whitcombe, Head of Enhanced Due Diligence (second line), Harborview Financial Group."
+      ],
+      [
+        "EDD procedure",
+        "None provided - apply the generic rules in this prompt and state in the report that generic rules were used."
+      ],
+      [
+        "DATE",
+        "2026-06-12"
+      ]
+    ]
   }
 }

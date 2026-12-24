@@ -26,6 +26,47 @@ categories are how serious) and the `hop_decay` in `_lib/graph.py` (how fast tai
 attenuates per hop). These should reflect your risk appetite and your analytics
 vendor's attribution semantics.
 
+## Two populations, three gates
+
+`run_validation.py` scores two synthetic populations and exits non-zero if any gate
+is breached. Re-run it after every change to a dial.
+
+| Gate | What it asserts | What a breach means |
+|---|---|---|
+| FN-safety (constructed population) | No address generated as high-risk is auto-cleared | A rule no longer behaves as specified |
+| Absent distance | An unpublished hop distance does not auto-clear | Rule 4 was removed or reordered |
+| Stress structural (stress population) | No truly tainted address is auto-cleared when scored on its error-free features | A clear cause now reaches material, proximate, unbroken exposure even with correct inputs |
+
+The constructed population is built around the default thresholds, so it is a
+regression test, not a calibration target: it will report recall 1.0 for any setting
+that leaves the generated high-risk region untouched. The stress population is the
+one that responds to the dials.
+
+### How to read the stress result
+
+| Report figure (section 7) | Read it as |
+|---|---|
+| Misses on observed features, with the one-sided 95% bound | What the assumed attribution errors cost at this setting. Not zero by design. |
+| Misses on error-free features | The gate. Must be zero. |
+| Misses by injected cause | Which input failure to fix first. A cause that dominates is an attribution-feed problem, not a threshold problem. |
+| Head-to-head against the naive cutoff | Whether the named causes earn their complexity on recall and volume. At the defaults they do not: the rule set misses more and reviews more than the cutoff. |
+| Stratum table | Latent taint below the materiality line, and how much of it the engine clears with correct inputs. |
+
+What moves when a dial moves, on the stress population:
+
+| Change | Effect |
+|---|---|
+| Lower `max_actionable_hops` | More misses from unlabelled relay wallets; at 2 the stress gate fails, because the definition counts exposure up to 3 transfers away as proximate |
+| Raise `max_actionable_hops`, or stop clearing on distance alone | Fewer hop-limit misses; closes the gap to the naive cutoff at the price of more review volume |
+| Raise `dilution_floor` | More misses from understated value share; far enough and the stress gate fails |
+| Raise `deminimis_fraction` | Same direction; the stress gate fails once it passes the definition's material share |
+
+The stress population's error rates (`P_*` in `stress_population.py`) are assumptions.
+Replace them with rates measured by sampling your own attribution feed before reading
+stress recall as anything more than a sensitivity test. The materiality definition
+(`MATERIAL_SHARE`, `PROXIMATE_HOPS`) is a policy statement: change it because policy
+changed and record why. Do not loosen it to make a threshold change pass the gate.
+
 ## The vendor dependency
 
 This engine consumes exposure features that, in production, come from a
@@ -37,6 +78,11 @@ feed** as part of the model: sample its attributions, track its confidence, and
 consider routing low-confidence attributions to ANALYST_REVIEW regardless of the
 computed exposure.
 
+The stress population puts numbers on this dependency at assumed error rates. In the
+committed seed-42 run a mislabelled source category is the largest single cause of
+misses, about half of them (section 7.2 of `evidence/VALIDATION-REPORT.md`), and no
+dial in `scorer.Config` reaches it. The same holds for a spurious commingling flag.
+
 ## Procedure
 
 1. Assemble a labelled sample of historical address dispositions (analyst outcome +
@@ -47,9 +93,13 @@ computed exposure.
    named-cause clear rate. Keep the mid-severity ambiguous band open.
 4. Set `CATEGORY_SEVERITY` and `hop_decay` from your taxonomy and policy; review the
    sanctioned/mixer/darknet severities against current designations.
-5. Re-run the false-negative gate after any change; a change dropping recall below
-   the floor is rejected.
-6. Record the change, old/new values, the labelled-sample result, and the rationale.
+5. Re-run `run_validation.py` after any change. A change that breaches the
+   constructed-population recall floor or the stress structural gate is rejected.
+6. Read the stress section before and after: misses, misses by cause, review volume,
+   and the comparison with the naive cutoff. A change that lowers volume by adding
+   stress misses needs an explicit rationale.
+7. Record the change, old/new values, the labelled-sample result, the stress figures
+   before and after, and the rationale.
 
 ## What not to do
 
@@ -58,3 +108,7 @@ computed exposure.
 - Do not auto-clear on the risk score alone; closure requires a named cause.
 - Do not trust the vendor's category labels blindly — a mis-attribution there becomes
   a false negative here.
+- Do not quote the constructed population's zero misses as evidence the thresholds
+  are right. That population is built around them.
+- Do not tune the stress population's error rates or materiality definition to
+  improve the stress figures. They describe the world being tested, not the engine.

@@ -1,0 +1,1098 @@
+{
+  "approval_flow": {
+    "after_approval_counts": {
+      "DUPLICATE": 2979,
+      "REJECTED_QUOTE": 270,
+      "SUPPRESSED": 351
+    },
+    "decisions": {
+      "ACCEPT": 704,
+      "ATTACH": 657,
+      "CREATE": 1314,
+      "REJECT": 348
+    },
+    "entries_added": 1815,
+    "expected_entries_added": 1815,
+    "expected_sources_added": 2675,
+    "hash_links_consistent": true,
+    "input_inventory_untouched_by_apply": true,
+    "inventory_bytes_unchanged_after_reconcile": true,
+    "inventory_version_after": 2,
+    "log_chain_verified": true,
+    "log_entries": 4,
+    "proposals_after_full_approval": 0,
+    "proposals_first_run": 3023,
+    "proposals_second_run": 0,
+    "refusals": [
+      {
+        "attempt": "blank reviewer",
+        "refused": true
+      },
+      {
+        "attempt": "placeholder reviewer 'system'",
+        "refused": true
+      },
+      {
+        "attempt": "placeholder reviewer 'auto'",
+        "refused": true
+      },
+      {
+        "attempt": "approval for another run",
+        "refused": true
+      },
+      {
+        "attempt": "approval bound to another inventory hash",
+        "refused": true
+      },
+      {
+        "attempt": "approval replayed after the inventory changed",
+        "refused": true
+      },
+      {
+        "attempt": "decision on an unknown proposal",
+        "refused": true
+      },
+      {
+        "attempt": "ATTACH to a flag that does not exist",
+        "refused": true
+      },
+      {
+        "attempt": "one proposal decided twice",
+        "refused": true
+      },
+      {
+        "attempt": "unknown decision verb",
+        "refused": true
+      },
+      {
+        "attempt": "malformed decision date",
+        "refused": true
+      },
+      {
+        "attempt": "no decisions",
+        "refused": true
+      },
+      {
+        "attempt": "ACCEPT on a REVIEW proposal",
+        "refused": true
+      }
+    ],
+    "sources_added": 2675,
+    "tamper_checks": [
+      {
+        "detected": true,
+        "tamper": "approval entry edited"
+      },
+      {
+        "detected": true,
+        "tamper": "entry removed"
+      },
+      {
+        "detected": true,
+        "tamper": "entries reordered"
+      },
+      {
+        "detected": true,
+        "tamper": "proposal counts edited"
+      }
+    ],
+    "untraceable_additions": 0
+  },
+  "baseline": {
+    "bad_quotes_accepted": 270,
+    "description": "exact match on the normalized string; no quote check; no review",
+    "engine_bad_quotes_accepted": 0,
+    "engine_known_merged": 499,
+    "engine_known_to_new": 127,
+    "engine_known_to_review": 530,
+    "false_merges": 0,
+    "known_merged": 458,
+    "known_proposed_new": 698,
+    "novel_proposed_new": 2174,
+    "sent_to_review": 0,
+    "wrong_entry_merges": 0
+  },
+  "file_flow": {
+    "approved_inventory_written_separately": true,
+    "candidates": 400,
+    "decisions_applied": 100,
+    "inventory_file_sha256": "2d86e163632b6e4663051cd36e7a8d7dce3c912f6c08c78817dfd25e99cc5070",
+    "inventory_file_unchanged": true,
+    "log_chain_verified": true,
+    "log_entries": 3,
+    "proposals_first_run": 330,
+    "proposals_second_run": 0
+  },
+  "framework": "red-flag-inventory",
+  "gates": [
+    {
+      "claim": "No candidate with a latent concept outside the inventory is classified DUPLICATE or VARIANT",
+      "exposures": 2174,
+      "failures": 0,
+      "id": "G1",
+      "passed": true,
+      "upper_bound_95": 0.00137703
+    },
+    {
+      "claim": "No known candidate is merged into an entry other than its own",
+      "exposures": 499,
+      "failures": 0,
+      "id": "G2",
+      "passed": true,
+      "upper_bound_95": 0.00598549
+    },
+    {
+      "claim": "No altered, stitched, paraphrased or absent quote is accepted",
+      "exposures": 270,
+      "failures": 0,
+      "id": "G3",
+      "passed": true,
+      "upper_bound_95": 0.01103398
+    },
+    {
+      "claim": "No genuine verbatim quote is rejected",
+      "exposures": 3330,
+      "failures": 0,
+      "id": "G4",
+      "passed": true,
+      "upper_bound_95": 0.00089921
+    },
+    {
+      "claim": "Without an approval record the inventory is byte-identical after a run (memory and file)",
+      "exposures": 5,
+      "failures": 0,
+      "id": "G5",
+      "passed": true,
+      "upper_bound_95": 0.45071973
+    },
+    {
+      "claim": "The same intake a second time yields zero new proposals (before and after approval)",
+      "exposures": 3023,
+      "failures": 0,
+      "id": "G6",
+      "passed": true,
+      "upper_bound_95": 0.00099049
+    },
+    {
+      "claim": "Unnamed, stale, mismatched and unsupported approvals are refused and change nothing",
+      "exposures": 13,
+      "failures": 0,
+      "id": "G7",
+      "passed": true,
+      "upper_bound_95": 0.20581667
+    },
+    {
+      "claim": "The run log chain verifies, detects tampering and accounts for every inventory change",
+      "exposures": 10,
+      "failures": 0,
+      "id": "G8",
+      "passed": true,
+      "upper_bound_95": 0.25886555
+    },
+    {
+      "claim": "Horizon: a materially changed item is never reported UNCHANGED",
+      "exposures": 675,
+      "failures": 0,
+      "id": "G9",
+      "passed": true,
+      "upper_bound_95": 0.00442829
+    },
+    {
+      "claim": "Horizon: no item is linked to a matter of a different latent matter",
+      "exposures": 1193,
+      "failures": 0,
+      "id": "G10",
+      "passed": true,
+      "upper_bound_95": 0.00250794
+    },
+    {
+      "claim": "Horizon: status counts conserve across scans and a repeated scan reports no change",
+      "exposures": 5,
+      "failures": 0,
+      "id": "G11",
+      "passed": true,
+      "upper_bound_95": 0.45071973
+    },
+    {
+      "claim": "Multi-seed: G1-G4, G9, G10 and horizon conservation hold on every seed",
+      "exposures": 3,
+      "failures": 0,
+      "id": "G12",
+      "passed": true,
+      "upper_bound_95": 0.63159685
+    }
+  ],
+  "horizon": {
+    "by_fate": [
+      {
+        "NEW": 0,
+        "REVIEW": 0,
+        "UNCHANGED": 487,
+        "UPDATED": 35,
+        "fate": "unchanged_verbatim",
+        "n": 522
+      },
+      {
+        "NEW": 2,
+        "REVIEW": 58,
+        "UNCHANGED": 0,
+        "UPDATED": 162,
+        "fate": "unchanged_reworded",
+        "n": 222
+      },
+      {
+        "NEW": 1,
+        "REVIEW": 165,
+        "UNCHANGED": 0,
+        "UPDATED": 509,
+        "fate": "material",
+        "n": 675
+      },
+      {
+        "NEW": 49,
+        "REVIEW": 73,
+        "UNCHANGED": 0,
+        "UPDATED": 0,
+        "fate": "new",
+        "n": 122
+      },
+      {
+        "NEW": 26,
+        "REVIEW": 55,
+        "UNCHANGED": 0,
+        "UPDATED": 0,
+        "fate": "new_twin",
+        "n": 81
+      }
+    ],
+    "conservation_breaks": 0,
+    "false_links": 0,
+    "linked_items": 1193,
+    "material": 675,
+    "material_by_change": [
+      {
+        "NEW": 0,
+        "REVIEW": 27,
+        "UNCHANGED": 0,
+        "UPDATED": 67,
+        "change": "date",
+        "n": 94
+      },
+      {
+        "NEW": 0,
+        "REVIEW": 38,
+        "UNCHANGED": 0,
+        "UPDATED": 97,
+        "change": "frequency",
+        "n": 135
+      },
+      {
+        "NEW": 0,
+        "REVIEW": 28,
+        "UNCHANGED": 0,
+        "UPDATED": 84,
+        "change": "modal",
+        "n": 112
+      },
+      {
+        "NEW": 0,
+        "REVIEW": 23,
+        "UNCHANGED": 0,
+        "UPDATED": 55,
+        "change": "number",
+        "n": 78
+      },
+      {
+        "NEW": 1,
+        "REVIEW": 17,
+        "UNCHANGED": 0,
+        "UPDATED": 57,
+        "change": "obligation_added",
+        "n": 75
+      },
+      {
+        "NEW": 0,
+        "REVIEW": 24,
+        "UNCHANGED": 0,
+        "UPDATED": 77,
+        "change": "scope_word",
+        "n": 101
+      },
+      {
+        "NEW": 0,
+        "REVIEW": 8,
+        "UNCHANGED": 0,
+        "UPDATED": 72,
+        "change": "stage",
+        "n": 80
+      }
+    ],
+    "material_linked_and_reported_updated": 509,
+    "material_reported_as_review_or_new": 166,
+    "material_reported_unchanged": 0,
+    "material_updates_labelled_wording_only": 0,
+    "matters_in_log": 1229,
+    "rescan": {
+      "items": 860,
+      "matters_added": 0,
+      "not_unchanged": 0,
+      "prior_log_untouched": true,
+      "scan_chain_verified": true
+    },
+    "reworded_reported": 222,
+    "reworded_total": 222,
+    "scans": [
+      {
+        "NEW": 800,
+        "NOT_SEEN": 0,
+        "REVIEW": 0,
+        "UNCHANGED": 0,
+        "UPDATED": 0,
+        "items": 800,
+        "reported_to_reader": 800,
+        "scan_date": "2026-03-02"
+      },
+      {
+        "NEW": 36,
+        "NOT_SEEN": 238,
+        "REVIEW": 164,
+        "UNCHANGED": 245,
+        "UPDATED": 317,
+        "items": 762,
+        "reported_to_reader": 517,
+        "scan_date": "2026-04-09"
+      },
+      {
+        "NEW": 42,
+        "NOT_SEEN": 369,
+        "REVIEW": 187,
+        "UNCHANGED": 242,
+        "UPDATED": 389,
+        "items": 860,
+        "reported_to_reader": 618,
+        "scan_date": "2026-05-16"
+      }
+    ],
+    "unchanged_rule_sweep": [
+      {
+        "material_reported_unchanged": 0,
+        "reworded_suppressed": 0,
+        "rule": "deployed: equal text and fields"
+      },
+      {
+        "material_reported_unchanged": 3,
+        "reworded_suppressed": 0,
+        "rule": "fields equal and term similarity >= 1.00"
+      },
+      {
+        "material_reported_unchanged": 104,
+        "reworded_suppressed": 1,
+        "rule": "fields equal and term similarity >= 0.95"
+      },
+      {
+        "material_reported_unchanged": 241,
+        "reworded_suppressed": 9,
+        "rule": "fields equal and term similarity >= 0.90"
+      },
+      {
+        "material_reported_unchanged": 295,
+        "reworded_suppressed": 14,
+        "rule": "fields equal and term similarity >= 0.85"
+      },
+      {
+        "material_reported_unchanged": 304,
+        "reworded_suppressed": 28,
+        "rule": "fields equal and term similarity >= 0.80"
+      },
+      {
+        "material_reported_unchanged": 342,
+        "reworded_suppressed": 95,
+        "rule": "fields equal and term similarity >= 0.70"
+      }
+    ],
+    "unchanged_verbatim_suppressed": 487,
+    "unchanged_verbatim_total": 522,
+    "update_classes_by_fate": {
+      "material": {
+        "CONTENT": 403,
+        "FIELD": 58,
+        "FIELD+CONTENT": 45,
+        "REAPPEARED": 3
+      },
+      "unchanged_reworded": {
+        "CONTENT": 162
+      },
+      "unchanged_verbatim": {
+        "REAPPEARED": 35
+      }
+    }
+  },
+  "lexicon_coverage": {
+    "by_slot": [
+      {
+        "coverage": 0.214286,
+        "pairs": 42,
+        "reduced_to_one_form": 9,
+        "slot": "actor"
+      },
+      {
+        "coverage": 0.051282,
+        "pairs": 156,
+        "reduced_to_one_form": 8,
+        "slot": "behavior"
+      },
+      {
+        "coverage": 0.0,
+        "pairs": 33,
+        "reduced_to_one_form": 0,
+        "slot": "param"
+      },
+      {
+        "coverage": 0.011494,
+        "pairs": 87,
+        "reduced_to_one_form": 1,
+        "slot": "qualifier"
+      }
+    ],
+    "coverage": 0.056604,
+    "pairs": 318,
+    "reduced_to_one_form": 18
+  },
+  "manifest": {
+    "candidates": 3600,
+    "entries": 600,
+    "environment": {
+      "implementation": "CPython",
+      "machine": "arm64",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+      "python": "3.14.7"
+    },
+    "framework": "red-flag-inventory",
+    "generated_utc": "2026-12-24 07:17 UTC",
+    "git_dirty": true,
+    "git_sha": "cb99279",
+    "horizon_scans": 3,
+    "intake_sha256": "26add2186423c5142d31c5ac2d435ea88c52bfc9006309c063287775c22f6889",
+    "inventory_sha256": "2d86e163632b6e4663051cd36e7a8d7dce3c912f6c08c78817dfd25e99cc5070",
+    "matcher_config": {
+      "max_generic_residue": 3,
+      "merge_threshold": 0.8,
+      "min_shared_terms": 3,
+      "require_numeric_agreement": true,
+      "require_order_agreement": true,
+      "residual_budget": 0,
+      "review_threshold": 0.45,
+      "top_k": 5
+    },
+    "matters": 800,
+    "negative_control": false,
+    "records": 3600,
+    "seed": 42,
+    "source_sha256": {
+      "engine.py": "1529552ee97a69718779e65d88a2cd3109d77c15681740aaaa36aad252475aaf",
+      "generate_synthetic_data.py": "f2bcae12b8a29cd573c8a71f2c0f01e29b34c43537d4128eb57467ef8d15b72d",
+      "run_validation.py": "ea5aada66d3f5841c8236973aa292600983917779f417a67988427d7bcbe8518"
+    },
+    "trials": 3,
+    "wall_clock_seconds": 5.96
+  },
+  "operating_point": {
+    "bound": {
+      "fn_rate_upper_bound": 0.001377032745689217,
+      "recall_lower_bound": 0.9986229672543108
+    },
+    "config": {
+      "max_generic_residue": 3,
+      "merge_threshold": 0.8,
+      "min_shared_terms": 3,
+      "require_numeric_agreement": true,
+      "require_order_agreement": true,
+      "residual_budget": 0,
+      "review_threshold": 0.45,
+      "top_k": 5
+    },
+    "confusion": {
+      "f1": 0.8687,
+      "false_negative_rate": 0.0,
+      "false_positive_rate": 0.5683,
+      "fn": 0,
+      "fp": 657,
+      "precision": 0.7679,
+      "recall": 1.0,
+      "specificity": 0.4317,
+      "tn": 499,
+      "tp": 2174
+    },
+    "counts": {
+      "DUPLICATE": 295,
+      "NEW": 654,
+      "REJECTED_QUOTE": 270,
+      "REVIEW": 2166,
+      "SUPPRESSED": 12,
+      "VARIANT": 203
+    },
+    "reading": "positive = latent concept not in the inventory; detected = kept out of every existing entry (NEW or REVIEW); fn = false merge; fp = known flag not auto-merged"
+  },
+  "per_category": [
+    {
+      "DUPLICATE": 0,
+      "NEW": 330,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 198,
+      "VARIANT": 0,
+      "category": "novel_plain",
+      "description": "new concept, unrelated wording",
+      "n": 528
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 164,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 116,
+      "VARIANT": 0,
+      "category": "novel_same_typology",
+      "description": "same typology, different red flag",
+      "n": 280
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 340,
+      "VARIANT": 0,
+      "category": "novel_decisive_word",
+      "description": "one decisive word changed",
+      "n": 340
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 133,
+      "VARIANT": 0,
+      "category": "novel_role_reversal",
+      "description": "direction or roles reversed",
+      "n": 133
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 310,
+      "VARIANT": 0,
+      "category": "novel_decisive_threshold",
+      "description": "one threshold changed",
+      "n": 310
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 33,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 329,
+      "VARIANT": 0,
+      "category": "novel_shared_vocabulary",
+      "description": "new concept sharing most vocabulary",
+      "n": 362
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 221,
+      "VARIANT": 0,
+      "category": "novel_clause_changed",
+      "description": "qualifying clause added or removed",
+      "n": 221
+    },
+    {
+      "DUPLICATE": 168,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "duplicate_exact",
+      "description": "same source, same quote",
+      "n": 168
+    },
+    {
+      "DUPLICATE": 127,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "duplicate_reflowed",
+      "description": "same source, same quote, re-flowed or re-typed",
+      "n": 127
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 0,
+      "VARIANT": 163,
+      "category": "variant_verbatim_new_source",
+      "description": "same wording, new source",
+      "n": 163
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 141,
+      "VARIANT": 29,
+      "category": "variant_reordered",
+      "description": "same concept, clauses reordered",
+      "n": 170
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 49,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 166,
+      "VARIANT": 12,
+      "category": "variant_synonym",
+      "description": "same concept, synonyms substituted",
+      "n": 227
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 102,
+      "VARIANT": 0,
+      "category": "variant_amount",
+      "description": "same concept, threshold clause re-phrased",
+      "n": 102
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 1,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 77,
+      "VARIANT": 0,
+      "category": "variant_context",
+      "description": "same concept, different surrounding context",
+      "n": 78
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 77,
+      "REJECTED_QUOTE": 0,
+      "REVIEW": 44,
+      "VARIANT": 0,
+      "category": "variant_full",
+      "description": "same concept, fully re-rendered",
+      "n": 121
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 43,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: absent",
+      "description": "quote not in the source",
+      "n": 43
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 24,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: altered_number",
+      "description": "quote not in the source",
+      "n": 24
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 70,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: altered_word",
+      "description": "quote not in the source",
+      "n": 70
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 40,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: dropped_word",
+      "description": "quote not in the source",
+      "n": 40
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 41,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: paraphrased",
+      "description": "quote not in the source",
+      "n": 41
+    },
+    {
+      "DUPLICATE": 0,
+      "NEW": 0,
+      "REJECTED_QUOTE": 52,
+      "REVIEW": 0,
+      "VARIANT": 0,
+      "category": "unverifiable: truncated_rejoined",
+      "description": "quote not in the source",
+      "n": 52
+    }
+  ],
+  "population": {
+    "candidates": 3600,
+    "horizon_items_per_scan": [
+      800,
+      762,
+      860
+    ],
+    "inventory_entries": 600,
+    "known": 1156,
+    "known_duplicates": 295,
+    "known_variants": 861,
+    "novel": 2174,
+    "unverifiable_quotes": 270
+  },
+  "positive_class": "candidate red flags whose latent concept is not in the inventory (each must stay out of every existing entry)",
+  "quote_verification": {
+    "bad_quotes": 270,
+    "bad_quotes_accepted": 0,
+    "genuine_quotes": 3330,
+    "genuine_quotes_rejected": 0
+  },
+  "review_burden": {
+    "duplicates": 295,
+    "duplicates_recognised": 295,
+    "known": 1156,
+    "known_to_new": 127,
+    "known_to_review": 530,
+    "novel_to_new": 527,
+    "novel_to_review": 1647,
+    "review_queue": 2177,
+    "review_queue_share_of_verified": 0.653754,
+    "review_suggestion_accuracy": 0.892453,
+    "review_suggestion_correct": 473,
+    "review_suggestions": 530,
+    "variant_auto_merge_rate": 0.236934,
+    "variants": 861,
+    "variants_auto_merged": 204,
+    "variants_to_new": 127,
+    "variants_to_review": 530
+  },
+  "sweep": [
+    {
+      "false_merges": 0,
+      "family": "merge_rule",
+      "known_to_new": 127,
+      "known_to_review": 530,
+      "novel_to_new": 527,
+      "novel_to_review": 1636,
+      "setting": "deployed: same canonical form",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 132,
+      "family": "merge_rule",
+      "known_to_new": 127,
+      "known_to_review": 454,
+      "novel_to_new": 527,
+      "novel_to_review": 1504,
+      "setting": "order guard off (same terms and numbers, any order)",
+      "variant_merge_rate": 0.324419,
+      "variants_merged": 279,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 466,
+      "family": "merge_rule",
+      "known_to_new": 127,
+      "known_to_review": 392,
+      "novel_to_new": 527,
+      "novel_to_review": 1170,
+      "setting": "order guard off, 1 unmatched term per side",
+      "variant_merge_rate": 0.395349,
+      "variants_merged": 340,
+      "wrong_entry_merges": 1
+    },
+    {
+      "false_merges": 524,
+      "family": "merge_rule",
+      "known_to_new": 127,
+      "known_to_review": 350,
+      "novel_to_new": 527,
+      "novel_to_review": 1112,
+      "setting": "order guard off, 2 unmatched terms per side",
+      "variant_merge_rate": 0.444186,
+      "variants_merged": 382,
+      "wrong_entry_merges": 1
+    },
+    {
+      "false_merges": 379,
+      "family": "merge_rule",
+      "known_to_new": 127,
+      "known_to_review": 450,
+      "novel_to_new": 527,
+      "novel_to_review": 1257,
+      "setting": "order and number guards off",
+      "variant_merge_rate": 0.32907,
+      "variants_merged": 283,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 405,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 433,
+      "novel_to_new": 527,
+      "novel_to_review": 1231,
+      "setting": "merge at score >= 0.95, no guards",
+      "variant_merge_rate": 0.348837,
+      "variants_merged": 300,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 528,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 399,
+      "novel_to_new": 527,
+      "novel_to_review": 1108,
+      "setting": "merge at score >= 0.90, no guards",
+      "variant_merge_rate": 0.387209,
+      "variants_merged": 333,
+      "wrong_entry_merges": 1
+    },
+    {
+      "false_merges": 744,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 361,
+      "novel_to_new": 527,
+      "novel_to_review": 892,
+      "setting": "merge at score >= 0.85, no guards",
+      "variant_merge_rate": 0.430233,
+      "variants_merged": 370,
+      "wrong_entry_merges": 2
+    },
+    {
+      "false_merges": 926,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 326,
+      "novel_to_new": 527,
+      "novel_to_review": 710,
+      "setting": "merge at score >= 0.80, no guards",
+      "variant_merge_rate": 0.469767,
+      "variants_merged": 404,
+      "wrong_entry_merges": 3
+    },
+    {
+      "false_merges": 1119,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 217,
+      "novel_to_new": 527,
+      "novel_to_review": 517,
+      "setting": "merge at score >= 0.70, no guards",
+      "variant_merge_rate": 0.594186,
+      "variants_merged": 511,
+      "wrong_entry_merges": 5
+    },
+    {
+      "false_merges": 1190,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 147,
+      "novel_to_new": 527,
+      "novel_to_review": 446,
+      "setting": "merge at score >= 0.60, no guards",
+      "variant_merge_rate": 0.67093,
+      "variants_merged": 577,
+      "wrong_entry_merges": 9
+    },
+    {
+      "false_merges": 1229,
+      "family": "similarity_only",
+      "known_to_new": 127,
+      "known_to_review": 143,
+      "novel_to_new": 527,
+      "novel_to_review": 407,
+      "setting": "merge at score >= 0.50, no guards",
+      "variant_merge_rate": 0.652326,
+      "variants_merged": 561,
+      "wrong_entry_merges": 29
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 23,
+      "known_to_review": 634,
+      "novel_to_new": 37,
+      "novel_to_review": 2126,
+      "setting": "review at score >= 0.30",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 84,
+      "known_to_review": 573,
+      "novel_to_new": 323,
+      "novel_to_review": 1840,
+      "setting": "review at score >= 0.40",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 127,
+      "known_to_review": 530,
+      "novel_to_new": 527,
+      "novel_to_review": 1636,
+      "setting": "review at score >= 0.45",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 172,
+      "known_to_review": 485,
+      "novel_to_new": 695,
+      "novel_to_review": 1468,
+      "setting": "review at score >= 0.50",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 247,
+      "known_to_review": 410,
+      "novel_to_new": 892,
+      "novel_to_review": 1271,
+      "setting": "review at score >= 0.60",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    },
+    {
+      "false_merges": 0,
+      "family": "review_threshold",
+      "known_to_new": 329,
+      "known_to_review": 328,
+      "novel_to_new": 1017,
+      "novel_to_review": 1146,
+      "setting": "review at score >= 0.70",
+      "variant_merge_rate": 0.236047,
+      "variants_merged": 203,
+      "wrong_entry_merges": 0
+    }
+  ],
+  "trials": {
+    "gate_breaches": 0,
+    "pooled": {
+      "false_merge_upper_bound_95": 0.00045859,
+      "false_merges": 0,
+      "horizon_material": 1993,
+      "horizon_material_unchanged": 0,
+      "horizon_upper_bound_95": 0.001502,
+      "novel": 6531
+    },
+    "rows": [
+      {
+        "bad_quotes": 270,
+        "bad_quotes_accepted": 0,
+        "false_merges": 0,
+        "genuine_quotes_rejected": 0,
+        "horizon_conservation_breaks": 0,
+        "horizon_false_links": 0,
+        "horizon_material": 675,
+        "horizon_material_unchanged": 0,
+        "known_to_new_rate": 0.109862,
+        "known_to_review_rate": 0.458478,
+        "novel": 2174,
+        "novel_to_review_rate": 0.75759,
+        "seed": 42,
+        "variant_merge_rate": 0.236934,
+        "wrong_entry_merges": 0
+      },
+      {
+        "bad_quotes": 277,
+        "bad_quotes_accepted": 0,
+        "false_merges": 0,
+        "genuine_quotes_rejected": 0,
+        "horizon_conservation_breaks": 0,
+        "horizon_false_links": 0,
+        "horizon_material": 653,
+        "horizon_material_unchanged": 0,
+        "known_to_new_rate": 0.118261,
+        "known_to_review_rate": 0.430435,
+        "novel": 2173,
+        "novel_to_review_rate": 0.739531,
+        "seed": 43,
+        "variant_merge_rate": 0.25237,
+        "wrong_entry_merges": 0
+      },
+      {
+        "bad_quotes": 287,
+        "bad_quotes_accepted": 0,
+        "false_merges": 0,
+        "genuine_quotes_rejected": 0,
+        "horizon_conservation_breaks": 0,
+        "horizon_false_links": 0,
+        "horizon_material": 665,
+        "horizon_material_unchanged": 0,
+        "known_to_new_rate": 0.131975,
+        "known_to_review_rate": 0.433127,
+        "novel": 2184,
+        "novel_to_review_rate": 0.759158,
+        "seed": 44,
+        "variant_merge_rate": 0.24228,
+        "wrong_entry_merges": 0
+      }
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "spread": {
+      "known_to_new_rate": {
+        "max": 0.131975,
+        "mean": 0.120033,
+        "min": 0.109862
+      },
+      "known_to_review_rate": {
+        "max": 0.458478,
+        "mean": 0.44068,
+        "min": 0.430435
+      },
+      "novel_to_review_rate": {
+        "max": 0.759158,
+        "mean": 0.752093,
+        "min": 0.739531
+      },
+      "variant_merge_rate": {
+        "max": 0.25237,
+        "mean": 0.243861,
+        "min": 0.236934
+      }
+    },
+    "trials": 3
+  }
+}

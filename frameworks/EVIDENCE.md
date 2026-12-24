@@ -2,7 +2,7 @@
 
 > **Generated file.** Every figure below is read out of a committed `frameworks/<name>/evidence/metrics.json`; every confidence bound is recomputed from the observed counts. Regenerate with `python3 _tooling/build_evidence_index.py`. CI fails the build if this file has been edited by hand.
 
-This repository makes an empirical claim about fourteen scoring engines. The claim is **not** "trust the report." It is: *here is the exact command, run it, and you will get these numbers.* This page is the contract that makes that checkable.
+This repository makes an empirical claim about twenty scoring engines. The claim is **not** "trust the report." It is: *here is the exact command, run it, and you will get these numbers.* This page is the contract that makes that checkable.
 
 ## Verify the whole pillar in one command
 
@@ -10,7 +10,7 @@ This repository makes an empirical claim about fourteen scoring engines. The cla
 python3 _tooling/verify_evidence.py
 ```
 
-This re-derives all fourteen evidence packs from seed, compares every metric to the committed values, and exits non-zero on any difference. It takes about twenty seconds and needs nothing but Python — the engines are pure standard library, and no run touches the network. It is also a CI job, so **every commit to `main` re-derives every number in this repository on a machine nobody here controls.** The green check on the latest commit is the attestation; it is not a claim made by the author.
+This re-derives all twenty evidence packs from seed, compares every metric to the committed values, and exits non-zero on any difference. It takes about twenty seconds and needs nothing but Python — the engines are pure standard library, and no run touches the network. It is also a CI job, so **every commit to `main` re-derives every number in this repository on a machine nobody here controls.** The green check on the latest commit is the attestation; it is not a claim made by the author.
 
 To re-derive one framework by hand, run its command from its own directory:
 
@@ -29,8 +29,10 @@ To re-derive one framework by hand, run its command from its own directory:
 | [`onchain-osint-evidence/`](onchain-osint-evidence/) | `python3 run_validation.py --seed 42 --addresses 400 --transactions 50000` |
 | [`pep-screening/`](pep-screening/) | `python3 run_validation.py --seed 42 --peps 8000 --alerts 50000` |
 | [`qa-sampling/`](qa-sampling/) | `python3 run_validation.py --seed 42 --controls 12 --population 40000` |
+| [`red-flag-inventory/`](red-flag-inventory/) | `python3 run_validation.py --seed 42 --entries 600 --candidates 3600 --matters 800 --trials 3` |
 | [`sanctions-name-screening/`](sanctions-name-screening/) | `python3 run_validation.py --seed 42 --watchlist 4000 --alerts 50000` |
 | [`sanctions-ownership-aggregation/`](sanctions-ownership-aggregation/) | `python3 run_validation.py --seed 42 --true-blocked 160 --below 240 --unresolved 80 --trials 6` |
+| [`source-of-funds-corroboration/`](source-of-funds-corroboration/) | `python3 run_validation.py --seed 42 --customers 6000 --trials 4` |
 | [`tm-threshold-tuning/`](tm-threshold-tuning/) | `python3 run_validation.py --seed 42 --rules 12 --population 40000` |
 | [`transaction-monitoring/`](transaction-monitoring/) | `python3 run_validation.py --seed 42 --customers 5000 --alerts 50000` |
 | [`watchlist-knowledge-base/`](watchlist-knowledge-base/) | `python3 run_validation.py --seed 42 --entities 3000` |
@@ -48,10 +50,12 @@ So each is reported with the exact one-sided 95% Clopper-Pearson upper bound on 
 | [`investigations-case-qa/`](investigations-case-qa/) | critical deficiencies | 8,996 | 0 | 1.0000 | **0.0333%** | **99.9667%** |
 | [`onchain-kyt-address-risk/`](onchain-kyt-address-risk/) | truly tainted addresses | 3,055 | 0 | 1.0000 | **0.0980%** | **99.9020%** |
 | [`pep-screening/`](pep-screening/) | true PEP matches | 2,021 | 0 | 1.0000 | **0.1481%** | **99.8519%** |
+| [`red-flag-inventory/`](red-flag-inventory/) | candidate red flags whose latent concept is not in the inventory (each must stay out of every existing entry) | 2,174 | 0 | 1.0000 | **0.1377%** | **99.8623%** |
 | [`sanctions-name-screening/`](sanctions-name-screening/) | true matches | 997 | 0 | 1.0000 | **0.3000%** | **99.7000%** |
+| [`source-of-funds-corroboration/`](source-of-funds-corroboration/) | contradicted or unsupported declarations | 1,353 | 0 | 1.0000 | **0.2212%** | **99.7788%** |
 | [`transaction-monitoring/`](transaction-monitoring/) | truly suspicious alerts | 2,052 | 0 | 1.0000 | **0.1459%** | **99.8541%** |
 
-All 7 engines observed **zero** misses. Read the right-hand columns as the honest version of that: on these synthetic populations, the miss rate is bounded above by the stated figure at 95% confidence. The bound is a property of the sample size — it says nothing about live data, where the population, the adversary, and the label quality all differ.
+All 9 engines observed **zero** misses. Read the right-hand columns as the honest version of that: on these synthetic populations, the miss rate is bounded above by the stated figure at 95% confidence. The bound is a property of the sample size — it says nothing about live data, where the population, the adversary, and the label quality all differ.
 
 ## Provenance of each committed pack
 
@@ -60,21 +64,23 @@ The digest is a SHA-256 over the substantive metrics with volatile fields (times
 | Framework | Population | Seed | Wall clock | Generated at commit | Results digest |
 |---|---|---:|---:|---|---|
 | [`adverse-media-screening/`](adverse-media-screening/) | 50,000 | 42 | 1.15s | `d2f4ef1` · 2026-07-10 05:09 UTC | `c8c6d4a94091abf7` |
-| [`beneficial-ownership-resolution/`](beneficial-ownership-resolution/) | — | — | — | `—` · — | `dec97e1e79fc62a7` |
+| [`beneficial-ownership-resolution/`](beneficial-ownership-resolution/) | 480 x 6 trials | 42 | 0.16s | commit not recorded · 2026-07-18 17:32 UTC | `dec97e1e79fc62a7` |
 | [`customer-risk-rating/`](customer-risk-rating/) | 50,000 | 42 | 0.55s | `d2f4ef1` · 2026-07-10 05:09 UTC | `2289abbaef5813f2` |
 | [`data-quality-rules/`](data-quality-rules/) | 50,000 | 42 | 2.86s | `d2f4ef1` · 2026-07-10 05:09 UTC | `6f6c9df784f391d9` |
-| [`entity-resolution-confidence/`](entity-resolution-confidence/) | — | — | — | `—` · — | `14d071b349d61270` |
-| [`fraud-detection/`](fraud-detection/) | — | — | — | `—` · — | `5d6be29f53f6b9a5` |
+| [`entity-resolution-confidence/`](entity-resolution-confidence/) | 480 x 6 trials | 42 | 0.21s | commit not recorded · 2026-07-18 17:32 UTC | `14d071b349d61270` |
+| [`fraud-detection/`](fraud-detection/) | 50,000 | 42 | not recorded | commit not recorded · time not recorded | `5d6be29f53f6b9a5` |
 | [`investigations-case-qa/`](investigations-case-qa/) | 50,000 | 42 | 1.13s | `d2f4ef1` · 2026-07-10 05:09 UTC | `0adfa7eb40d35f11` |
 | [`jurisdiction-risk/`](jurisdiction-risk/) | 40,000 | 42 | 0.59s | `1afa8a7` · 2026-07-10 21:18 UTC | `b309d40e9ecc163b` |
 | [`npa-product-risk/`](npa-product-risk/) | 50,000 | 42 | 0.69s | `d2f4ef1` · 2026-07-10 05:09 UTC | `0a05434c0ea578b2` |
-| [`onchain-kyt-address-risk/`](onchain-kyt-address-risk/) | 50,000 | 42 | 0.53s | `d2f4ef1` · 2026-07-10 05:09 UTC | `36430cd5379711c3` |
+| [`onchain-kyt-address-risk/`](onchain-kyt-address-risk/) | 50,000 | 42 | 1.14s | `cb99279` (dirty tree) · 2026-12-24 06:29 UTC | `51143a94d2d966b2` |
 | [`onchain-osint-evidence/`](onchain-osint-evidence/) | 400 | 42 | 3.46s | `d2f4ef1` · 2026-07-10 05:09 UTC | `23f2f8c77e1c3737` |
 | [`pep-screening/`](pep-screening/) | 50,000 | 42 | 1.47s | `d2f4ef1` · 2026-07-10 05:09 UTC | `ed1e0a4129cfe2b2` |
-| [`qa-sampling/`](qa-sampling/) | — | 42 | 0.47s | `531971e` · 2026-07-10 05:15 UTC | `ffe79786d6a40587` |
+| [`qa-sampling/`](qa-sampling/) | 480,000 | 42 | 0.47s | `531971e` · 2026-07-10 05:15 UTC | `ffe79786d6a40587` |
+| [`red-flag-inventory/`](red-flag-inventory/) | 3,600 | 42 | 5.96s | `cb99279` (dirty tree) · 2026-12-24 07:17 UTC | `e10099039ea37f9e` |
 | [`sanctions-name-screening/`](sanctions-name-screening/) | 50,000 | 42 | 2.49s | `d2f4ef1` · 2026-07-10 05:09 UTC | `94abc04ba1d4c354` |
-| [`sanctions-ownership-aggregation/`](sanctions-ownership-aggregation/) | — | — | — | `—` · — | `35a7ac528033ba65` |
-| [`tm-threshold-tuning/`](tm-threshold-tuning/) | — | 42 | 1.27s | `d2f4ef1` · 2026-07-10 05:10 UTC | `288b273adb50c058` |
+| [`sanctions-ownership-aggregation/`](sanctions-ownership-aggregation/) | 480 x 6 trials | 42 | 0.13s | commit not recorded · 2026-08-09 06:14 UTC | `35a7ac528033ba65` |
+| [`source-of-funds-corroboration/`](source-of-funds-corroboration/) | 6,000 | 42 | 11.73s | `cb99279` (dirty tree) · 2026-12-24 07:15 UTC | `7c75ace1cbb274fe` |
+| [`tm-threshold-tuning/`](tm-threshold-tuning/) | 480,000 | 42 | 1.27s | `d2f4ef1` · 2026-07-10 05:10 UTC | `288b273adb50c058` |
 | [`transaction-monitoring/`](transaction-monitoring/) | 50,000 | 42 | 0.65s | `d2f4ef1` · 2026-07-10 05:10 UTC | `72260f724af88900` |
 | [`watchlist-knowledge-base/`](watchlist-knowledge-base/) | 3,000 | 42 | 0.31s | `d2f4ef1` · 2026-07-10 05:10 UTC | `a6357027fa3d0ea7` |
 

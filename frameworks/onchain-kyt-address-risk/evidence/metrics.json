@@ -58,20 +58,241 @@
       "human_workload_reduction": 0.8252
     }
   },
+  "constructed_naive_cutoff": {
+    "cutoff": 0.04,
+    "fp_cleared": 41259,
+    "fp_clear_rate": 0.8789,
+    "fn_leaked": 0,
+    "same_decision_as_rule_set": 50000,
+    "addresses": 50000
+  },
+  "stress_population": {
+    "addresses": 20000,
+    "seed": 1000045,
+    "truly_tainted": 1611,
+    "definition": {
+      "material_share": 0.25,
+      "proximate_hops": 3,
+      "moderate_share": 0.1,
+      "trace_horizon": 6,
+      "max_relay_wallets": 3,
+      "serious_categories": [
+        "sanctioned_address",
+        "terrorism_financing",
+        "ransomware",
+        "darknet_market",
+        "mixer",
+        "stolen_funds",
+        "fraud_proceeds",
+        "scam"
+      ],
+      "source_class_weights": {
+        "serious": 0.38,
+        "grey": 0.14,
+        "benign": 0.48
+      },
+      "commingling_service_prob": 0.3,
+      "assumed_error_rates": {
+        "unlabelled_intermediary_given_relays": 0.3,
+        "category_mislabel": 0.06,
+        "commingling_flag_missing_given_service": 0.1,
+        "commingling_flag_spurious_given_eligible": 0.03,
+        "partial_trace": 0.08,
+        "distance_unpublished": 0.1
+      },
+      "ordinary_share_noise": [
+        0.75,
+        1.25
+      ],
+      "partial_trace_factor": [
+        0.05,
+        0.6
+      ]
+    },
+    "rule_set": {
+      "observed": {
+        "misses": 96,
+        "recall": 0.9404,
+        "fn_rate_upper_bound_95": 0.070214,
+        "recall_lower_bound_95": 0.929786,
+        "human_reviewed": 2827,
+        "review_share": 0.1414,
+        "tainted_per_100_reviewed": 53.59
+      },
+      "error_free": {
+        "misses": 0,
+        "recall": 1.0,
+        "fn_rate_upper_bound_95": 0.001858,
+        "recall_lower_bound_95": 0.998142,
+        "human_reviewed": 2786,
+        "review_share": 0.1393,
+        "tainted_per_100_reviewed": 57.82
+      }
+    },
+    "funnel": {
+      "AUTO_CLEAR": 17173,
+      "ANALYST_REVIEW": 2012,
+      "ESCALATE": 815
+    },
+    "funnel_error_free": {
+      "AUTO_CLEAR": 17214,
+      "ANALYST_REVIEW": 1712,
+      "ESCALATE": 1074
+    },
+    "review_priorities": {
+      "HIGH": 813,
+      "MEDIUM": 1047,
+      "LOW": 152
+    },
+    "misses_by_cause": {
+      "unlabelled_intermediary": 14,
+      "category_mislabel": 47,
+      "commingling_flag_missing": 0,
+      "commingling_flag_spurious": 15,
+      "value_share_noise": 0,
+      "value_share_partial_trace": 18,
+      "distance_unpublished": 0,
+      "several_errors_each_sufficient": 0,
+      "errors_in_combination": 2
+    },
+    "injected_errors": {
+      "unlabelled_intermediary": {
+        "addresses": 2370,
+        "truly_tainted": 219
+      },
+      "category_mislabel": {
+        "addresses": 1213,
+        "truly_tainted": 84
+      },
+      "commingling_flag_missing": {
+        "addresses": 468,
+        "truly_tainted": 0
+      },
+      "commingling_flag_spurious": {
+        "addresses": 339,
+        "truly_tainted": 15
+      },
+      "value_share_noise": {
+        "addresses": 18366,
+        "truly_tainted": 1491
+      },
+      "value_share_partial_trace": {
+        "addresses": 1634,
+        "truly_tainted": 120
+      },
+      "distance_unpublished": {
+        "addresses": 1964,
+        "truly_tainted": 163
+      }
+    },
+    "naive_baseline": {
+      "cutoff": 0.04,
+      "observed": {
+        "misses": 83,
+        "recall": 0.9485,
+        "fn_rate_upper_bound_95": 0.061517,
+        "recall_lower_bound_95": 0.938483,
+        "human_reviewed": 2777,
+        "review_share": 0.1389,
+        "tainted_per_100_reviewed": 55.02
+      },
+      "error_free": {
+        "misses": 0,
+        "recall": 1.0,
+        "fn_rate_upper_bound_95": 0.001858,
+        "recall_lower_bound_95": 0.998142,
+        "human_reviewed": 2807,
+        "review_share": 0.1404,
+        "tainted_per_100_reviewed": 57.39
+      }
+    },
+    "head_to_head": {
+      "verdict": "does_not_beat",
+      "verdict_sentence": "**The rule set does not beat the naive cutoff on this population.** It misses more truly tainted addresses and sends more addresses to a human (96 against 83 misses; 2,827 against 2,777 addresses to a human).",
+      "cleared_by_rule_set_kept_by_cutoff": {
+        "addresses": 38,
+        "truly_tainted": 13,
+        "observed_distance_beyond_hop_limit": 38
+      },
+      "kept_by_rule_set_cleared_by_cutoff": {
+        "addresses": 88,
+        "truly_tainted": 0,
+        "no_published_distance": 88
+      }
+    },
+    "strata": {
+      "truly_tainted": {
+        "total": 1611,
+        "AUTO_CLEAR": 96,
+        "ANALYST_REVIEW": 771,
+        "ESCALATE": 744,
+        "auto_cleared_error_free": 0
+      },
+      "material_distant": {
+        "total": 111,
+        "AUTO_CLEAR": 50,
+        "ANALYST_REVIEW": 61,
+        "ESCALATE": 0,
+        "auto_cleared_error_free": 35
+      },
+      "moderate_proximate": {
+        "total": 358,
+        "AUTO_CLEAR": 91,
+        "ANALYST_REVIEW": 267,
+        "ESCALATE": 0,
+        "auto_cleared_error_free": 35
+      },
+      "weak_trace": {
+        "total": 3719,
+        "AUTO_CLEAR": 3524,
+        "ANALYST_REVIEW": 195,
+        "ESCALATE": 0,
+        "auto_cleared_error_free": 3561
+      },
+      "commingled": {
+        "total": 1779,
+        "AUTO_CLEAR": 1738,
+        "ANALYST_REVIEW": 31,
+        "ESCALATE": 10,
+        "auto_cleared_error_free": 1779
+      },
+      "grey_source": {
+        "total": 2711,
+        "AUTO_CLEAR": 2074,
+        "ANALYST_REVIEW": 590,
+        "ESCALATE": 47,
+        "auto_cleared_error_free": 2093
+      },
+      "benign_source": {
+        "total": 9711,
+        "AUTO_CLEAR": 9600,
+        "ANALYST_REVIEW": 97,
+        "ESCALATE": 14,
+        "auto_cleared_error_free": 9711
+      }
+    },
+    "structural_gate": {
+      "truly_tainted_auto_cleared_on_error_free_features": 0,
+      "passed": true
+    }
+  },
   "manifest": {
     "framework": "onchain-kyt-address-risk",
     "seed": 42,
     "addresses": 50000,
     "true_risk": 3055,
-    "git_sha": "d2f4ef1",
-    "generated_utc": "2026-07-10 05:09 UTC",
-    "git_dirty": false,
+    "stress_addresses": 20000,
+    "stress_seed": 1000045,
+    "stress_truly_tainted": 1611,
+    "git_sha": "cb99279",
+    "generated_utc": "2026-12-24 06:29 UTC",
+    "git_dirty": true,
     "environment": {
-      "python": "3.14.5",
+      "python": "3.14.7",
       "implementation": "CPython",
-      "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+      "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
       "machine": "arm64"
     },
-    "wall_clock_seconds": 0.53
+    "wall_clock_seconds": 1.14
   }
 }

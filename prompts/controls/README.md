@@ -36,5 +36,6 @@ third file**, and a CI job fails the build if any prompt breaks that rule.
 | [qa-review-scorecard](qa-review-scorecard.md) | Score completed work items against a weighted QA rubric; per-item scorecards, pass rate, error taxonomy, coaching themes |
 | [model-governance-review](model-governance-review.md) | Assess a model, rule set, or AI-assisted tool against model-risk-management expectations; eight-dimension scorecard and governance recommendation |
 | [data-quality-review](data-quality-review.md) | Assess a dataset or feed across six quality dimensions, map source-to-use lineage with handoff controls, and produce a defect log and remediation register |
+| [automation-use-case-prioritization](automation-use-case-prioritization.md) | Score and rank a backlog of AI / automation use cases; gates before scoring, reliability-adjusted hours saved, feasibility, control-risk tier, build waves, and a halved-hours sensitivity check |
 
 Every prompt is a standalone copy/paste tool — see the [prompt catalog](../README.md) for how the files are built and the [repository overview](../../README.md) for the full toolkit.

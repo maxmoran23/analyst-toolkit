@@ -26,6 +26,7 @@ This team watches transaction activity for signs of money laundering and other f
 | One-file alert triage (no setup) | alert-triage (standalone) | standalone | [../standalone/alert-triage.md](../standalone/alert-triage.md) |
 | Look up laundering typologies | aml-typologies | reference | [../reference/aml-typologies.md](../reference/aml-typologies.md) |
 | See a finished alert disposition | alert-triage-sample | sample | [../samples/compliance/alert-triage-sample.md](../samples/compliance/alert-triage-sample.md) |
+| Reconcile newly extracted red flags against the inventory, with verbatim-quote checks and approval-gated changes | red-flag-inventory | framework (runnable; 0 false merges in 2,174, 0 unverifiable quotes accepted) | [../frameworks/red-flag-inventory/](../frameworks/red-flag-inventory/) |
 
 ## How the pieces fit
 

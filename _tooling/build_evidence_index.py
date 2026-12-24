@@ -45,10 +45,68 @@ def fmt_int(v):
     return f"{v:,}" if isinstance(v, int) else str(v)
 
 
+_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+         "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+         "seventeen", "eighteen", "nineteen"]
+_TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty"}
+
+
+def count_word(n: int) -> str:
+    """Spell the registered-engine count, so the prose can never lag the registry."""
+    if 0 <= n < 20:
+        return _ONES[n]
+    if n < 60:
+        tens, ones = (n // 10) * 10, n % 10
+        return _TENS[tens] if ones == 0 else f"{_TENS[tens]}-{_ONES[ones]}"
+    return str(n)
+
+
+_POPULATION_KEYS = ("alerts", "records", "cases", "customers", "addresses", "products",
+                    "hits", "population", "entities", "transactions", "jurisdictions",
+                    "candidates", "declarations", "items_total", "observations")
+
+
+def provenance_of(name: str, metrics: dict) -> dict:
+    """Provenance for the index row.
+
+    Most harnesses embed the manifest in metrics.json. Some write it only to
+    evidence/run-manifest.json, under slightly different key names (base_seed,
+    completed_utc, sizes_per_trial). Read whichever exists and normalise, so a pack
+    never shows a blank row merely because of where its manifest lives. A field the
+    pack genuinely does not record is reported as "not recorded", never guessed.
+    """
+    man = dict(metrics.get("manifest") or {})
+    path = ROOT / "frameworks" / name / "evidence" / "run-manifest.json"
+    if path.exists():
+        for key, value in json.loads(path.read_text()).items():
+            man.setdefault(key, value)
+
+    pop = next((fmt_int(man[k]) for k in _POPULATION_KEYS if isinstance(man.get(k), int)), None)
+    if pop is None:
+        sizes = man.get("sizes_per_trial")
+        if isinstance(sizes, dict) and isinstance(sizes.get("total"), int):
+            trials = man.get("trials")
+            pop = fmt_int(sizes["total"]) + (f" x {trials} trials" if isinstance(trials, int) else "")
+    seed = man.get("seed", man.get("base_seed"))
+    wall = man.get("wall_clock_seconds")
+    stamp = man.get("generated_utc")
+    if stamp is None and isinstance(man.get("completed_utc"), str):
+        stamp = man["completed_utc"][:16].replace("T", " ") + " UTC"
+    return {
+        "population": pop if pop is not None else "not recorded",
+        "seed": seed if seed is not None else "not recorded",
+        "wall": f"{round(float(wall), 2)}s" if wall is not None else "not recorded",
+        "git_sha": man.get("git_sha"),
+        "dirty": " (dirty tree)" if man.get("git_dirty") else "",
+        "stamp": stamp if stamp is not None else "time not recorded",
+    }
+
+
 def build() -> str:
     registry = json.loads((ROOT / "frameworks" / "REPRODUCE.json").read_text())["frameworks"]
     L: list[str] = []
     A = L.append
+    engines = count_word(len(registry))
 
     A("# Evidence archive — what is claimed, and how to check it yourself")
     A("")
@@ -58,7 +116,7 @@ def build() -> str:
       "`python3 _tooling/build_evidence_index.py`. CI fails the build if this file has "
       "been edited by hand.")
     A("")
-    A("This repository makes an empirical claim about fourteen scoring engines. The claim "
+    A(f"This repository makes an empirical claim about {engines} scoring engines. The claim "
       "is **not** \"trust the report.\" It is: *here is the exact command, run it, and you "
       "will get these numbers.* This page is the contract that makes that checkable.")
     A("")
@@ -69,7 +127,7 @@ def build() -> str:
     A("python3 _tooling/verify_evidence.py")
     A("```")
     A("")
-    A("This re-derives all fourteen evidence packs from seed, compares every metric to "
+    A(f"This re-derives all {engines} evidence packs from seed, compares every metric to "
       "the committed values, and exits non-zero on any difference. It takes about twenty "
       "seconds and needs nothing but Python — the engines are pure standard library, and "
       "no run touches the network. It is also a CI job, so **every commit to `main` "
@@ -131,16 +189,10 @@ def build() -> str:
     A("|---|---|---:|---:|---|---|")
     for name in sorted(registry):
         m = load(name)
-        man = m.get("manifest", {})
-        pop = next((fmt_int(man[k]) for k in
-                    ("alerts", "records", "cases", "customers", "addresses", "products",
-                     "hits", "population", "entities", "transactions", "jurisdictions")
-                    if k in man), "—")
-        wall = man.get("wall_clock_seconds")
-        wall = f"{wall}s" if wall is not None else "—"
-        dirty = " (dirty tree)" if man.get("git_dirty") else ""
-        A(f"| [`{name}/`]({name}/) | {pop} | {man.get('seed', '—')} | {wall} | "
-          f"`{man.get('git_sha', '—')}`{dirty} · {man.get('generated_utc', '—')} | "
+        prov = provenance_of(name, m)
+        commit = f"`{prov['git_sha']}`" if prov["git_sha"] else "commit not recorded"
+        A(f"| [`{name}/`]({name}/) | {prov['population']} | {prov['seed']} | {prov['wall']} | "
+          f"{commit}{prov['dirty']} · {prov['stamp']} | "
           f"`{attest.results_digest(m)[:16]}` |")
     A("")
 

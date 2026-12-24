@@ -1,0 +1,26 @@
+family,setting,false_merges,wrong_entry_merges,variants_merged,variant_merge_rate,known_to_review,known_to_new,novel_to_review,novel_to_new,horizon_material_reported_unchanged,horizon_reworded_suppressed
+merge_rule,deployed: same canonical form,0,0,203,0.236047,530,127,1636,527,,
+merge_rule,"order guard off (same terms and numbers, any order)",132,0,279,0.324419,454,127,1504,527,,
+merge_rule,"order guard off, 1 unmatched term per side",466,1,340,0.395349,392,127,1170,527,,
+merge_rule,"order guard off, 2 unmatched terms per side",524,1,382,0.444186,350,127,1112,527,,
+merge_rule,order and number guards off,379,0,283,0.32907,450,127,1257,527,,
+similarity_only,"merge at score >= 0.95, no guards",405,0,300,0.348837,433,127,1231,527,,
+similarity_only,"merge at score >= 0.90, no guards",528,1,333,0.387209,399,127,1108,527,,
+similarity_only,"merge at score >= 0.85, no guards",744,2,370,0.430233,361,127,892,527,,
+similarity_only,"merge at score >= 0.80, no guards",926,3,404,0.469767,326,127,710,527,,
+similarity_only,"merge at score >= 0.70, no guards",1119,5,511,0.594186,217,127,517,527,,
+similarity_only,"merge at score >= 0.60, no guards",1190,9,577,0.67093,147,127,446,527,,
+similarity_only,"merge at score >= 0.50, no guards",1229,29,561,0.652326,143,127,407,527,,
+review_threshold,review at score >= 0.30,0,0,203,0.236047,634,23,2126,37,,
+review_threshold,review at score >= 0.40,0,0,203,0.236047,573,84,1840,323,,
+review_threshold,review at score >= 0.45,0,0,203,0.236047,530,127,1636,527,,
+review_threshold,review at score >= 0.50,0,0,203,0.236047,485,172,1468,695,,
+review_threshold,review at score >= 0.60,0,0,203,0.236047,410,247,1271,892,,
+review_threshold,review at score >= 0.70,0,0,203,0.236047,328,329,1146,1017,,
+horizon_unchanged_rule,deployed: equal text and fields,,,,,,,,,0,0
+horizon_unchanged_rule,fields equal and term similarity >= 1.00,,,,,,,,,3,0
+horizon_unchanged_rule,fields equal and term similarity >= 0.95,,,,,,,,,104,1
+horizon_unchanged_rule,fields equal and term similarity >= 0.90,,,,,,,,,241,9
+horizon_unchanged_rule,fields equal and term similarity >= 0.85,,,,,,,,,295,14
+horizon_unchanged_rule,fields equal and term similarity >= 0.80,,,,,,,,,304,28
+horizon_unchanged_rule,fields equal and term similarity >= 0.70,,,,,,,,,342,95
